@@ -6,7 +6,7 @@ Ports, database, folders and code style. Setup is in [SETUP.md](SETUP.md), Git i
 
 | Service | Port | Database |
 |---|---|---|
-| Gateway | 8080 | none |
+| Gateway | 8090 | none |
 | Auth | 8081 | `julnow_auth` |
 | Listing | 8082 | `julnow_listing` |
 | Booking | 8083 | `julnow_booking` |
@@ -26,7 +26,7 @@ Tables are created only by Flyway files in `src/main/resources/db/migration/`. H
 ## D3. Who calls what
 
 ```
-Mobile app / Admin web  →  Gateway (8080)  →  Auth / Listing / Booking
+Mobile app / Admin web  →  Gateway (8090)  →  Auth / Listing / Booking
 ```
 
 - The app and the admin web call **only the Gateway**, never a service port.
