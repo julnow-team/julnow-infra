@@ -81,7 +81,7 @@ Check: `(healthy)` and `5433->5432`. We use 5433 so it does not clash with a Pos
 | Auth | `D:\julnow\julnow-auth-service` | 8081 |
 | Listing | `D:\julnow\julnow-listing-service` | 8082 |
 | Booking | `D:\julnow\julnow-booking-service` | 8083 |
-| Gateway | `D:\julnow\julnow-gateway` | 8080 |
+| Gateway | `D:\julnow\julnow-gateway` | 8090 |
 
 ```powershell
 cd D:\julnow\julnow-auth-service
@@ -124,19 +124,19 @@ flutter pub get
 flutter run -d emulator-5554
 ```
 
-The first build takes 2 to 5 minutes. `r` reloads, `q` quits. From the emulator your computer is `10.0.2.2`, and the app already uses `http://10.0.2.2:8080`.
+The first build takes 2 to 5 minutes. `r` reloads, `q` quits. From the emulator your computer is `10.0.2.2`, and the app already uses `http://10.0.2.2:8090`.
 
-Real phone: turn on **USB debugging**, same Wi-Fi as the laptop, and run `flutter run --dart-define=API_URL=http://<your-ip>:8080` (find the IP with `ipconfig`).
+Real phone: turn on **USB debugging**, same Wi-Fi as the laptop, and run `flutter run --dart-define=API_URL=http://<your-ip>:8090` (find the IP with `ipconfig`).
 
 ## A7. Check it works
 
 | What | Open or run | You should see |
 |---|---|---|
 | 3 databases | `docker compose exec postgres psql -U julnow -d postgres -c "\l"` | `julnow_auth`, `julnow_listing`, `julnow_booking` |
-| Gateway, Auth, Listing, Booking | http://localhost:8080 / 8081 / 8082 / 8083 `/actuator/health` | `"status":"UP"` |
+| Gateway, Auth, Listing, Booking | http://localhost:8090 / 8081 / 8082 / 8083 `/actuator/health` | `"status":"UP"` |
 | Swagger | http://localhost:8081/swagger-ui/index.html (also 8082, 8083) | the Swagger page |
 | Flyway | the service log | `Successfully validated 1 migration` |
-| Routing | `(Invoke-WebRequest http://localhost:8080/api/categories -SkipHttpErrorCheck).StatusCode` | `404` = reached listing. `503` = listing is not running. |
+| Routing | `(Invoke-WebRequest http://localhost:8090/api/categories -SkipHttpErrorCheck).StatusCode` | `404` = reached listing. `503` = listing is not running. |
 | Admin web | http://localhost:5173 | the login page |
 | Mobile | the emulator | the JulNow home screen |
 
@@ -148,7 +148,7 @@ A database has tables only after its service has run once.
 
 | Problem | Fix |
 |---|---|
-| Gateway: `Port 8080 was already in use` (XAMPP or Apache) | Stop Apache in the XAMPP Control Panel. Or run on 8090: `$env:SERVER_PORT='8090'; .\gradlew.bat bootRun`, then use 8090 in `.env.local` (`VITE_API_URL`) and `flutter run --dart-define=API_URL=http://10.0.2.2:8090`. |
+| `Port 8090 was already in use` (or 8081-8083) | See which program has it: `Get-Process -Id (Get-NetTCPConnection -LocalPort 8090).OwningProcess`. Close it. Or run the Gateway on another port: `$env:SERVER_PORT='8095'; .\gradlew.bat bootRun`, then use that port in `.env.local` (`VITE_API_URL`) and in `flutter run --dart-define=API_URL=http://10.0.2.2:8095`. |
 | A request returns `503` and `<service> is not running` | That service is down. Start it (A4). |
 | Flutter is not 3.44.3, or the Android build says a Gradle version is wrong | `cd C:\src\flutter; git fetch --tags; git checkout 3.44.3`, then in `julnow-mobile`: `flutter clean; flutter pub get`. Never `flutter upgrade`. |
 | `git` is not recognized | Install Git (A1), close the terminal, open a new one. |
