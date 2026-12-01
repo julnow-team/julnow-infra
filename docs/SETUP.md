@@ -96,12 +96,15 @@ The first run downloads Gradle and libraries (a few minutes, needs internet). Ch
 2. **Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JVM**: **21**.
 3. **File → Project Structure → Project → SDK**: **21** (not in the list: **Add SDK → Download JDK → 21**).
 4. Wait for the Gradle import, open `...Application.java`, click the green ▶.
+5. auth-service (and the Gateway) need the `dev` profile: **Run → Edit Configurations → Active profiles**: `dev`.
+   Without it, auth-service stops at start because `JWT_SECRET` is not set. `bootRun` sets `dev` by itself.
 
 Database login for IntelliJ Database or any SQL tool: host `localhost`, port `5433`, user `julnow`, password `julnow_dev_password`, databases `julnow_auth`, `julnow_listing`, `julnow_booking`. This password is for your own laptop only. Real secrets go in `.env`, never committed.
 
 ## A5. Run the admin web
 
-Dev uses mock data, so it works without the Gateway.
+The login always uses the real API, so start the database, auth-service and the Gateway first (A4).
+Overview, Users and Listings still use mock data until their APIs exist.
 
 ```powershell
 cd D:\julnow\julnow-admin-web
@@ -110,7 +113,9 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:5173 and log in: `admin@julnow.com` / `Admin@123`, code `123456`. Run `npm install` again after a pull that changes `package.json`.
+Open http://localhost:5173 and log in with `admin` (or `admin@julnow.com`) / `Admin@123`. The 6 digit code is new each time:
+auth-service writes it to its log, `OTP for admin@julnow.com: <code>` (only with `bootRun`, dev profile).
+Run `npm install` again after a pull that changes `package.json`.
 
 ## A6. Run the mobile app
 
