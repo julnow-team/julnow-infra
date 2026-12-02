@@ -85,3 +85,35 @@ Use colours from `tokens.css` through Tailwind, never hex in a page.
 - Follow the structure that is already in the repo.
 - React: function components only. Keep the login session in `sessionStorage`, never in `localStorage`.
 - Flutter: start with `StatelessWidget`, use `ConsumerWidget` for a Riverpod provider, `StatefulWidget` only for a controller or `dispose()`.
+
+## D6. New service checklist
+
+Starting a new Spring service? Copy listing-service (categories example, security files, tests). Every service must have:
+
+- **Folders:** the D4 folders. In a new service each top-level package (`common`, `config`, `controller`, `mapper`, `model`, `security`, `service`) has a `package-info.java` with one or two comment lines about what goes in it. This also keeps a folder with no class yet in Git. SQL goes in `src/main/resources/mybatis/<module>/`.
+- **build.gradle:** the same plugins and dependencies as auth-service, but without `oauth2-resource-server` and its test starter (the Gateway checks the JWT). `bootRun` runs with the `dev` profile.
+- **Config files:**
+  - `application.yaml`: port from D1, its own database, Flyway, MyBatis, health.
+  - `application-dev.yaml`: SQL debug log for its mapper package.
+  - `application-test.yaml`: only when a test needs a setting. Then every test class that needs it has `@ActiveProfiles("test")`.
+- **common/:** `ApiException`, `ErrorResponse` (`{ code, detail }`), `GlobalExceptionHandler`, `RestAuthenticationEntryPoint`, `RestAccessDeniedHandler`.
+- **security/ and config/:** `security/GatewayHeadersFilter` and `config/SecurityConfig`. Auth, listing and booking all use the same two classes, so copy them and change only the open paths.
+  - Open paths are in `SecurityConfig`. `/api/admin/**` needs `ROLE_ADMIN`.
+  - Every other rule is on the endpoint with `@PreAuthorize`.
+- **Flyway:** a `V1__...sql` migration (see D2).
+- **Gateway:** a route for the new service.
+- **Tests:** `contextLoads`, `GlobalExceptionHandlerTest`, `GatewayHeadersFilterTest`, one mapper test per mapper, one controller test per controller.
+  - A path test for `SecurityConfig`. Listing has `PublicPathsTest` (public and protected paths). Booking has `ProtectedPathsTest` (booking has no public endpoint, so every path needs login).
+  - These tests use a test-only controller with fake mappings for endpoints that do not exist yet. When you add the real endpoint (for example `GET /api/bookings` or `GET /api/listings/{id}`), delete the same mapping from the test controller. If you forget, that test fails with `Ambiguous mapping`.
+
+**Public endpoint rule.** Every new public endpoint must:
+
+1. be in the `SecurityConfig` open list,
+2. have a test: open with no headers, open with garbage `X-User-*` headers and a bad `Authorization` header, and its neighbour paths still need login,
+3. have no `@PreAuthorize`. A guest would get 403 instead of 401, because `GlobalExceptionHandler` handles `AccessDeniedException`. Check the role inside the service, or use a path rule in `SecurityConfig`.
+
+Then decide if it also goes in the Gateway `PUBLIC_PATHS`. Leaving it out does not block guests: a request with no token always passes the Gateway. `PUBLIC_PATHS` only makes the Gateway ignore a bad or expired token. Add it only if the endpoint must ignore the token completely (like `GET /api/categories`). If a logged-in user gets something extra from the same endpoint (the token is optional, for example the listing detail with the wishlist heart), leave it out of `PUBLIC_PATHS`. Write that choice in `api-contract.md`.
+
+Public detail paths use a numeric id, `GET /api/listings/{id:\d+}`, so words like `mine` never match. Never open a whole `/**`.
+
+**Swagger in production.** Set `SPRINGDOC_API_DOCS_ENABLED=false` and `SPRINGDOC_SWAGGER_UI_ENABLED=false`. No code change. The Swagger paths then answer 404.

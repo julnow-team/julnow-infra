@@ -105,15 +105,15 @@ Runs against the local Postgres, every test is rolled back:
 @MybatisTest
 @ImportAutoConfiguration(FlywayAutoConfiguration.class)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@ActiveProfiles("test")
-class UserMapperTest { ... }
+class CategoryMapperTest { ... }
 ```
+
+Add `@ActiveProfiles("test")` only when the service has an `application-test.yaml` (auth-service has one, listing and booking do not). Without that file the annotation does nothing.
 
 ## See the SQL
 
-In auth-service, `bootRun` uses `application-dev.yaml`, which has `logging.level.com.julnow.auth.mapper: debug`.
+In every service `bootRun` uses `application-dev.yaml`, which turns on the debug log for the mapper package (for example `logging.level.com.julnow.listing.mapper: debug`).
 The log then shows each SQL and its parameters (`==> Preparing: SELECT ...`).
-Listing and booking have no dev profile yet: add the same line there when they get one.
 
 ## Master data and translations
 
