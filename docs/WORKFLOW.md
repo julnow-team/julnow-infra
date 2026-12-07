@@ -24,6 +24,21 @@ D:\julnow\julnow-infra\scripts\pull-all.ps1
 | Open SQL | `docker compose exec postgres psql -U julnow -d julnow_auth` |
 | Reset everything (**deletes all data**) | `docker compose down -v` |
 
+### After a pull: do I need to do anything?
+
+Your services and apps run on your laptop. Docker only runs the database, so there is no image to rebuild (no `--build`).
+
+| What changed in the pull | What you do |
+|---|---|
+| Java code | Nothing. Restart the service (`bootRun` downloads new libraries by itself). |
+| `package.json` (admin web) | `npm install` |
+| `pubspec.yaml` (mobile) | `flutter pub get` |
+| A new Flyway migration (`db/migration/V...`) | Nothing. It runs when the service starts. |
+| `.env.example` (admin web) | Compare it with your `.env.local`. Git does not update `.env.local`. Then restart `npm run dev`. |
+| `docker-compose.yml` | `docker compose up -d postgres` (Docker makes the container again, your data stays). |
+| `postgres/init/` (a new database) | `docker compose down -v`, then `docker compose up -d postgres`. **Deletes all your local data.** The init files run only when the database is first created. |
+| A service stops with a Flyway "checksum" or "validate failed" error | Same reset as the line above. It only touches your laptop. |
+
 ## Part C: Git workflow
 
 ```
