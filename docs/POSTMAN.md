@@ -1,6 +1,6 @@
 # Postman
 
-Ready-to-send requests for admin login, categories and listings. Files are in [`postman/`](../postman).
+Ready-to-send requests for admin login, mobile sign up, categories and listings. Files are in [`postman/`](../postman).
 
 ## Import
 
@@ -25,6 +25,9 @@ Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) 
 2. Find the 6 digit code in the auth-service log: `OTP for admin@julnow.com: <code>` (only in dev).
 3. **Auth → Admin MFA.** Replace `<code-from-log>` with the code and send within 5 minutes. `token` is saved for you.
 4. **Auth → Current admin.** Uses `token`. It lives 60 minutes, then log in again.
+
+**Auth → Register** (mobile) is public. Replace `<your-password>`, and change the email and the phone each time (or remove the phone), a used one gives `409`.
+Then take the code from the auth-service log, `OTP for <email>: <code>`, and send **Auth → OTP verify** with the same email. `token` is saved for you.
 
 **Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
 
