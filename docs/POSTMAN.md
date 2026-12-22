@@ -17,6 +17,7 @@ Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) 
 |---|---|
 | Auth | Gateway, auth-service |
 | Listing | Gateway, listing-service |
+| Booking | Gateway, booking-service, listing-service |
 
 ## Run order
 
@@ -26,6 +27,8 @@ Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) 
 4. **Auth → Current admin.** Uses `token`. It lives 60 minutes, then log in again.
 
 **Listing → Categories** is public, no login needed.
+
+**Booking → Create booking** needs the token of a tenant or owner, not the admin one. It works for real only when listing-service has `GET /internal/listings/{id}`.
 
 Do not export and commit your password, code or tokens. Keep the placeholders.
 

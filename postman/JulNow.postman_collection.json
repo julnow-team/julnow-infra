@@ -652,6 +652,129 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Booking",
+      "item": [
+        {
+          "name": "Create booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ]
+            },
+            "description": "Pay at property only. Needs the token of a TENANT or OWNER, an admin token gives 403. The price comes from the listing, never from the body. Use dates from today on.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"listingId\": 31,\n  \"startDate\": \"2027-01-10\",\n  \"endDate\": \"2027-01-12\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"guestName\": \"Sok Dara\",\n  \"guestEmail\": \"dara@example.com\",\n  \"guestPhone\": \"+855 12 345 678\",\n  \"paymentMethod\": \"PAY_AT_PROPERTY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings"
+                  ]
+                },
+                "description": "Pay at property only. Needs the token of a TENANT or OWNER, an admin token gives 403. The price comes from the listing, never from the body. Use dates from today on.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"listingId\": 31,\n  \"startDate\": \"2027-01-10\",\n  \"endDate\": \"2027-01-12\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"guestName\": \"Sok Dara\",\n  \"guestEmail\": \"dara@example.com\",\n  \"guestPhone\": \"+855 12 345 678\",\n  \"paymentMethod\": \"PAY_AT_PROPERTY\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 5,\n  \"bookingCode\": \"KH-230805\",\n  \"listingId\": 31,\n  \"listingTitle\": \"Room near the river\",\n  \"category\": \"STAY\",\n  \"startDate\": \"2027-01-10\",\n  \"endDate\": \"2027-01-12\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"guestName\": \"Sok Dara\",\n  \"guestEmail\": \"dara@example.com\",\n  \"guestPhone\": \"+855 12 345 678\",\n  \"unitPrice\": 50,\n  \"priceUnit\": \"NIGHT\",\n  \"quantity\": 2,\n  \"subtotal\": 100,\n  \"discountAmount\": 10,\n  \"taxesFees\": 4.5,\n  \"total\": 94.5,\n  \"paymentMethod\": \"PAY_AT_PROPERTY\",\n  \"paymentStatus\": \"UNPAID\",\n  \"status\": \"CONFIRMED\",\n  \"createdAt\": \"2026-12-22T08:30:00Z\"\n}"
+            },
+            {
+              "name": "409 Dates not available",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings"
+                  ]
+                },
+                "description": "Pay at property only. Needs the token of a TENANT or OWNER, an admin token gives 403. The price comes from the listing, never from the body. Use dates from today on.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"listingId\": 31,\n  \"startDate\": \"2027-01-10\",\n  \"endDate\": \"2027-01-12\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"guestName\": \"Sok Dara\",\n  \"guestEmail\": \"dara@example.com\",\n  \"guestPhone\": \"+855 12 345 678\",\n  \"paymentMethod\": \"PAY_AT_PROPERTY\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"DATES_NOT_AVAILABLE\",\n  \"detail\": \"These dates are already booked\"\n}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
