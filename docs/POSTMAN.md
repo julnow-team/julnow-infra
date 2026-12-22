@@ -1,7 +1,6 @@
 # Postman
 
 Ready-to-send requests for admin login and categories. Files are in [`postman/`](../postman).
-Not in the collection yet: `POST /api/admin/auth/mfa/resend`.
 
 ## Import
 
