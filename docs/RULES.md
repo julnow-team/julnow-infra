@@ -62,9 +62,13 @@ All services use Gradle (`build.gradle`, `settings.gradle`) and `application.yam
 
 ```
 lib/
-├── core/        theme, router, network, widgets
-└── features/<feature>/presentation/   screens
+├── core/        network, router, theme, l10n, widgets
+└── features/<feature>/
+    ├── data/            model + repository (the API call)
+    └── presentation/    providers, screens, widgets
 ```
+
+`test/` has the same folders. How to add a feature: [MOBILE.md](MOBILE.md).
 
 **Admin web (React).**
 
@@ -85,6 +89,10 @@ Use colours from `tokens.css` through Tailwind, never hex in a page.
 - Follow the structure that is already in the repo.
 - React: function components only. Keep the login session in `sessionStorage`, never in `localStorage`.
 - Flutter: start with `StatelessWidget`, use `ConsumerWidget` for a Riverpod provider, `StatefulWidget` only for a controller or `dispose()`.
+- Flutter: a widget never uses Dio. Widget → provider → repository → Dio.
+- Flutter: no text in Dart code, it goes in `app_en.arb` and `app_km.arb`. Colours come from `AppColors`.
+- Flutter: use `LoadingView`, `ErrorView` and `EmptyView` for every API screen.
+- Flutter: run `dart format .` before every commit.
 
 ## D6. New service checklist
 
