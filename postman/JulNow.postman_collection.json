@@ -564,7 +564,7 @@
                 "register"
               ]
             },
-            "description": "Mobile sign up. Always makes a TENANT. phone is optional. No token yet, the email must be verified first.",
+            "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -600,7 +600,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. No token yet, the email must be verified first.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -623,7 +623,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 12,\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"+85512345678\",\n  \"role\": \"TENANT\",\n  \"emailVerified\": false\n}"
+              "body": "{\n  \"id\": 12,\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"+85512345678\",\n  \"role\": \"TENANT\",\n  \"emailVerified\": false,\n  \"expiresIn\": 300,\n  \"resendAfter\": 60\n}"
             },
             {
               "name": "409 Email taken",
@@ -646,7 +646,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. No token yet, the email must be verified first.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -692,7 +692,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. No token yet, the email must be verified first.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"12345\",\n  \"password\": \"<your-password>\"\n}",
@@ -716,6 +716,338 @@
                 }
               ],
               "body": "{\n  \"code\": \"VALIDATION_FAILED\",\n  \"detail\": \"phone: must be a Cambodian phone number\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "OTP verify",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const value = pm.response.json().accessToken;",
+                  "    pm.collectionVariables.set('token', value);",
+                  "    pm.environment.set('token', value);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/otp/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "otp",
+                "verify"
+              ]
+            },
+            "description": "The right code verifies the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 Verified",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "verify"
+                  ]
+                },
+                "description": "The right code verifies the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accessToken\": \"<access-token>\"\n}"
+            },
+            {
+              "name": "401 Wrong code",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "verify"
+                  ]
+                },
+                "description": "The right code verifies the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"OTP_INVALID\",\n  \"detail\": \"The code is wrong\",\n  \"attemptsLeft\": 4\n}"
+            },
+            {
+              "name": "401 Expired or used",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "verify"
+                  ]
+                },
+                "description": "The right code verifies the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"OTP_EXPIRED\",\n  \"detail\": \"The code has expired, ask for a new code\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "OTP resend",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/otp/resend",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "otp",
+                "resend"
+              ]
+            },
+            "description": "Sends a new code, the old one stops working. Works 60 seconds after the last code.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dara@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 New code sent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/resend",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "resend"
+                  ]
+                },
+                "description": "Sends a new code, the old one stops working. Works 60 seconds after the last code.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"dara@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"expiresIn\": 300,\n  \"resendAfter\": 60\n}"
+            },
+            {
+              "name": "429 Too soon",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/resend",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "resend"
+                  ]
+                },
+                "description": "Sends a new code, the old one stops working. Works 60 seconds after the last code.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"dara@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "42"
+                }
+              ],
+              "body": "{\n  \"code\": \"OTP_RESEND_TOO_SOON\",\n  \"detail\": \"Wait before asking for a new code\"\n}"
             }
           ]
         }
