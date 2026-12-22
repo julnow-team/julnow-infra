@@ -95,6 +95,7 @@ Before you open it:
 - [ ] The newest `main` is merged in
 - [ ] No merged migration file was changed ([RULES.md](RULES.md) D2)
 - [ ] No passwords or `.env`
+- [ ] API changed: Postman collection updated
 
 ### C4. Review and merge
 

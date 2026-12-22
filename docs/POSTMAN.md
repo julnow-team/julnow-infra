@@ -1,0 +1,44 @@
+# Postman
+
+Ready-to-send requests for admin login and categories. Files are in [`postman/`](../postman).
+Not in the collection yet: `POST /api/admin/auth/mfa/resend`.
+
+## Import
+
+1. Postman → **Import**, choose both files:
+   - `postman/JulNow.postman_collection.json`
+   - `postman/local.postman_environment.json`
+2. Top right, pick the environment **JulNow local** (`baseUrl` = `http://localhost:8090`).
+
+## What must be running
+
+Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) A4).
+
+| Folder | Services |
+|---|---|
+| Auth | Gateway, auth-service |
+| Listing | Gateway, listing-service |
+
+## Run order
+
+1. **Auth → Admin login.** In the body, replace `<your-password>` (the dev login is in [SETUP.md](SETUP.md) A5). `mfaToken` is saved for you.
+2. Find the 6 digit code in the auth-service log: `OTP for admin@julnow.com: <code>` (only in dev).
+3. **Auth → Admin MFA.** Replace `<code-from-log>` with the code and send within 5 minutes. `token` is saved for you.
+4. **Auth → Current admin.** Uses `token`. It lives 60 minutes, then log in again.
+
+**Listing → Categories** is public, no login needed.
+
+Do not export and commit your password, code or tokens. Keep the placeholders.
+
+## Add a request for a new API
+
+1. Add it to the folder of its service. A new service gets a new folder.
+2. Use `{{baseUrl}}` and the Gateway path, never a service port.
+3. Auth: leave **Inherit auth from parent** (Bearer `{{token}}`). Public endpoint: **No Auth**.
+4. Save one example response and one error example (**Save Response → Save as example**). The example keeps a copy of the request, so put the placeholders back first. Take the fields and codes from the [API contract](https://github.com/julnow-team/julnow-admin-web/blob/main/docs/api-contract.md).
+5. Right click the collection → **Export** (v2.1), and save it over `postman/JulNow.postman_collection.json`. Check the diff for passwords and tokens.
+
+## PR rule
+
+Every API PR updates the collection: the request, an example response and an error example.
+The collection is in this repo, so an API change in a service needs a small PR here too.
