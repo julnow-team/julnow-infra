@@ -96,8 +96,9 @@ The first run downloads Gradle and libraries (a few minutes, needs internet). Ch
 2. **Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JVM**: **21**.
 3. **File → Project Structure → Project → SDK**: **21** (not in the list: **Add SDK → Download JDK → 21**).
 4. Wait for the Gradle import, open `...Application.java`, click the green ▶.
-5. auth-service (and the Gateway) need the `dev` profile: **Run → Edit Configurations → Active profiles**: `dev`.
-   Without it, auth-service stops at start because `JWT_SECRET` is not set. `bootRun` sets `dev` by itself.
+5. auth-service, listing-service and the Gateway need the `dev` profile: **Run → Edit Configurations → Active profiles**: `dev`.
+   Without it they stop at start: `JWT_SECRET` (auth-service, Gateway) or `INTERNAL_API_SECRET` (listing-service) is not set.
+   `bootRun` sets `dev` by itself. On an empty database, listing-service in `dev` also adds demo listings.
 
 Database login for IntelliJ Database or any SQL tool: host `localhost`, port `5433`, user `julnow`, password `julnow_dev_password`, databases `julnow_auth`, `julnow_listing`, `julnow_booking`. This password is for your own laptop only. Real secrets go in `.env`, never committed.
 
