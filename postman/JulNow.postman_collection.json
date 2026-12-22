@@ -564,7 +564,7 @@
                 "register"
               ]
             },
-            "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet.",
+            "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -600,7 +600,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -646,7 +646,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -692,7 +692,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"12345\",\n  \"password\": \"<your-password>\"\n}",
@@ -716,6 +716,102 @@
                 }
               ],
               "body": "{\n  \"code\": \"VALIDATION_FAILED\",\n  \"detail\": \"phone: must be a Cambodian phone number\"\n}"
+            },
+            {
+              "name": "409 Phone taken",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PHONE_TAKEN\",\n  \"detail\": \"This phone number already has an account\"\n}"
+            },
+            {
+              "name": "429 Too soon",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "42"
+                }
+              ],
+              "body": "{\n  \"code\": \"OTP_RESEND_TOO_SOON\",\n  \"detail\": \"Wait before asking for a new code\"\n}"
             }
           ]
         },
@@ -756,10 +852,10 @@
                 "verify"
               ]
             },
-            "description": "The right code verifies the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+            "description": "The right code and the password from Register verify the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\"\n}",
+              "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\",\n  \"password\": \"<your-password>\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -793,10 +889,10 @@
                     "verify"
                   ]
                 },
-                "description": "The right code verifies the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+                "description": "The right code and the password from Register verify the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\"\n}",
+                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\",\n  \"password\": \"<your-password>\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -840,10 +936,10 @@
                     "verify"
                   ]
                 },
-                "description": "The right code verifies the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+                "description": "The right code and the password from Register verify the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\"\n}",
+                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\",\n  \"password\": \"<your-password>\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -887,10 +983,10 @@
                     "verify"
                   ]
                 },
-                "description": "The right code verifies the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+                "description": "The right code and the password from Register verify the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\"\n}",
+                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\",\n  \"password\": \"<your-password>\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -911,6 +1007,53 @@
                 }
               ],
               "body": "{\n  \"code\": \"OTP_EXPIRED\",\n  \"detail\": \"The code has expired, ask for a new code\"\n}"
+            },
+            {
+              "name": "401 Password changed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "verify"
+                  ]
+                },
+                "description": "The right code and the password from Register verify the email. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"dara@example.com\",\n  \"code\": \"<code-from-log>\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PASSWORD_CHANGED\",\n  \"detail\": \"This is not the password of the last register, register again\"\n}"
             }
           ]
         },
