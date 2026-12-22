@@ -542,6 +542,182 @@
               "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"detail\": \"Login is required\"\n}"
             }
           ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Mobile sign up. Always makes a TENANT. phone is optional. No token yet, the email must be verified first.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. No token yet, the email must be verified first.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 12,\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"+85512345678\",\n  \"role\": \"TENANT\",\n  \"emailVerified\": false\n}"
+            },
+            {
+              "name": "409 Email taken",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. No token yet, the email must be verified first.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"EMAIL_TAKEN\",\n  \"detail\": \"This email already has an account\"\n}"
+            },
+            {
+              "name": "400 Bad phone",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                },
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. No token yet, the email must be verified first.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"12345\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"VALIDATION_FAILED\",\n  \"detail\": \"phone: must be a Cambodian phone number\"\n}"
+            }
+          ]
         }
       ]
     },
