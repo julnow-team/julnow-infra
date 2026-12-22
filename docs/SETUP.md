@@ -119,6 +119,8 @@ Run `npm install` again after a pull that changes `package.json`.
 
 ## A6. Run the mobile app
 
+Home loads the categories from the real API, so start the database, listing-service and the Gateway first (A4).
+
 1. Android Studio: **More Actions → Virtual Device Manager → + → Create Virtual Device → Pixel 8 → Next**, newest system image, **Finish** (once).
 2. Start the emulator and the app (use the IDs from `flutter emulators` and `flutter devices`):
 
@@ -133,6 +135,8 @@ The first build takes 2 to 5 minutes. `r` reloads, `q` quits. From the emulator 
 
 Real phone: turn on **USB debugging**, same Wi-Fi as the laptop, and run `flutter run --dart-define=API_URL=http://<your-ip>:8090` (find the IP with `ipconfig`).
 
+Folders and how to add a screen: [MOBILE.md](MOBILE.md).
+
 ## A7. Check it works
 
 | What | Open or run | You should see |
@@ -143,7 +147,7 @@ Real phone: turn on **USB debugging**, same Wi-Fi as the laptop, and run `flutte
 | Flyway | the service log | `Successfully validated 1 migration` |
 | Routing | `(Invoke-WebRequest http://localhost:8090/api/categories -SkipHttpErrorCheck).StatusCode` | `404` = reached listing. `503` = listing is not running. |
 | Admin web | http://localhost:5173 | the login page |
-| Mobile | the emulator | the JulNow home screen |
+| Mobile | the emulator | Home with the cards All, Rental, Stay, Travel |
 
 A database has tables only after its service has run once.
 
@@ -172,6 +176,10 @@ A database has tables only after its service has run once.
 | A Spring class does nothing, no error | Wrong package (see [RULES.md](RULES.md) D4). |
 | `flutter emulators --launch <...>` ParserError | Replace `<...>` with the real ID, for example `Pixel_8`. |
 | The app can't reach the API from a real phone | Use your laptop's IP (A6), not `10.0.2.2`. |
+| Mobile: `Can't connect. Check your internet and try again.` | The app can't reach the Gateway. Start it (A4), check the port in `API_URL`, then tap **Try again**. |
+| Mobile: `Something went wrong. Please try again later.` on Home | The Gateway answers but listing-service is down (`503`) or has an error. Start it (A4) or read its log. |
+| Mobile: Android build fails at `:jni:compileDebugJavaWithJavac` | `shared_preferences_android` must stay at `2.4.28` in `pubspec.yaml` (`dependency_overrides`). Restore that line and `pubspec.lock`, then `flutter pub get`. |
+| Mobile: Kotlin build error when the project is on `D:` and the pub cache is on `C:` | Add the line `kotlin.incremental=false` to `C:\Users\<you>\.gradle\gradle.properties`, then run again. |
 | `npm` is not recognized | Install Node.js (A1), open a new terminal. |
 | Admin web: `blocked by CORS policy` | Pull and restart julnow-gateway (it allows `http://localhost:5173`). |
 | Admin web: blank page | Check `.env.local` (A5) and the browser console (F12). |
