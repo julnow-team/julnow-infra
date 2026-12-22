@@ -25,8 +25,9 @@ Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) 
 3. **Auth → Admin MFA.** Replace `<code-from-log>` with the code and send within 5 minutes. `token` is saved for you.
 4. **Auth → Current admin.** Uses `token`. It lives 60 minutes, then log in again.
 
-**Auth → Register** (mobile) is public. Replace `<your-password>`, and change the email and the phone each time (or remove the phone), a used one gives `409`.
-Then take the code from the auth-service log, `OTP for <email>: <code>`, and send **Auth → OTP verify** with the same email. `token` is saved for you.
+**Auth → Register** (mobile) is public. Replace `<your-password>`, and change the email and the phone each time (or remove the phone), a verified one gives `409`.
+The same email works again after 60 seconds while it is not verified. A phone of another account that is not verified is free after 5 minutes.
+Then take the code from the auth-service log, `OTP for <email>: <code>`, and send **Auth → OTP verify** with the same email and password. `token` is saved for you.
 **Auth → Upgrade to owner** uses this token, starts the trial and saves the new `token`. It works once per user.
 
 **Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
