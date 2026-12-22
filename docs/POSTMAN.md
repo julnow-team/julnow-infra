@@ -32,7 +32,7 @@ Then take the code from the auth-service log, `OTP for <email>: <code>`, and sen
 
 **Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
 
-**Booking → Create booking** needs the token of a tenant or owner, not the admin one. It works for real only when listing-service has `GET /internal/listings/{id}`.
+**Booking → Create booking** needs the token of a tenant or owner, not the admin one. booking-service and listing-service must run with the same `INTERNAL_API_SECRET` ([SETUP.md](SETUP.md) A4). Never put it in Postman.
 
 Do not export and commit your password, code or tokens. Keep the placeholders.
 

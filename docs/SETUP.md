@@ -88,6 +88,13 @@ cd D:\julnow\julnow-auth-service
 .\gradlew.bat bootRun
 ```
 
+booking-service calls listing-service with a shared secret and does not start without it. Set the same text (32 characters or
+more, your own, never commit it) in **both** terminals before `bootRun`. In IntelliJ: **Edit Configurations → Environment variables**.
+
+```powershell
+$env:INTERNAL_API_SECRET = "<your-secret>"
+```
+
 The first run downloads Gradle and libraries (a few minutes, needs internet). Check: the log ends with `Started ...Application`. Stop with `Ctrl+C`.
 
 **Or in IntelliJ:**
