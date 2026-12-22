@@ -1,0 +1,657 @@
+{
+  "info": {
+    "name": "JulNow",
+    "description": "JulNow APIs through the Gateway. How to use: docs/POSTMAN.md in julnow-infra.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "mfaToken",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Admin login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const value = pm.response.json().mfaToken;",
+                  "    pm.collectionVariables.set('mfaToken', value);",
+                  "    pm.environment.set('mfaToken', value);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Step 1. Sends a 6 digit code by email (dev: see the auth-service log). login is a username or an email. Saves mfaToken.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"admin\",\n  \"password\": \"<your-password>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 Code sent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Step 1. Sends a 6 digit code by email (dev: see the auth-service log). login is a username or an email. Saves mfaToken.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"login\": \"admin\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"mfaToken\": \"<mfa-token>\",\n  \"expiresIn\": 300,\n  \"resendAfter\": 60\n}"
+            },
+            {
+              "name": "401 Wrong password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Step 1. Sends a 6 digit code by email (dev: see the auth-service log). login is a username or an email. Saves mfaToken.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"login\": \"admin\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LOGIN_INVALID\",\n  \"detail\": \"Wrong login or password\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin MFA",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const value = pm.response.json().accessToken;",
+                  "    pm.collectionVariables.set('token', value);",
+                  "    pm.environment.set('token', value);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/mfa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "mfa"
+              ]
+            },
+            "description": "Step 2. Put the 6 digit code in code. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mfaToken\": \"{{mfaToken}}\",\n  \"code\": \"<code-from-log>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 Logged in",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/mfa",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "mfa"
+                  ]
+                },
+                "description": "Step 2. Put the 6 digit code in code. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"mfaToken\": \"{{mfaToken}}\",\n  \"code\": \"<code-from-log>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accessToken\": \"<access-token>\",\n  \"admin\": {\n    \"fullName\": \"Super Admin\",\n    \"username\": \"admin\",\n    \"roleCode\": \"SUPER_ADMIN\",\n    \"roleName\": \"Super Admin\",\n    \"avatarUrl\": null,\n    \"permissions\": [\n      \"OVERVIEW_VIEW\",\n      \"USERS_VIEW\",\n      \"USERS_MANAGE\",\n      \"LISTINGS_VIEW\",\n      \"LISTINGS_MODERATE\",\n      \"REPORTS_MANAGE\",\n      \"PAYMENTS_VIEW\",\n      \"PAYMENTS_MANAGE\",\n      \"SETTINGS_MANAGE\",\n      \"ADMINS_MANAGE\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "401 Wrong code",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/mfa",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "mfa"
+                  ]
+                },
+                "description": "Step 2. Put the 6 digit code in code. Saves accessToken into token. The code lives 5 minutes, 5 tries.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"mfaToken\": \"{{mfaToken}}\",\n  \"code\": \"<code-from-log>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"MFA_INVALID\",\n  \"detail\": \"The code is wrong\",\n  \"attemptsLeft\": 4\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin MFA resend",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/mfa/resend",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "mfa",
+                "resend"
+              ]
+            },
+            "description": "Sends a new code for the same mfaToken: new 5 minutes, tries start again. Wait 60 seconds after the last code.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mfaToken\": \"{{mfaToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 New code sent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/mfa/resend",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "mfa",
+                    "resend"
+                  ]
+                },
+                "description": "Sends a new code for the same mfaToken: new 5 minutes, tries start again. Wait 60 seconds after the last code.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"mfaToken\": \"{{mfaToken}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"expiresIn\": 300,\n  \"resendAfter\": 60\n}"
+            },
+            {
+              "name": "429 Too early to resend",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/mfa/resend",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "mfa",
+                    "resend"
+                  ]
+                },
+                "description": "Sends a new code for the same mfaToken: new 5 minutes, tries start again. Wait 60 seconds after the last code.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"mfaToken\": \"{{mfaToken}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "42"
+                }
+              ],
+              "body": "{\n  \"code\": \"MFA_RESEND_TOO_SOON\",\n  \"detail\": \"Wait before asking for a new code\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Current admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "me"
+              ]
+            },
+            "description": "The logged in admin. Needs the token from step 2."
+          },
+          "response": [
+            {
+              "name": "200 Admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "me"
+                  ]
+                },
+                "description": "The logged in admin. Needs the token from step 2."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"fullName\": \"Super Admin\",\n  \"username\": \"admin\",\n  \"roleCode\": \"SUPER_ADMIN\",\n  \"roleName\": \"Super Admin\",\n  \"avatarUrl\": null,\n  \"permissions\": [\n    \"OVERVIEW_VIEW\",\n    \"USERS_VIEW\",\n    \"USERS_MANAGE\",\n    \"LISTINGS_VIEW\",\n    \"LISTINGS_MODERATE\",\n    \"REPORTS_MANAGE\",\n    \"PAYMENTS_VIEW\",\n    \"PAYMENTS_MANAGE\",\n    \"SETTINGS_MANAGE\",\n    \"ADMINS_MANAGE\"\n  ]\n}"
+            },
+            {
+              "name": "401 No token or bad token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "me"
+                  ]
+                },
+                "description": "The logged in admin. Needs the token from step 2."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"detail\": \"Login is required\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Listing",
+      "item": [
+        {
+          "name": "Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept-Language",
+                "value": "en",
+                "description": "en or km, other values give en"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            },
+            "description": "Public. Active categories and subcategories.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 Categories",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en",
+                    "description": "en or km, other values give en"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "categories"
+                  ]
+                },
+                "description": "Public. Active categories and subcategories.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"code\": \"RENTAL\",\n    \"name\": \"Rental\",\n    \"imageUrl\": null,\n    \"subcategories\": [\n      {\n        \"code\": \"ROOM\",\n        \"name\": \"Room\",\n        \"defaultPriceUnit\": \"MONTH\"\n      },\n      {\n        \"code\": \"CONDO\",\n        \"name\": \"Condo\",\n        \"defaultPriceUnit\": \"MONTH\"\n      },\n      {\n        \"code\": \"APARTMENT\",\n        \"name\": \"Apartment\",\n        \"defaultPriceUnit\": \"MONTH\"\n      }\n    ]\n  },\n  {\n    \"code\": \"STAY\",\n    \"name\": \"Stay\",\n    \"imageUrl\": null,\n    \"subcategories\": [\n      {\n        \"code\": \"HOTEL\",\n        \"name\": \"Hotel\",\n        \"defaultPriceUnit\": \"NIGHT\"\n      },\n      {\n        \"code\": \"RESORT\",\n        \"name\": \"Resort\",\n        \"defaultPriceUnit\": \"NIGHT\"\n      },\n      {\n        \"code\": \"VILLA\",\n        \"name\": \"Villa\",\n        \"defaultPriceUnit\": \"NIGHT\"\n      }\n    ]\n  },\n  {\n    \"code\": \"TRAVEL\",\n    \"name\": \"Travel\",\n    \"imageUrl\": null,\n    \"subcategories\": [\n      {\n        \"code\": \"MOTO\",\n        \"name\": \"Motorbike\",\n        \"defaultPriceUnit\": \"DAY\"\n      },\n      {\n        \"code\": \"CAR\",\n        \"name\": \"Car\",\n        \"defaultPriceUnit\": \"DAY\"\n      },\n      {\n        \"code\": \"BIKE\",\n        \"name\": \"Bicycle\",\n        \"defaultPriceUnit\": \"DAY\"\n      }\n    ]\n  }\n]"
+            },
+            {
+              "name": "503 listing-service is not running",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept-Language",
+                    "value": "en",
+                    "description": "en or km, other values give en"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "categories"
+                  ]
+                },
+                "description": "Public. Active categories and subcategories.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": \"listing-service is not running\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
