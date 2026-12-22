@@ -29,6 +29,7 @@ Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) 
 **Auth → Register** (mobile) is public. Replace `<your-password>`, and change the email and the phone each time (or remove the phone), a verified one gives `409`.
 The same email works again after 60 seconds while it is not verified. A phone of another account that is not verified is free after 5 minutes.
 Then take the code from the auth-service log, `OTP for <email>: <code>`, and send **Auth → OTP verify** with the same email and password. `token` is saved for you.
+**Auth → User login** gets a new `token` later, with the email or the phone.
 **Auth → Upgrade to owner** uses this token, starts the trial and saves the new `token`. It works once per user.
 
 **Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.

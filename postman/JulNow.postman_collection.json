@@ -564,7 +564,7 @@
                 "register"
               ]
             },
-            "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
+            "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended, deleted and admin accounts, and for a phone of another sign up with a code that is not expired.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -600,7 +600,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended, deleted and admin accounts, and for a phone of another sign up with a code that is not expired.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -646,7 +646,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended, deleted and admin accounts, and for a phone of another sign up with a code that is not expired.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -692,7 +692,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended, deleted and admin accounts, and for a phone of another sign up with a code that is not expired.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"12345\",\n  \"password\": \"<your-password>\"\n}",
@@ -738,7 +738,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended, deleted and admin accounts, and for a phone of another sign up with a code that is not expired.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -784,7 +784,7 @@
                     "register"
                   ]
                 },
-                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended and deleted accounts, and for a phone of another sign up that still has a working code.",
+                "description": "Mobile sign up. Always makes a TENANT. phone is optional. Sends a 6 digit code by email (dev: see the auth-service log). No token yet. An email that was never verified can register again after 60 seconds, the old data is replaced. 409 is for verified, suspended, deleted and admin accounts, and for a phone of another sign up with a code that is not expired.",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"012345678\",\n  \"password\": \"<your-password>\"\n}",
@@ -1401,6 +1401,289 @@
                 }
               ],
               "body": "{\n  \"code\": \"ALREADY_OWNER\",\n  \"detail\": \"This account is already an owner\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "User login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const value = pm.response.json().accessToken;",
+                  "    pm.collectionVariables.set('token', value);",
+                  "    pm.environment.set('token', value);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login of a tenant or owner with email or phone. No MFA. Saves accessToken into token (60 minutes). Admins use Admin login.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"dara@example.com\",\n  \"password\": \"<your-password>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 Logged in",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Login of a tenant or owner with email or phone. No MFA. Saves accessToken into token (60 minutes). Admins use Admin login.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"login\": \"dara@example.com\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accessToken\": \"<access-token>\"\n}"
+            },
+            {
+              "name": "400 No password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Login of a tenant or owner with email or phone. No MFA. Saves accessToken into token (60 minutes). Admins use Admin login.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"login\": \"dara@example.com\",\n  \"password\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"VALIDATION_FAILED\",\n  \"detail\": \"password: must not be blank\"\n}"
+            },
+            {
+              "name": "401 Wrong login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Login of a tenant or owner with email or phone. No MFA. Saves accessToken into token (60 minutes). Admins use Admin login.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"login\": \"dara@example.com\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LOGIN_INVALID\",\n  \"detail\": \"Wrong login or password\"\n}"
+            },
+            {
+              "name": "403 Email not verified",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Login of a tenant or owner with email or phone. No MFA. Saves accessToken into token (60 minutes). Admins use Admin login.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"login\": \"dara@example.com\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"EMAIL_NOT_VERIFIED\",\n  \"detail\": \"Verify your email first\"\n}"
+            },
+            {
+              "name": "403 Suspended",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Login of a tenant or owner with email or phone. No MFA. Saves accessToken into token (60 minutes). Admins use Admin login.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"login\": \"dara@example.com\",\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"ACCOUNT_SUSPENDED\",\n  \"detail\": \"This account is suspended\"\n}"
             }
           ]
         }
