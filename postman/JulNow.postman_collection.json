@@ -826,6 +826,240 @@
               "body": "{\n  \"detail\": \"listing-service is not running\"\n}"
             }
           ]
+        },
+        {
+          "name": "Listings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings?category=RENTAL&subcategory=ROOM&q=studio&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "RENTAL",
+                  "description": "Category code"
+                },
+                {
+                  "key": "subcategory",
+                  "value": "ROOM",
+                  "description": "Subcategory code"
+                },
+                {
+                  "key": "q",
+                  "value": "studio",
+                  "description": "Part of the title"
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "Starts at 0"
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "1 to 50"
+                }
+              ]
+            },
+            "description": "Public. ACTIVE listings, newest first. All parameters are optional.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 Listings",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings?category=RENTAL&subcategory=ROOM&q=studio&page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "RENTAL",
+                      "description": "Category code"
+                    },
+                    {
+                      "key": "subcategory",
+                      "value": "ROOM",
+                      "description": "Subcategory code"
+                    },
+                    {
+                      "key": "q",
+                      "value": "studio",
+                      "description": "Part of the title"
+                    },
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "description": "Starts at 0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "description": "1 to 50"
+                    }
+                  ]
+                },
+                "description": "Public. ACTIVE listings, newest first. All parameters are optional.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 31,\n      \"title\": \"Studio near AEON Mall\",\n      \"category\": \"RENTAL\",\n      \"subcategory\": \"ROOM\",\n      \"price\": 250.0,\n      \"priceUnit\": \"MONTH\",\n      \"discountType\": \"NONE\",\n      \"discountValue\": 0.0,\n      \"province\": \"Phnom Penh\",\n      \"area\": \"BKK1\",\n      \"availability\": \"AVAILABLE\",\n      \"coverUrl\": \"https://example.com/photos/1.jpg\",\n      \"ratingAvg\": 4.5,\n      \"ratingCount\": 12,\n      \"createdAt\": \"2026-12-01T08:30:00Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 10,\n  \"totalItems\": 1,\n  \"totalPages\": 1\n}"
+            },
+            {
+              "name": "400 Size is over 50",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings?size=51",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings"
+                  ],
+                  "query": [
+                    {
+                      "key": "size",
+                      "value": "51",
+                      "description": "1 to 50"
+                    }
+                  ]
+                },
+                "description": "Public. ACTIVE listings, newest first. All parameters are optional.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"VALIDATION_FAILED\",\n  \"detail\": \"Request is not valid\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Listing detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31"
+              ]
+            },
+            "description": "Public. One ACTIVE listing. Change 31 to an id from the list.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 Listing detail",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31"
+                  ]
+                },
+                "description": "Public. One ACTIVE listing. Change 31 to an id from the list.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 31,\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"category\": \"RENTAL\",\n  \"subcategory\": \"ROOM\",\n  \"price\": 250.0,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0.0,\n  \"feeType\": \"PERCENT\",\n  \"feeValue\": 5.0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"ratingAvg\": 4.5,\n  \"ratingCount\": 12,\n  \"photos\": [\n    {\n      \"url\": \"https://example.com/photos/1.jpg\",\n      \"sortOrder\": 0\n    }\n  ],\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28.0,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null,\n  \"createdAt\": \"2026-12-01T08:30:00Z\"\n}"
+            },
+            {
+              "name": "404 Not found or not ACTIVE",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31"
+                  ]
+                },
+                "description": "Public. One ACTIVE listing. Change 31 to an id from the list.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LISTING_NOT_FOUND\",\n  \"detail\": \"Listing not found\"\n}"
+            }
+          ]
         }
       ]
     }

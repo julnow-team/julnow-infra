@@ -1,6 +1,6 @@
 # Postman
 
-Ready-to-send requests for admin login, mobile sign up and categories. Files are in [`postman/`](../postman).
+Ready-to-send requests for admin login, mobile sign up, categories and listings. Files are in [`postman/`](../postman).
 
 ## Import
 
@@ -25,9 +25,9 @@ Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) 
 3. **Auth → Admin MFA.** Replace `<code-from-log>` with the code and send within 5 minutes. `token` is saved for you.
 4. **Auth → Current admin.** Uses `token`. It lives 60 minutes, then log in again.
 
-**Auth → Register** (mobile) is public. Change the email and the phone each time (or remove the phone), a used one gives `409`.
+**Auth → Register** (mobile) is public. Replace `<your-password>`, and change the email and the phone each time (or remove the phone), a used one gives `409`.
 
-**Listing → Categories** is public, no login needed.
+**Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
 
 Do not export and commit your password, code or tokens. Keep the placeholders.
 
