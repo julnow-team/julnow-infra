@@ -1,6 +1,6 @@
 # Postman
 
-Ready-to-send requests for admin login and categories. Files are in [`postman/`](../postman).
+Ready-to-send requests for admin login, categories and listings. Files are in [`postman/`](../postman).
 
 ## Import
 
@@ -26,7 +26,7 @@ Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) 
 3. **Auth → Admin MFA.** Replace `<code-from-log>` with the code and send within 5 minutes. `token` is saved for you.
 4. **Auth → Current admin.** Uses `token`. It lives 60 minutes, then log in again.
 
-**Listing → Categories** is public, no login needed.
+**Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
 
 **Booking → Create booking** needs the token of a tenant or owner, not the admin one. It works for real only when listing-service has `GET /internal/listings/{id}`.
 
