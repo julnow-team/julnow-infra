@@ -1050,6 +1050,216 @@
               "body": "{\n  \"code\": \"OTP_RESEND_TOO_SOON\",\n  \"detail\": \"Wait before asking for a new code\"\n}"
             }
           ]
+        },
+        {
+          "name": "Upgrade to owner",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const value = pm.response.json().accessToken;",
+                  "    pm.collectionVariables.set('token', value);",
+                  "    pm.environment.set('token', value);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/upgrade-to-owner",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "upgrade-to-owner"
+              ]
+            },
+            "description": "A tenant becomes an owner and the 14 day trial starts. Uses the token from OTP verify, no body. Saves the new accessToken into token."
+          },
+          "response": [
+            {
+              "name": "200 Owner with a trial",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/upgrade-to-owner",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "upgrade-to-owner"
+                  ]
+                },
+                "description": "A tenant becomes an owner and the 14 day trial starts. Uses the token from OTP verify, no body. Saves the new accessToken into token."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"accessToken\": \"<access-token>\",\n  \"user\": {\n    \"id\": 12,\n    \"fullName\": \"Sok Dara\",\n    \"email\": \"dara@example.com\",\n    \"phone\": \"+85512345678\",\n    \"role\": \"OWNER\",\n    \"emailVerified\": true\n  },\n  \"subscription\": {\n    \"planCode\": \"TRIAL\",\n    \"status\": \"TRIALING\",\n    \"startedAt\": \"2026-12-22T08:30:00Z\",\n    \"endsAt\": \"2027-01-05T08:30:00Z\"\n  }\n}"
+            },
+            {
+              "name": "401 No token",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/upgrade-to-owner",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "upgrade-to-owner"
+                  ]
+                },
+                "description": "A tenant becomes an owner and the 14 day trial starts. Uses the token from OTP verify, no body. Saves the new accessToken into token."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"detail\": \"Login is required\"\n}"
+            },
+            {
+              "name": "403 Email not verified",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/upgrade-to-owner",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "upgrade-to-owner"
+                  ]
+                },
+                "description": "A tenant becomes an owner and the 14 day trial starts. Uses the token from OTP verify, no body. Saves the new accessToken into token."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"EMAIL_NOT_VERIFIED\",\n  \"detail\": \"Verify your email first\"\n}"
+            },
+            {
+              "name": "403 Suspended",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/upgrade-to-owner",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "upgrade-to-owner"
+                  ]
+                },
+                "description": "A tenant becomes an owner and the 14 day trial starts. Uses the token from OTP verify, no body. Saves the new accessToken into token."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"ACCOUNT_SUSPENDED\",\n  \"detail\": \"This account is suspended\"\n}"
+            },
+            {
+              "name": "403 Admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/upgrade-to-owner",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "upgrade-to-owner"
+                  ]
+                },
+                "description": "A tenant becomes an owner and the 14 day trial starts. Uses the token from OTP verify, no body. Saves the new accessToken into token."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"Admins can't become owners\"\n}"
+            },
+            {
+              "name": "409 Already an owner",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/upgrade-to-owner",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "upgrade-to-owner"
+                  ]
+                },
+                "description": "A tenant becomes an owner and the 14 day trial starts. Uses the token from OTP verify, no body. Saves the new accessToken into token."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"ALREADY_OWNER\",\n  \"detail\": \"This account is already an owner\"\n}"
+            }
+          ]
         }
       ]
     },
