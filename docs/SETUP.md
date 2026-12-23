@@ -95,6 +95,15 @@ more, your own, never commit it) in **both** terminals before `bootRun`. In Inte
 $env:INTERNAL_API_SECRET = "<your-secret>"
 ```
 
+listing-service saves uploaded photos in the folder `PHOTOS_DIR`. The default `./uploads` depends on where the service is
+started (IntelliJ or `bootRun`), so photos can seem lost. Set one full path, once per laptop, then open the terminal and IntelliJ again:
+
+```powershell
+[Environment]::SetEnvironmentVariable('PHOTOS_DIR', 'D:\julnow\photos', 'User')
+```
+
+**Back up this folder together with the database.** The database has only the photo links, the files are only here.
+
 The first run downloads Gradle and libraries (a few minutes, needs internet). Check: the log ends with `Started ...Application`. Stop with `Ctrl+C`.
 
 **Or in IntelliJ:**
