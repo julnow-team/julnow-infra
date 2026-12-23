@@ -2151,6 +2151,209 @@
               "body": "{\n  \"code\": \"DATES_NOT_AVAILABLE\",\n  \"detail\": \"These dates are already booked\"\n}"
             }
           ]
+        },
+        {
+          "name": "My bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/me?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "me"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "status",
+                  "value": "CONFIRMED",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Your own bookings, newest first. Needs the token of a TENANT or OWNER, an admin token gives 403. size is 1 to 50. status is optional: PENDING, CONFIRMED, CHECKED_IN, COMPLETED or CANCELLED."
+          },
+          "response": [
+            {
+              "name": "200 My bookings",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/me?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "me"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    },
+                    {
+                      "key": "status",
+                      "value": "CONFIRMED",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Your own bookings, newest first. Needs the token of a TENANT or OWNER, an admin token gives 403. size is 1 to 50. status is optional: PENDING, CONFIRMED, CHECKED_IN, COMPLETED or CANCELLED."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 5,\n      \"bookingCode\": \"KH-230805\",\n      \"listingId\": 31,\n      \"listingTitle\": \"Room near the river\",\n      \"category\": \"STAY\",\n      \"startDate\": \"2027-01-10\",\n      \"endDate\": \"2027-01-12\",\n      \"adults\": 2,\n      \"children\": 0,\n      \"guestName\": \"Sok Dara\",\n      \"guestEmail\": \"dara@example.com\",\n      \"guestPhone\": \"+855 12 345 678\",\n      \"unitPrice\": 50,\n      \"priceUnit\": \"NIGHT\",\n      \"quantity\": 2,\n      \"subtotal\": 100,\n      \"discountAmount\": 10,\n      \"taxesFees\": 4.5,\n      \"total\": 94.5,\n      \"paymentMethod\": \"PAY_AT_PROPERTY\",\n      \"paymentStatus\": \"UNPAID\",\n      \"status\": \"CONFIRMED\",\n      \"createdAt\": \"2026-12-22T08:30:00Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 10,\n  \"totalItems\": 1,\n  \"totalPages\": 1\n}"
+            },
+            {
+              "name": "401 No token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/me?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "me"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    },
+                    {
+                      "key": "status",
+                      "value": "CONFIRMED",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Your own bookings, newest first. Needs the token of a TENANT or OWNER, an admin token gives 403. size is 1 to 50. status is optional: PENDING, CONFIRMED, CHECKED_IN, COMPLETED or CANCELLED."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"detail\": \"Login is required\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Booking detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "5"
+              ]
+            },
+            "description": "One booking you made. Needs the token of a TENANT or OWNER. Change 5 to an id from My bookings."
+          },
+          "response": [
+            {
+              "name": "200 Booking",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "5"
+                  ]
+                },
+                "description": "One booking you made. Needs the token of a TENANT or OWNER. Change 5 to an id from My bookings."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 5,\n  \"bookingCode\": \"KH-230805\",\n  \"listingId\": 31,\n  \"listingTitle\": \"Room near the river\",\n  \"category\": \"STAY\",\n  \"startDate\": \"2027-01-10\",\n  \"endDate\": \"2027-01-12\",\n  \"adults\": 2,\n  \"children\": 0,\n  \"guestName\": \"Sok Dara\",\n  \"guestEmail\": \"dara@example.com\",\n  \"guestPhone\": \"+855 12 345 678\",\n  \"unitPrice\": 50,\n  \"priceUnit\": \"NIGHT\",\n  \"quantity\": 2,\n  \"subtotal\": 100,\n  \"discountAmount\": 10,\n  \"taxesFees\": 4.5,\n  \"total\": 94.5,\n  \"paymentMethod\": \"PAY_AT_PROPERTY\",\n  \"paymentStatus\": \"UNPAID\",\n  \"status\": \"CONFIRMED\",\n  \"createdAt\": \"2026-12-22T08:30:00Z\"\n}"
+            },
+            {
+              "name": "404 Not found or not yours",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "5"
+                  ]
+                },
+                "description": "One booking you made. Needs the token of a TENANT or OWNER. Change 5 to an id from My bookings."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"BOOKING_NOT_FOUND\",\n  \"detail\": \"Booking not found\"\n}"
+            }
+          ]
         }
       ]
     }
