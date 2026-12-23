@@ -2028,6 +2028,518 @@
               "body": "{\n  \"code\": \"LISTING_NOT_FOUND\",\n  \"detail\": \"Listing not found\"\n}"
             }
           ]
+        },
+        {
+          "name": "Create listing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings"
+              ]
+            },
+            "description": "A new listing is always PENDING_REVIEW. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subcategory\": \"ROOM\",\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"price\": 250,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings"
+                  ]
+                },
+                "description": "A new listing is always PENDING_REVIEW. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subcategory\": \"ROOM\",\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"price\": 250,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 31,\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"category\": \"RENTAL\",\n  \"subcategory\": \"ROOM\",\n  \"status\": \"PENDING_REVIEW\",\n  \"price\": 250.0,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0.0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0.0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"ratingAvg\": 0.0,\n  \"ratingCount\": 0,\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"photos\": [],\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null,\n  \"moderation\": null,\n  \"createdAt\": \"2026-12-01T08:30:00Z\",\n  \"updatedAt\": \"2026-12-01T08:30:00Z\"\n}"
+            },
+            {
+              "name": "400 Missing title",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings"
+                  ]
+                },
+                "description": "A new listing is always PENDING_REVIEW. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subcategory\": \"ROOM\",\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"price\": 250,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"VALIDATION_FAILED\",\n  \"detail\": \"title: must not be null\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Edit listing",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31"
+              ]
+            },
+            "description": "Replaces the whole listing. Only ACTIVE and CHANGES_REQUESTED, the status stays. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subcategory\": \"ROOM\",\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"price\": 250,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 Saved",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31"
+                  ]
+                },
+                "description": "Replaces the whole listing. Only ACTIVE and CHANGES_REQUESTED, the status stays. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subcategory\": \"ROOM\",\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"price\": 250,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 31,\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"category\": \"RENTAL\",\n  \"subcategory\": \"ROOM\",\n  \"status\": \"CHANGES_REQUESTED\",\n  \"price\": 250.0,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0.0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0.0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"ratingAvg\": 0.0,\n  \"ratingCount\": 0,\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"photos\": [],\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null,\n  \"moderation\": {\n    \"action\": \"REQUEST_CHANGES\",\n    \"reason\": \"Please add real photos.\",\n    \"createdAt\": \"2026-12-01T10:00:00Z\"\n  },\n  \"createdAt\": \"2026-12-01T08:30:00Z\",\n  \"updatedAt\": \"2026-12-02T09:00:00Z\"\n}"
+            },
+            {
+              "name": "409 Listing is in review",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31"
+                  ]
+                },
+                "description": "Replaces the whole listing. Only ACTIVE and CHANGES_REQUESTED, the status stays. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subcategory\": \"ROOM\",\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"price\": 250,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"STATUS_INVALID\",\n  \"detail\": \"This action is not allowed for the current status\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Resubmit listing",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/resubmit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "resubmit"
+              ]
+            },
+            "description": "CHANGES_REQUESTED back to PENDING_REVIEW, no body. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+          },
+          "response": [
+            {
+              "name": "200 In review again",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/resubmit",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "resubmit"
+                  ]
+                },
+                "description": "CHANGES_REQUESTED back to PENDING_REVIEW, no body. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 31,\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"category\": \"RENTAL\",\n  \"subcategory\": \"ROOM\",\n  \"status\": \"PENDING_REVIEW\",\n  \"price\": 250.0,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0.0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0.0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"ratingAvg\": 0.0,\n  \"ratingCount\": 0,\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"photos\": [],\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null,\n  \"moderation\": {\n    \"action\": \"REQUEST_CHANGES\",\n    \"reason\": \"Please add real photos.\",\n    \"createdAt\": \"2026-12-01T10:00:00Z\"\n  },\n  \"createdAt\": \"2026-12-01T08:30:00Z\",\n  \"updatedAt\": \"2026-12-02T09:00:00Z\"\n}"
+            },
+            {
+              "name": "409 Not waiting for changes",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/resubmit",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "resubmit"
+                  ]
+                },
+                "description": "CHANGES_REQUESTED back to PENDING_REVIEW, no body. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"STATUS_INVALID\",\n  \"detail\": \"This action is not allowed for the current status\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My listings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/mine?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "mine"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Own listings in every status, newest first. Add status=CHANGES_REQUESTED to filter. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+          },
+          "response": [
+            {
+              "name": "200 My listings",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/mine?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "mine"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Own listings in every status, newest first. Add status=CHANGES_REQUESTED to filter. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 31,\n      \"title\": \"Studio near AEON Mall\",\n      \"category\": \"RENTAL\",\n      \"subcategory\": \"ROOM\",\n      \"status\": \"CHANGES_REQUESTED\",\n      \"price\": 250.0,\n      \"priceUnit\": \"MONTH\",\n      \"discountType\": \"NONE\",\n      \"discountValue\": 0.0,\n      \"province\": \"Phnom Penh\",\n      \"area\": \"BKK1\",\n      \"availability\": \"AVAILABLE\",\n      \"coverUrl\": null,\n      \"ratingAvg\": 0.0,\n      \"ratingCount\": 0,\n      \"moderation\": {\n        \"action\": \"REQUEST_CHANGES\",\n        \"reason\": \"Please add real photos.\",\n        \"createdAt\": \"2026-12-01T10:00:00Z\"\n      },\n      \"createdAt\": \"2026-12-01T08:30:00Z\",\n      \"updatedAt\": \"2026-12-01T10:00:00Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 10,\n  \"totalItems\": 1,\n  \"totalPages\": 1\n}"
+            },
+            {
+              "name": "403 Not an owner",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/mine?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "mine"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Own listings in every status, newest first. Add status=CHANGES_REQUESTED to filter. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My listing detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/mine/31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "mine",
+                "31"
+              ]
+            },
+            "description": "One own listing in any status. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+          },
+          "response": [
+            {
+              "name": "200 My listing",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/mine/31",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "mine",
+                    "31"
+                  ]
+                },
+                "description": "One own listing in any status. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 31,\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"category\": \"RENTAL\",\n  \"subcategory\": \"ROOM\",\n  \"status\": \"CHANGES_REQUESTED\",\n  \"price\": 250.0,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0.0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0.0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"ratingAvg\": 0.0,\n  \"ratingCount\": 0,\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"photos\": [],\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null,\n  \"moderation\": {\n    \"action\": \"REQUEST_CHANGES\",\n    \"reason\": \"Please add real photos.\",\n    \"createdAt\": \"2026-12-01T10:00:00Z\"\n  },\n  \"createdAt\": \"2026-12-01T08:30:00Z\",\n  \"updatedAt\": \"2026-12-01T10:00:00Z\"\n}"
+            },
+            {
+              "name": "404 Not found or not yours",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/mine/31",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "mine",
+                    "31"
+                  ]
+                },
+                "description": "One own listing in any status. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LISTING_NOT_FOUND\",\n  \"detail\": \"Listing not found\"\n}"
+            }
+          ]
         }
       ]
     },
