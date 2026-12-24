@@ -34,7 +34,7 @@ Mobile app, one of the two:
 - **Real phone:** same Wi-Fi as the laptop. The app was built with the IP of the laptop, so when the IP is new, build and install
   it again: `flutter build apk --release --dart-define=API_URL=http://<your-ip>:8090`. Check in the browser of the phone:
   `http://<your-ip>:8090/actuator/health` says `UP`. If not, the Windows firewall blocks port 8090.
-- **Emulator:** `flutter emulators --launch Pixel_8`, then `flutter run` in `julnow-mobile`. No IP needed.
+- **Emulator:** `flutter emulators --launch <name>` (use the name from `flutter emulators`), then `flutter run` in `julnow-mobile`. No IP needed.
 
 Last checks:
 
