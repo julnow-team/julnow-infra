@@ -3097,6 +3097,421 @@
               "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
             }
           ]
+        },
+        {
+          "name": "Upload photo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/photos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "photos"
+              ]
+            },
+            "description": "One JPEG or PNG in the form-data key file, at most 10 MB and 25 million pixels. At most 10 photos, the new one is last. Needs the token of the OWNER of the listing.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Photo added",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos"
+                  ]
+                },
+                "description": "One JPEG or PNG in the form-data key file, at most 10 MB and 25 million pixels. At most 10 photos, the new one is last. Needs the token of the OWNER of the listing.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": []
+                    }
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 10,\n    \"url\": \"/api/listings/photos/b81d2e07-54fa-4c19-8e63-0a9d7c35f412.jpg\",\n    \"sortOrder\": 0\n  },\n  {\n    \"id\": 11,\n    \"url\": \"/api/listings/photos/c47a1b90-2d6f-4e35-a8b1-6f0d93e52c18.jpg\",\n    \"sortOrder\": 1\n  },\n  {\n    \"id\": 12,\n    \"url\": \"/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg\",\n    \"sortOrder\": 2\n  }\n]"
+            },
+            {
+              "name": "409 Already 10 photos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos"
+                  ]
+                },
+                "description": "One JPEG or PNG in the form-data key file, at most 10 MB and 25 million pixels. At most 10 photos, the new one is last. Needs the token of the OWNER of the listing.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": []
+                    }
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PHOTO_LIMIT\",\n  \"detail\": \"A listing can have at most 10 photos\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Photo order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/photos/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "photos",
+                "order"
+              ]
+            },
+            "description": "Every photo id of the listing, each once. The first one is the cover. Needs the token of the OWNER of the listing.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"photoIds\": [\n    12,\n    10,\n    11\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 New order",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos/order",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos",
+                    "order"
+                  ]
+                },
+                "description": "Every photo id of the listing, each once. The first one is the cover. Needs the token of the OWNER of the listing.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"photoIds\": [\n    12,\n    10,\n    11\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 12,\n    \"url\": \"/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg\",\n    \"sortOrder\": 0\n  },\n  {\n    \"id\": 10,\n    \"url\": \"/api/listings/photos/b81d2e07-54fa-4c19-8e63-0a9d7c35f412.jpg\",\n    \"sortOrder\": 1\n  },\n  {\n    \"id\": 11,\n    \"url\": \"/api/listings/photos/c47a1b90-2d6f-4e35-a8b1-6f0d93e52c18.jpg\",\n    \"sortOrder\": 2\n  }\n]"
+            },
+            {
+              "name": "400 Not all photos",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos/order",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos",
+                    "order"
+                  ]
+                },
+                "description": "Every photo id of the listing, each once. The first one is the cover. Needs the token of the OWNER of the listing.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"photoIds\": [\n    12,\n    10,\n    11\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"VALIDATION_FAILED\",\n  \"detail\": \"photoIds: must be all photos of the listing, each once\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete photo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/photos/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "photos",
+                "11"
+              ]
+            },
+            "description": "The photos after it move up one place. Change 11 to a photo id of your listing. Needs the token of the OWNER of the listing."
+          },
+          "response": [
+            {
+              "name": "200 Photo deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos/11",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos",
+                    "11"
+                  ]
+                },
+                "description": "The photos after it move up one place. Change 11 to a photo id of your listing. Needs the token of the OWNER of the listing."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 12,\n    \"url\": \"/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg\",\n    \"sortOrder\": 0\n  },\n  {\n    \"id\": 10,\n    \"url\": \"/api/listings/photos/b81d2e07-54fa-4c19-8e63-0a9d7c35f412.jpg\",\n    \"sortOrder\": 1\n  }\n]"
+            },
+            {
+              "name": "404 No such photo",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos/11",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos",
+                    "11"
+                  ]
+                },
+                "description": "The photos after it move up one place. Change 11 to a photo id of your listing. Needs the token of the OWNER of the listing."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PHOTO_NOT_FOUND\",\n  \"detail\": \"Photo not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Photo file",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "photos",
+                "3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg"
+              ]
+            },
+            "description": "Public. The photo itself as image/jpeg. Change the name to a url from the photo list.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 The photo",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "photos",
+                    "3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg"
+                  ]
+                },
+                "description": "Public. The photo itself as image/jpeg. Change the name to a url from the photo list.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "raw",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "image/jpeg"
+                }
+              ],
+              "body": ""
+            },
+            {
+              "name": "404 Unknown name",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "photos",
+                    "3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg"
+                  ]
+                },
+                "description": "Public. The photo itself as image/jpeg. Change the name to a url from the photo list.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PHOTO_NOT_FOUND\",\n  \"detail\": \"Photo not found\"\n}"
+            }
+          ]
         }
       ]
     },
