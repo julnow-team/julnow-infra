@@ -544,6 +544,106 @@
           ]
         },
         {
+          "name": "Admin auth stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/stats?range=30d",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "stats"
+              ],
+              "query": [
+                {
+                  "key": "range",
+                  "value": "30d"
+                }
+              ]
+            },
+            "description": "Overview numbers about users and subscriptions. Only 30 days for now. Needs an admin token with OVERVIEW_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Stats",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/stats?range=30d",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "range",
+                      "value": "30d"
+                    }
+                  ]
+                },
+                "description": "Overview numbers about users and subscriptions. Only 30 days for now. Needs an admin token with OVERVIEW_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"range\": \"30d\",\n  \"asOf\": \"2026-09-30T09:00:00Z\",\n  \"totalUsers\": {\n    \"value\": 12847,\n    \"change\": 8.2\n  },\n  \"paidSubscriptions\": {\n    \"value\": 1818,\n    \"change\": null,\n    \"onTrial\": 94\n  },\n  \"subscriptionHealth\": {\n    \"plans\": [\n      {\n        \"code\": \"PRO\",\n        \"price\": 29,\n        \"count\": 1102\n      },\n      {\n        \"code\": \"STARTER\",\n        \"price\": 15,\n        \"count\": 716\n      },\n      {\n        \"code\": \"TRIAL\",\n        \"price\": 0,\n        \"count\": 94\n      }\n    ],\n    \"lateOwners\": 0,\n    \"trialsEndingNext7Days\": 31\n  },\n  \"ownerJourney\": {\n    \"signups\": 218,\n    \"startedTrial\": 194\n  }\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/stats?range=30d",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "range",
+                      "value": "30d"
+                    }
+                  ]
+                },
+                "description": "Overview numbers about users and subscriptions. Only 30 days for now. Needs an admin token with OVERVIEW_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
           "name": "Register",
           "request": {
             "method": "POST",
@@ -2540,6 +2640,106 @@
               "body": "{\n  \"code\": \"LISTING_NOT_FOUND\",\n  \"detail\": \"Listing not found\"\n}"
             }
           ]
+        },
+        {
+          "name": "Admin listing stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/listings/stats?range=30d",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "listings",
+                "stats"
+              ],
+              "query": [
+                {
+                  "key": "range",
+                  "value": "30d"
+                }
+              ]
+            },
+            "description": "Listing numbers for the Overview and Listings pages. Only 30 days for now. Needs an admin token with LISTINGS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Stats",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/listings/stats?range=30d",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "listings",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "range",
+                      "value": "30d"
+                    }
+                  ]
+                },
+                "description": "Listing numbers for the Overview and Listings pages. Only 30 days for now. Needs an admin token with LISTINGS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"range\": \"30d\",\n  \"activeListings\": {\n    \"value\": 3462,\n    \"change\": null\n  },\n  \"pausedListings\": 142,\n  \"submissions\": {\n    \"submitted\": 24,\n    \"flagged\": 7,\n    \"flags\": [\n      {\n        \"type\": \"DUPLICATE_PHOTOS\",\n        \"count\": 3\n      },\n      {\n        \"type\": \"PRICE_TOO_HIGH\",\n        \"count\": 2\n      },\n      {\n        \"type\": \"BANNED_PHONE\",\n        \"count\": 2\n      }\n    ]\n  },\n  \"casesFromSystem\": 9,\n  \"publishedFirstListing\": 161,\n  \"riskExceptions\": [\n    {\n      \"listingId\": 48213,\n      \"code\": \"JN-48213\",\n      \"title\": \"Riverside Studio - BKK1\",\n      \"categoryCode\": \"RENTAL\",\n      \"subcategoryCode\": \"ROOM\",\n      \"level\": \"HIGH\",\n      \"flags\": [\n        {\n          \"type\": \"DUPLICATE_PHOTOS\"\n        },\n        {\n          \"type\": \"PRICE_TOO_HIGH\",\n          \"percentAboveAverage\": 43\n        }\n      ]\n    }\n  ],\n  \"byStatus\": {\n    \"PENDING_REVIEW\": 30,\n    \"ACTIVE\": 3462,\n    \"CHANGES_REQUESTED\": 23,\n    \"REJECTED\": 148,\n    \"PAUSED\": 142\n  },\n  \"flaggedPending\": 7\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/listings/stats?range=30d",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "listings",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "range",
+                      "value": "30d"
+                    }
+                  ]
+                },
+                "description": "Listing numbers for the Overview and Listings pages. Only 30 days for now. Needs an admin token with LISTINGS_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -2864,6 +3064,106 @@
                 }
               ],
               "body": "{\n  \"code\": \"BOOKING_NOT_FOUND\",\n  \"detail\": \"Booking not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin booking stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/bookings/stats?range=30d",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "bookings",
+                "stats"
+              ],
+              "query": [
+                {
+                  "key": "range",
+                  "value": "30d"
+                }
+              ]
+            },
+            "description": "Owners who got their first booking in the last 30 days. Needs an admin token with OVERVIEW_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Stats",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/bookings/stats?range=30d",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "bookings",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "range",
+                      "value": "30d"
+                    }
+                  ]
+                },
+                "description": "Owners who got their first booking in the last 30 days. Needs an admin token with OVERVIEW_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"range\": \"30d\",\n  \"ownersWithFirstBooking\": 87\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/bookings/stats?range=30d",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "bookings",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "range",
+                      "value": "30d"
+                    }
+                  ]
+                },
+                "description": "Owners who got their first booking in the last 30 days. Needs an admin token with OVERVIEW_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
             }
           ]
         }

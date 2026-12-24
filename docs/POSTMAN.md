@@ -26,6 +26,9 @@ Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) 
 3. **Auth → Admin MFA.** Replace `<code-from-log>` with the code and send within 5 minutes. `token` is saved for you.
 4. **Auth → Current admin.** Uses `token`. It lives 60 minutes, then log in again.
 
+**Admin auth stats**, **Admin listing stats** and **Admin booking stats** use the same admin `token`.
+Auth and booking need the permission `OVERVIEW_VIEW`, listing needs `LISTINGS_VIEW`, without it the answer is `403`.
+
 **Auth → Register** (mobile) is public. Replace `<your-password>`, and change the email and the phone each time (or remove the phone), a verified one gives `409`.
 The same email works again after 60 seconds while it is not verified. A phone of another account that is not verified is free after 5 minutes.
 Then take the code from the auth-service log, `OTP for <email>: <code>`, and send **Auth → OTP verify** with the same email and password. `token` is saved for you.
