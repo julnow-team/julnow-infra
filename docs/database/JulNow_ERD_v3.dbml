@@ -10,6 +10,9 @@ TableGroup auth [note: "julnow_auth (julnow-auth-service, port 8081)"] {
   auth.plans
   auth.subscriptions
   auth.invoices
+  auth.payment_methods
+  auth.payments
+  auth.outbox
   auth.user_blocks
   auth.reports
   auth.admin_roles
@@ -128,14 +131,57 @@ Table auth.subscriptions [headercolor: #6D28D9] {
 Table auth.invoices [headercolor: #6D28D9] {
   id bigint [pk, increment, note: 'Invoice identifier']
   subscription_id bigint [not null, note: 'Subscription id']
+  plan_code varchar(10) [not null, note: 'Plan of this invoice']
   amount numeric(10,2) [not null, note: 'Amount in USD']
   status varchar(10) [not null, note: 'Payment status | PENDING / PAID / FAILED / REFUNDED']
-  attempt_count smallint [not null, default: 0, note: 'Charge retries (up to 3)']
+  attempt_count int [not null, default: 0, note: 'Automatic charge retries (up to 3)']
   period_start date [not null, note: 'Billing period start']
   period_end date [not null, note: 'Billing period end']
+  payway_tran_id varchar(20) [unique, note: 'For PayWay later, empty now']
+  qr_string text [note: 'For KHQR later, empty now']
+  qr_expires_at timestamptz [note: 'For KHQR later, empty now']
+  payway_ref varchar(50) [note: 'For PayWay later, empty now']
+  review_note varchar(255) [note: 'Why an admin must check this payment']
   paid_at timestamptz [note: 'Payment time']
   created_at timestamptz [not null, default: `now()`, note: 'Date and time the record was created']
-  Note: '[Later] NEW in v3. Subscription payments and retries. Needed for revenue KPIs. FR-17, FR-20'
+  Note: '[P1] NEW in v3. What an owner pays for a plan. FR-17, FR-20'
+}
+
+Table auth.payment_methods [headercolor: #6D28D9] {
+  id bigint [pk, increment, note: 'Card identifier']
+  user_id bigint [not null, note: 'Owner of the card']
+  brand varchar(20) [not null, note: 'Card brand | VISA / MASTERCARD']
+  last4 varchar(4) [not null, note: 'Last 4 digits, the full number is never saved']
+  is_default boolean [not null, default: false, note: 'Card used first, one per user']
+  created_at timestamptz [not null, default: `now()`, note: 'Date and time the record was created']
+  indexes {
+    (user_id, brand, last4) [unique]
+  }
+  Note: '[P1] Test cards of an owner. FR-12'
+}
+
+Table auth.payments [headercolor: #6D28D9] {
+  id bigint [pk, increment, note: 'Payment identifier']
+  invoice_id bigint [not null, note: 'Invoice id']
+  amount numeric(10,2) [not null, note: 'Amount in USD']
+  status varchar(10) [not null, note: 'Result | SUCCEEDED / FAILED']
+  failure_code varchar(30) [note: 'Why it failed | CARD_DECLINED / INSUFFICIENT_FUNDS']
+  brand varchar(20) [not null, note: 'Card brand, copied from the card']
+  last4 varchar(4) [not null, note: 'Last 4 digits, copied from the card']
+  reference varchar(40) [not null, unique, note: 'Reference of the mock gateway']
+  created_at timestamptz [not null, default: `now()`, note: 'Date and time the record was created']
+  Note: '[P1] Every charge of an invoice, also the failed ones. FR-20'
+}
+
+Table auth.outbox [headercolor: #6D28D9] {
+  id bigint [pk, increment, note: 'Email identifier']
+  user_id bigint [not null, note: 'User who gets the email']
+  to_email varchar(150) [not null, note: 'Email address']
+  type varchar(50) [not null, note: 'Email type | PAYMENT_SUCCEEDED / PAYMENT_FAILED']
+  subject varchar(150) [not null, note: 'Subject']
+  body text [not null, note: 'Text']
+  created_at timestamptz [not null, default: `now()`, note: 'Date and time the record was created']
+  Note: '[P1] Simulated emails, there is no mail server. FR-20'
 }
 
 Table auth.user_blocks [headercolor: #6D28D9] {
@@ -468,6 +514,10 @@ Ref: auth.refresh_tokens.user_id > auth.users.id
 Ref: auth.subscriptions.user_id > auth.users.id
 Ref: auth.subscriptions.plan_code > auth.plans.code
 Ref: auth.invoices.subscription_id > auth.subscriptions.id
+Ref: auth.invoices.plan_code > auth.plans.code
+Ref: auth.payment_methods.user_id > auth.users.id
+Ref: auth.payments.invoice_id > auth.invoices.id
+Ref: auth.outbox.user_id > auth.users.id
 Ref: auth.user_blocks.blocker_id > auth.users.id
 Ref: auth.user_blocks.blocked_id > auth.users.id
 Ref: auth.reports.reporter_id > auth.users.id
