@@ -34,6 +34,8 @@ The same email works again after 60 seconds while it is not verified. A phone of
 Then take the code from the auth-service log, `OTP for <email>: <code>`, and send **Auth → OTP verify** with the same email and password. `token` is saved for you.
 **Auth → User login** gets a new `token` later, with the email or the phone.
 **Auth → Upgrade to owner** uses this token, starts the trial and saves the new `token`. It works once per user.
+**Auth → My profile** and **Edit profile** use the token of a tenant or owner.
+**Auth → Delete account** really deletes the account of that token, use a test tenant. Replace `<your-password>`.
 
 **Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
 
