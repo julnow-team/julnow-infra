@@ -2145,6 +2145,88 @@
               "body": "{\n  \"code\": \"OWNER_DELETE_NOT_ALLOWED\",\n  \"detail\": \"An owner account can't be deleted here, contact JulNow\"\n}"
             }
           ]
+        },
+        {
+          "name": "Admin user stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                "stats"
+              ]
+            },
+            "description": "The cards and alerts of the Users page. Needs an admin token with USERS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Stats",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/users/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "users",
+                    "stats"
+                  ]
+                },
+                "description": "The cards and alerts of the Users page. Needs an admin token with USERS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"asOf\": \"2026-09-30T09:00:00Z\",\n  \"totalUsers\": {\n    \"value\": 12847,\n    \"change\": 8.2\n  },\n  \"tenants\": {\n    \"value\": 10215,\n    \"change\": 7.9\n  },\n  \"owners\": {\n    \"value\": 2598,\n    \"change\": 9.6\n  },\n  \"paidSubscriptions\": {\n    \"value\": 1818,\n    \"change\": null,\n    \"onTrial\": 94\n  },\n  \"lateOwners\": {\n    \"value\": 38,\n    \"graceDays\": 3\n  },\n  \"suspendedUsers\": 41\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/users/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "users",
+                    "stats"
+                  ]
+                },
+                "description": "The cards and alerts of the Users page. Needs an admin token with USERS_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
         }
       ]
     },
