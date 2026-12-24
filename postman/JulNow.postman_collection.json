@@ -2740,6 +2740,363 @@
               "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
             }
           ]
+        },
+        {
+          "name": "Save to wishlist",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/wishlist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "wishlist"
+              ]
+            },
+            "description": "Saves an ACTIVE listing, saving it again is also 204. Change 31 to an id from Listings. Needs the token of a tenant or owner (User login), an admin gets 403."
+          },
+          "response": [
+            {
+              "name": "204 Saved",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/wishlist",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "wishlist"
+                  ]
+                },
+                "description": "Saves an ACTIVE listing, saving it again is also 204. Change 31 to an id from Listings. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "body": ""
+            },
+            {
+              "name": "404 Not found or not ACTIVE",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/wishlist",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "wishlist"
+                  ]
+                },
+                "description": "Saves an ACTIVE listing, saving it again is also 204. Change 31 to an id from Listings. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LISTING_NOT_FOUND\",\n  \"detail\": \"Listing not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Remove from wishlist",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/wishlist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "wishlist"
+              ]
+            },
+            "description": "Also 204 when the listing is not saved or the id does not exist. Needs the token of a tenant or owner (User login), an admin gets 403."
+          },
+          "response": [
+            {
+              "name": "204 Removed",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/wishlist",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "wishlist"
+                  ]
+                },
+                "description": "Also 204 when the listing is not saved or the id does not exist. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "body": ""
+            },
+            {
+              "name": "403 Admin account",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/wishlist",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "wishlist"
+                  ]
+                },
+                "description": "Also 204 when the listing is not saved or the id does not exist. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My wishlist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/wishlist?category=RENTAL&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "wishlist"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "RENTAL"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Saved ACTIVE listings, last saved first. category is optional, size is 1 to 50. Needs the token of a tenant or owner (User login), an admin gets 403."
+          },
+          "response": [
+            {
+              "name": "200 Wishlist",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/wishlist?category=RENTAL&page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "wishlist"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "RENTAL"
+                    },
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Saved ACTIVE listings, last saved first. category is optional, size is 1 to 50. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 31,\n      \"title\": \"Studio near AEON Mall\",\n      \"category\": \"RENTAL\",\n      \"subcategory\": \"ROOM\",\n      \"price\": 250.0,\n      \"priceUnit\": \"MONTH\",\n      \"discountType\": \"NONE\",\n      \"discountValue\": 0.0,\n      \"province\": \"Phnom Penh\",\n      \"area\": \"BKK1\",\n      \"availability\": \"AVAILABLE\",\n      \"coverUrl\": \"/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg\",\n      \"ratingAvg\": 4.5,\n      \"ratingCount\": 12,\n      \"createdAt\": \"2026-12-01T08:30:00Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 10,\n  \"totalItems\": 1,\n  \"totalPages\": 1\n}"
+            },
+            {
+              "name": "403 Admin account",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/wishlist?category=RENTAL&page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "wishlist"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "RENTAL"
+                    },
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Saved ACTIVE listings, last saved first. category is optional, size is 1 to 50. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My wishlist ids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/wishlist/ids",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "wishlist",
+                "ids"
+              ]
+            },
+            "description": "Ids of the saved ACTIVE listings, no paging. Needs the token of a tenant or owner (User login), an admin gets 403."
+          },
+          "response": [
+            {
+              "name": "200 Ids",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/wishlist/ids",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "wishlist",
+                    "ids"
+                  ]
+                },
+                "description": "Ids of the saved ACTIVE listings, no paging. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"listingIds\": [\n    31,\n    12\n  ]\n}"
+            },
+            {
+              "name": "403 Admin account",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/wishlist/ids",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "wishlist",
+                    "ids"
+                  ]
+                },
+                "description": "Ids of the saved ACTIVE listings, no paging. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
         }
       ]
     },

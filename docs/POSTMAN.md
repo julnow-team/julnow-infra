@@ -37,6 +37,8 @@ Then take the code from the auth-service log, `OTP for <email>: <code>`, and sen
 
 **Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
 
+The wishlist requests (**Save to wishlist**, **Remove from wishlist**, **My wishlist**, **My wishlist ids**) need the token of a tenant or owner, not the admin one.
+
 **Booking → Create booking** needs the token of a tenant or owner, not the admin one. booking-service and listing-service must run with the same `INTERNAL_API_SECRET` ([SETUP.md](SETUP.md) A4). Never put it in Postman.
 
 Do not export and commit your password, code or tokens. Keep the placeholders.
