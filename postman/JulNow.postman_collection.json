@@ -1786,6 +1786,447 @@
               "body": "{\n  \"code\": \"ACCOUNT_SUSPENDED\",\n  \"detail\": \"This account is suspended\"\n}"
             }
           ]
+        },
+        {
+          "name": "My profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "The account of the logged in user. Needs the token of a tenant or owner, an admin gets 403."
+          },
+          "response": [
+            {
+              "name": "200 Profile",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "The account of the logged in user. Needs the token of a tenant or owner, an admin gets 403."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 12,\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"+85512345678\",\n  \"role\": \"TENANT\",\n  \"emailVerified\": true,\n  \"avatarUrl\": null,\n  \"location\": \"Phnom Penh\",\n  \"bio\": null,\n  \"createdAt\": \"2026-12-01T08:30:00Z\"\n}"
+            },
+            {
+              "name": "401 No token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "The account of the logged in user. Needs the token of a tenant or owner, an admin gets 403."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"detail\": \"Login is required\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Edit profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Send all four fields, a missing or null one is cleared. The email can not be changed. Needs the token of a tenant or owner, an admin gets 403.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"phone\": \"012345678\",\n  \"location\": \"Phnom Penh\",\n  \"bio\": \"I like quiet places.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 Saved",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Send all four fields, a missing or null one is cleared. The email can not be changed. Needs the token of a tenant or owner, an admin gets 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"phone\": \"012345678\",\n  \"location\": \"Phnom Penh\",\n  \"bio\": \"I like quiet places.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 12,\n  \"fullName\": \"Sok Dara\",\n  \"email\": \"dara@example.com\",\n  \"phone\": \"+85512345678\",\n  \"role\": \"TENANT\",\n  \"emailVerified\": true,\n  \"avatarUrl\": null,\n  \"location\": \"Phnom Penh\",\n  \"bio\": \"I like quiet places.\",\n  \"createdAt\": \"2026-12-01T08:30:00Z\"\n}"
+            },
+            {
+              "name": "409 Phone taken",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Send all four fields, a missing or null one is cleared. The email can not be changed. Needs the token of a tenant or owner, an admin gets 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"Sok Dara\",\n  \"phone\": \"012345678\",\n  \"location\": \"Phnom Penh\",\n  \"bio\": \"I like quiet places.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PHONE_TAKEN\",\n  \"detail\": \"This phone number already has an account\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Really deletes the account you are logged in with, for good. Use a test account. Replace <your-password>. An owner can not delete (409). Needs the token of a tenant.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"<your-password>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "204 Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Really deletes the account you are logged in with, for good. Use a test account. Replace <your-password>. An owner can not delete (409). Needs the token of a tenant.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "body": ""
+            },
+            {
+              "name": "400 Wrong password",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Really deletes the account you are logged in with, for good. Use a test account. Replace <your-password>. An owner can not delete (409). Needs the token of a tenant.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PASSWORD_INVALID\",\n  \"detail\": \"Wrong password\"\n}"
+            },
+            {
+              "name": "409 Owner account",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Really deletes the account you are logged in with, for good. Use a test account. Replace <your-password>. An owner can not delete (409). Needs the token of a tenant.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password\": \"<your-password>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"OWNER_DELETE_NOT_ALLOWED\",\n  \"detail\": \"An owner account can't be deleted here, contact JulNow\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin user stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users",
+                "stats"
+              ]
+            },
+            "description": "The cards and alerts of the Users page. Needs an admin token with USERS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Stats",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/users/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "users",
+                    "stats"
+                  ]
+                },
+                "description": "The cards and alerts of the Users page. Needs an admin token with USERS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"asOf\": \"2026-09-30T09:00:00Z\",\n  \"totalUsers\": {\n    \"value\": 12847,\n    \"change\": 8.2\n  },\n  \"tenants\": {\n    \"value\": 10215,\n    \"change\": 7.9\n  },\n  \"owners\": {\n    \"value\": 2598,\n    \"change\": 9.6\n  },\n  \"paidSubscriptions\": {\n    \"value\": 1818,\n    \"change\": null,\n    \"onTrial\": 94\n  },\n  \"lateOwners\": {\n    \"value\": 38,\n    \"graceDays\": 3\n  },\n  \"suspendedUsers\": 41\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/users/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "users",
+                    "stats"
+                  ]
+                },
+                "description": "The cards and alerts of the Users page. Needs an admin token with USERS_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -2738,6 +3179,778 @@
                 }
               ],
               "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Save to wishlist",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/wishlist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "wishlist"
+              ]
+            },
+            "description": "Saves an ACTIVE listing, saving it again is also 204. Change 31 to an id from Listings. Needs the token of a tenant or owner (User login), an admin gets 403."
+          },
+          "response": [
+            {
+              "name": "204 Saved",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/wishlist",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "wishlist"
+                  ]
+                },
+                "description": "Saves an ACTIVE listing, saving it again is also 204. Change 31 to an id from Listings. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "body": ""
+            },
+            {
+              "name": "404 Not found or not ACTIVE",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/wishlist",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "wishlist"
+                  ]
+                },
+                "description": "Saves an ACTIVE listing, saving it again is also 204. Change 31 to an id from Listings. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LISTING_NOT_FOUND\",\n  \"detail\": \"Listing not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Remove from wishlist",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/wishlist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "wishlist"
+              ]
+            },
+            "description": "Also 204 when the listing is not saved or the id does not exist. Needs the token of a tenant or owner (User login), an admin gets 403."
+          },
+          "response": [
+            {
+              "name": "204 Removed",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/wishlist",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "wishlist"
+                  ]
+                },
+                "description": "Also 204 when the listing is not saved or the id does not exist. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "body": ""
+            },
+            {
+              "name": "403 Admin account",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/wishlist",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "wishlist"
+                  ]
+                },
+                "description": "Also 204 when the listing is not saved or the id does not exist. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My wishlist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/wishlist?category=RENTAL&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "wishlist"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "RENTAL"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Saved ACTIVE listings, last saved first. category is optional, size is 1 to 50. Needs the token of a tenant or owner (User login), an admin gets 403."
+          },
+          "response": [
+            {
+              "name": "200 Wishlist",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/wishlist?category=RENTAL&page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "wishlist"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "RENTAL"
+                    },
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Saved ACTIVE listings, last saved first. category is optional, size is 1 to 50. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 31,\n      \"title\": \"Studio near AEON Mall\",\n      \"category\": \"RENTAL\",\n      \"subcategory\": \"ROOM\",\n      \"price\": 250.0,\n      \"priceUnit\": \"MONTH\",\n      \"discountType\": \"NONE\",\n      \"discountValue\": 0.0,\n      \"province\": \"Phnom Penh\",\n      \"area\": \"BKK1\",\n      \"availability\": \"AVAILABLE\",\n      \"coverUrl\": \"/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg\",\n      \"ratingAvg\": 4.5,\n      \"ratingCount\": 12,\n      \"createdAt\": \"2026-12-01T08:30:00Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 10,\n  \"totalItems\": 1,\n  \"totalPages\": 1\n}"
+            },
+            {
+              "name": "403 Admin account",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/wishlist?category=RENTAL&page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "wishlist"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "RENTAL"
+                    },
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Saved ACTIVE listings, last saved first. category is optional, size is 1 to 50. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My wishlist ids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/wishlist/ids",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "wishlist",
+                "ids"
+              ]
+            },
+            "description": "Ids of the saved ACTIVE listings, no paging. Needs the token of a tenant or owner (User login), an admin gets 403."
+          },
+          "response": [
+            {
+              "name": "200 Ids",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/wishlist/ids",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "wishlist",
+                    "ids"
+                  ]
+                },
+                "description": "Ids of the saved ACTIVE listings, no paging. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"listingIds\": [\n    31,\n    12\n  ]\n}"
+            },
+            {
+              "name": "403 Admin account",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/wishlist/ids",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "wishlist",
+                    "ids"
+                  ]
+                },
+                "description": "Ids of the saved ACTIVE listings, no paging. Needs the token of a tenant or owner (User login), an admin gets 403."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Upload photo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/photos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "photos"
+              ]
+            },
+            "description": "One JPEG or PNG in the form-data key file, at most 10 MB and 25 million pixels. At most 10 photos, the new one is last. Needs the token of the OWNER of the listing.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Photo added",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos"
+                  ]
+                },
+                "description": "One JPEG or PNG in the form-data key file, at most 10 MB and 25 million pixels. At most 10 photos, the new one is last. Needs the token of the OWNER of the listing.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": []
+                    }
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 10,\n    \"url\": \"/api/listings/photos/b81d2e07-54fa-4c19-8e63-0a9d7c35f412.jpg\",\n    \"sortOrder\": 0\n  },\n  {\n    \"id\": 11,\n    \"url\": \"/api/listings/photos/c47a1b90-2d6f-4e35-a8b1-6f0d93e52c18.jpg\",\n    \"sortOrder\": 1\n  },\n  {\n    \"id\": 12,\n    \"url\": \"/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg\",\n    \"sortOrder\": 2\n  }\n]"
+            },
+            {
+              "name": "409 Already 10 photos",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos"
+                  ]
+                },
+                "description": "One JPEG or PNG in the form-data key file, at most 10 MB and 25 million pixels. At most 10 photos, the new one is last. Needs the token of the OWNER of the listing.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": []
+                    }
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PHOTO_LIMIT\",\n  \"detail\": \"A listing can have at most 10 photos\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Photo order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/photos/order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "photos",
+                "order"
+              ]
+            },
+            "description": "Every photo id of the listing, each once. The first one is the cover. Needs the token of the OWNER of the listing.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"photoIds\": [\n    12,\n    10,\n    11\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 New order",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos/order",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos",
+                    "order"
+                  ]
+                },
+                "description": "Every photo id of the listing, each once. The first one is the cover. Needs the token of the OWNER of the listing.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"photoIds\": [\n    12,\n    10,\n    11\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 12,\n    \"url\": \"/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg\",\n    \"sortOrder\": 0\n  },\n  {\n    \"id\": 10,\n    \"url\": \"/api/listings/photos/b81d2e07-54fa-4c19-8e63-0a9d7c35f412.jpg\",\n    \"sortOrder\": 1\n  },\n  {\n    \"id\": 11,\n    \"url\": \"/api/listings/photos/c47a1b90-2d6f-4e35-a8b1-6f0d93e52c18.jpg\",\n    \"sortOrder\": 2\n  }\n]"
+            },
+            {
+              "name": "400 Not all photos",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos/order",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos",
+                    "order"
+                  ]
+                },
+                "description": "Every photo id of the listing, each once. The first one is the cover. Needs the token of the OWNER of the listing.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"photoIds\": [\n    12,\n    10,\n    11\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"VALIDATION_FAILED\",\n  \"detail\": \"photoIds: must be all photos of the listing, each once\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete photo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/31/photos/11",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "31",
+                "photos",
+                "11"
+              ]
+            },
+            "description": "The photos after it move up one place. Change 11 to a photo id of your listing. Needs the token of the OWNER of the listing."
+          },
+          "response": [
+            {
+              "name": "200 Photo deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos/11",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos",
+                    "11"
+                  ]
+                },
+                "description": "The photos after it move up one place. Change 11 to a photo id of your listing. Needs the token of the OWNER of the listing."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 12,\n    \"url\": \"/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg\",\n    \"sortOrder\": 0\n  },\n  {\n    \"id\": 10,\n    \"url\": \"/api/listings/photos/b81d2e07-54fa-4c19-8e63-0a9d7c35f412.jpg\",\n    \"sortOrder\": 1\n  }\n]"
+            },
+            {
+              "name": "404 No such photo",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/photos/11",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "photos",
+                    "11"
+                  ]
+                },
+                "description": "The photos after it move up one place. Change 11 to a photo id of your listing. Needs the token of the OWNER of the listing."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PHOTO_NOT_FOUND\",\n  \"detail\": \"Photo not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Photo file",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "listings",
+                "photos",
+                "3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg"
+              ]
+            },
+            "description": "Public. The photo itself as image/jpeg. Change the name to a url from the photo list.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "200 The photo",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "photos",
+                    "3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg"
+                  ]
+                },
+                "description": "Public. The photo itself as image/jpeg. Change the name to a url from the photo list.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "raw",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "image/jpeg"
+                }
+              ],
+              "body": ""
+            },
+            {
+              "name": "404 Unknown name",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/photos/3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "photos",
+                    "3f0c9a52-7d1e-4b8a-9c36-5e2f81d7a604.jpg"
+                  ]
+                },
+                "description": "Public. The photo itself as image/jpeg. Change the name to a url from the photo list.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PHOTO_NOT_FOUND\",\n  \"detail\": \"Photo not found\"\n}"
             }
           ]
         }

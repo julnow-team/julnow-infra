@@ -121,7 +121,7 @@ Database login for IntelliJ Database or any SQL tool: host `localhost`, port `54
 ## A5. Run the admin web
 
 The login always uses the real API, so start the database, auth-service and the Gateway first (A4).
-Overview, Users and Listings still use mock data until their APIs exist.
+The other pages use the real API too: Overview needs auth, listing and booking-service, Users needs auth-service, Listings needs listing-service.
 
 ```powershell
 cd D:\julnow\julnow-admin-web

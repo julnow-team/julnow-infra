@@ -1,6 +1,6 @@
 # Postman
 
-Ready-to-send requests for admin login, mobile sign up, categories and listings. Files are in [`postman/`](../postman).
+Ready-to-send requests for admin login and stats, mobile sign up and profile, categories, listings, photos, wishlist and bookings. Files are in [`postman/`](../postman).
 
 ## Import
 
@@ -28,14 +28,22 @@ Requests go to the Gateway only. Start the database first ([SETUP.md](SETUP.md) 
 
 **Admin auth stats**, **Admin listing stats** and **Admin booking stats** use the same admin `token`.
 Auth and booking need the permission `OVERVIEW_VIEW`, listing needs `LISTINGS_VIEW`, without it the answer is `403`.
+**Admin user stats** uses the admin `token` too and needs `USERS_VIEW`.
 
 **Auth → Register** (mobile) is public. Replace `<your-password>`, and change the email and the phone each time (or remove the phone), a verified one gives `409`.
 The same email works again after 60 seconds while it is not verified. A phone of another account that is not verified is free after 5 minutes.
 Then take the code from the auth-service log, `OTP for <email>: <code>`, and send **Auth → OTP verify** with the same email and password. `token` is saved for you.
 **Auth → User login** gets a new `token` later, with the email or the phone.
 **Auth → Upgrade to owner** uses this token, starts the trial and saves the new `token`. It works once per user.
+**Auth → My profile** and **Edit profile** use the token of a tenant or owner.
+**Auth → Delete account** really deletes the account of that token, use a test tenant. Replace `<your-password>`.
 
 **Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
+
+The wishlist requests (**Save to wishlist**, **Remove from wishlist**, **My wishlist**, **My wishlist ids**) need the token of a tenant or owner, not the admin one.
+
+**Upload photo**, **Photo order** and **Delete photo** need the token of the OWNER of the listing. For the upload, open **Body** → **form-data** and pick a JPEG or PNG in the `file` row.
+**Photo file** is public.
 
 **Booking → Create booking** needs the token of a tenant or owner, not the admin one. booking-service and listing-service must run with the same `INTERNAL_API_SECRET` ([SETUP.md](SETUP.md) A4). Never put it in Postman.
 
