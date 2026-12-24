@@ -1,0 +1,146 @@
+# JulNow demo, 9 January 2027
+
+What to prepare, what to show, and what to do when something fails. Setup of a new laptop: [SETUP.md](SETUP.md).
+
+## 1. The day before
+
+1. Pull all repos: `.\julnow-infra\scripts\pull-all.ps1`.
+2. Put the two settings in `julnow-infra\.env` (never commit it): `INTERNAL_API_SECRET` (32 characters or more) and
+   `PHOTOS_DIR` (a full path, like `D:\julnow\photos`).
+3. Reset the demo data (section 5).
+4. Run the whole script of section 3 once, on the real phone and on the demo Wi-Fi if you can.
+5. Reset the demo data again, so the demo starts clean.
+6. Record a short video of the whole flow. It is the last backup.
+7. Charge the phone and the laptop. Pack the cable and the chargers.
+
+## 2. One hour before
+
+Close programs you do not need (other browsers, IntelliJ, VS Code). The laptop needs the memory.
+
+```powershell
+cd D:\julnow\julnow-infra\scripts
+.\start-demo.ps1
+```
+
+Check: four lines with `up on 8081`, `8082`, `8083` and `8090`. Then the admin web, in a second terminal:
+
+```powershell
+cd D:\julnow\julnow-admin-web
+npm run dev
+```
+
+Mobile app, one of the two:
+
+- **Real phone:** same Wi-Fi as the laptop. The app was built with the IP of the laptop, so when the IP is new, build and install
+  it again: `flutter build apk --release --dart-define=API_URL=http://<your-ip>:8090`. Check in the browser of the phone:
+  `http://<your-ip>:8090/actuator/health` says `UP`. If not, the Windows firewall blocks port 8090.
+- **Emulator:** `flutter emulators --launch Pixel_8`, then `flutter run` in `julnow-mobile`. No IP needed.
+
+Last checks:
+
+- [ ] Home on the phone shows the listings with photos.
+- [ ] http://localhost:5173 opens the login page.
+- [ ] The auth-service window is easy to find. The 6 digit codes are written there.
+- [ ] The data of the app is cleared (phone settings, Apps, JulNow, Storage), so it is logged out and starts with **Get Started**.
+- [ ] Notifications are off on the phone and the laptop.
+
+## 3. The demo, step by step
+
+Accounts:
+
+| Who | Login | Password |
+|---|---|---|
+| Admin | `admin` | SETUP.md, A5 |
+| Tenant to suspend | `tenant.john@example.com` | `julnow.demo.password` in `application-dev.yaml` of auth-service |
+| Owner (only if asked) | `owner.dara@example.com` | same as the tenant |
+| New user | an email that was not used before, like `demo1@example.com` | your own, 8 characters or more |
+
+The codes are not sent by email in the demo. Read the last line `OTP for <email>: <code>` in the auth-service window, or run:
+
+```powershell
+Select-String "$env:TEMP\julnow-demo\auth-service.log" -Pattern 'OTP for' | Select-Object -Last 1
+```
+
+### Mobile app
+
+| # | Do | You should see |
+|---|---|---|
+| 1 | Open JulNow, tap **Get Started** | Home, without an account |
+| 2 | Tap **Log in**, then **Register**. Fill in the form with the new email | The **Enter OTP** screen |
+| 3 | Type the code from the auth-service window, tap **Confirm OTP** (valid for 5 minutes) | The new user is logged in |
+| 4 | Log out, then log in again with the same email and password | Home |
+| 5 | On Home, show the categories Rental, Stay and Travel, and the search | The list changes |
+| 6 | Open **Riverside hotel in Siem Reap** | Photos, price, details |
+| 7 | Tap **Book now**, pick check-in and check-out, fill in the guest info | The **Confirm** step with the total |
+| 8 | Payment method **Pay at property**, tap **Confirm booking** | **Booking confirmed!** with a booking ID |
+| 9 | Open the bookings tab | The new booking is in the list |
+
+### Admin web
+
+| # | Do | You should see |
+|---|---|---|
+| 10 | Log in as `admin`, type the code (`OTP for admin@julnow.com`) | Overview |
+| 11 | **Users**: find John Smith (Demo), **Suspend**, write a reason | Status **Suspended** |
+| 12 | On the phone: log out, try to log in as John | "Your account is suspended." |
+| 13 | **Users**: **Reactivate** John | John can log in again |
+| 14 | **Listings**, **Needs review**: open **Condo near Olympic Stadium**. Show the photos and the price warning | The review panel |
+| 15 | **Approve**, and confirm that the flags are handled | "Listing ... approved." |
+| 16 | On the phone: pull down on Home, look in Rental | The condo is now in the app |
+
+Short on time: skip 5, 12 and 13, but reactivate John after the demo.
+
+## 4. If something fails
+
+Stay calm, say what should happen, and fix it or go on with the next step. More than one minute: play the video.
+
+| Problem | Do this |
+|---|---|
+| `start-demo.ps1` stops with a message | Read the message. The logs are in `%TEMP%\julnow-demo`, one file per service. |
+| "Docker is not running" | Open Docker Desktop, wait for "Engine running", start the script again. |
+| "port ... is used by another program" | `Get-Process -Id (Get-NetTCPConnection -LocalPort 8090 -State Listen).OwningProcess`, close that program. |
+| "the jar is older than the code" | `.\stop-demo.ps1`, then `.\start-demo.ps1 -Build` (a few minutes, not during the demo). |
+| One service stopped | Run `.\start-demo.ps1` again. It leaves the ones that are up and starts the missing one. |
+| App: "Can't connect. Check your internet and try again." | Is the phone on the same Wi-Fi? Is the IP of the laptop still the same (`ipconfig`)? Then **Try again**. If it stays, use the emulator. |
+| The Wi-Fi blocks the phone | Use a phone hotspot for both. The IP is new, so the app must be built again. Or use the emulator. |
+| No code in the auth-service window | Look at the end of `auth-service.log`. In the app: **Send code again**. |
+| The email is already used | Take another one: `demo2@example.com`. |
+| "These dates are taken" | Pick later dates, or another listing. |
+| Photos are missing | `PHOTOS_DIR` is not the folder with the photos. Fix `.env`, stop and start again. |
+| The condo is not in "Needs review" | It was approved in the rehearsal. Use **Cheap condo, call me now**, or reset the data before the demo. |
+| Admin web is blank | Refresh (F5). Then check that `npm run dev` still runs. |
+
+## 5. Reset the demo data
+
+A booking can't be cancelled and an approved listing can't go back to review, so reset after every rehearsal.
+
+**This deletes everything in the three databases of this laptop**: all users, listings and bookings. Only do it on the demo laptop.
+First make a backup:
+
+```powershell
+cd D:\julnow\julnow-infra
+.\scripts\stop-demo.ps1
+docker compose exec -T postgres pg_dumpall -U julnow -f /tmp/backup.sql
+docker compose cp postgres:/tmp/backup.sql "D:\julnow\backup-$(Get-Date -Format yyyy-MM-dd-HHmm).sql"
+```
+
+Check that the backup file is there and not empty. Copy the `PHOTOS_DIR` folder too if it has photos you want to keep. Then delete the databases and start again:
+
+```powershell
+docker compose down -v
+.\scripts\start-demo.ps1
+```
+
+The services create the tables, the admin, the demo owners and tenants, and the demo listings again. Put the photos back:
+
+```powershell
+$env:JULNOW_DEMO_PASSWORD = '<demo password>'
+.\demo-photos\load-photos.ps1
+```
+
+Check: Home shows 9 listings with photos, the admin web shows 3 listings in **Needs review**, and there are no bookings.
+
+Every start of auth-service gives the two demo owners a new trial of 14 days, so start it once on 27 December or later.
+
+## 6. After the demo
+
+`.\scripts\stop-demo.ps1`, and `Ctrl+C` in the admin web terminal. Postgres can keep running.
