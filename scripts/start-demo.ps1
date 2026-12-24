@@ -4,6 +4,7 @@
 #   INTERNAL_API_SECRET=<your own text, 32 characters or more>
 #   PHOTOS_DIR=D:\julnow\photos
 # After a pull, or on a new laptop, build first:  .\start-demo.ps1 -Build
+# First run must be on the demo laptop; checks /actuator/health of all 4 services.
 param([switch]$Build)
 $ErrorActionPreference = 'Stop'
 
