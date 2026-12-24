@@ -2227,6 +2227,926 @@
               "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
             }
           ]
+        },
+        {
+          "name": "Add test card",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardNumber\": \"4242424242424242\",\n  \"expMonth\": 12,\n  \"expYear\": 2028\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me/payment-methods",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me",
+                "payment-methods"
+              ]
+            },
+            "description": "Only test cards: 4242424242424242 works, 4000000000000002 is declined, 4000000000009995 has not enough money. Never type a real card. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "201 Saved",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cardNumber\": \"4242424242424242\",\n  \"expMonth\": 12,\n  \"expYear\": 2028\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me/payment-methods",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me",
+                    "payment-methods"
+                  ]
+                },
+                "description": "Only test cards: 4242424242424242 works, 4000000000000002 is declined, 4000000000009995 has not enough money. Never type a real card. Needs the token of an owner."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 5,\n  \"brand\": \"VISA\",\n  \"last4\": \"4242\",\n  \"isDefault\": true,\n  \"createdAt\": \"2026-12-24T08:30:00Z\"\n}"
+            },
+            {
+              "name": "400 Not a test card",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cardNumber\": \"4242424242424242\",\n  \"expMonth\": 12,\n  \"expYear\": 2028\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me/payment-methods",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me",
+                    "payment-methods"
+                  ]
+                },
+                "description": "Only test cards: 4242424242424242 works, 4000000000000002 is declined, 4000000000009995 has not enough money. Never type a real card. Needs the token of an owner."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"TEST_CARD_ONLY\",\n  \"detail\": \"Only the test cards work here\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My cards",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me/payment-methods",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me",
+                "payment-methods"
+              ]
+            },
+            "description": "The default card first. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "200 Cards",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me/payment-methods",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me",
+                    "payment-methods"
+                  ]
+                },
+                "description": "The default card first. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 5,\n      \"brand\": \"VISA\",\n      \"last4\": \"4242\",\n      \"isDefault\": true,\n      \"createdAt\": \"2026-12-24T08:30:00Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "403 Not an owner",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me/payment-methods",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me",
+                    "payment-methods"
+                  ]
+                },
+                "description": "The default card first. Needs the token of an owner."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"Only owners can do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Default card",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me/payment-methods/5/default",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me",
+                "payment-methods",
+                "5",
+                "default"
+              ]
+            },
+            "description": "Change 5 to an id from My cards. No body. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "200 Default card",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me/payment-methods/5/default",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me",
+                    "payment-methods",
+                    "5",
+                    "default"
+                  ]
+                },
+                "description": "Change 5 to an id from My cards. No body. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 5,\n  \"brand\": \"VISA\",\n  \"last4\": \"4242\",\n  \"isDefault\": true,\n  \"createdAt\": \"2026-12-24T08:30:00Z\"\n}"
+            },
+            {
+              "name": "404 Not your card",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me/payment-methods/5/default",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me",
+                    "payment-methods",
+                    "5",
+                    "default"
+                  ]
+                },
+                "description": "Change 5 to an id from My cards. No body. Needs the token of an owner."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PAYMENT_METHOD_NOT_FOUND\",\n  \"detail\": \"Card not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete card",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me/payment-methods/5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me",
+                "payment-methods",
+                "5"
+              ]
+            },
+            "description": "Change 5 to an id from My cards. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "204 Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me/payment-methods/5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me",
+                    "payment-methods",
+                    "5"
+                  ]
+                },
+                "description": "Change 5 to an id from My cards. Needs the token of an owner."
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "body": ""
+            },
+            {
+              "name": "404 Not your card",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me/payment-methods/5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me",
+                    "payment-methods",
+                    "5"
+                  ]
+                },
+                "description": "Change 5 to an id from My cards. Needs the token of an owner."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PAYMENT_METHOD_NOT_FOUND\",\n  \"detail\": \"Card not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Checkout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planCode\": \"PRO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "subscriptions",
+                "checkout"
+              ]
+            },
+            "description": "Creates the invoice for STARTER or PRO, no charge yet. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "200 Invoice",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"planCode\": \"PRO\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "checkout"
+                  ]
+                },
+                "description": "Creates the invoice for STARTER or PRO, no charge yet. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 77,\n  \"planCode\": \"PRO\",\n  \"amount\": 29.0,\n  \"status\": \"PENDING\",\n  \"periodStart\": \"2027-01-05\",\n  \"periodEnd\": \"2027-02-04\",\n  \"createdAt\": \"2026-12-24T08:30:00Z\",\n  \"paidAt\": null\n}"
+            },
+            {
+              "name": "409 Already has a paid plan",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"planCode\": \"PRO\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "checkout"
+                  ]
+                },
+                "description": "Creates the invoice for STARTER or PRO, no charge yet. Needs the token of an owner."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"ALREADY_SUBSCRIBED\",\n  \"detail\": \"You already have a paid plan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Pay invoice",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentMethodId\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/invoices/77/pay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "subscriptions",
+                "invoices",
+                "77",
+                "pay"
+              ]
+            },
+            "description": "Change 77 to the id from Checkout and paymentMethodId to an id from My cards. Send it twice: the second one gives 409. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "200 Paid",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"paymentMethodId\": 5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/invoices/77/pay",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "invoices",
+                    "77",
+                    "pay"
+                  ]
+                },
+                "description": "Change 77 to the id from Checkout and paymentMethodId to an id from My cards. Send it twice: the second one gives 409. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"invoice\": {\n    \"id\": 77,\n    \"planCode\": \"PRO\",\n    \"amount\": 29.0,\n    \"status\": \"PAID\",\n    \"periodStart\": \"2027-01-05\",\n    \"periodEnd\": \"2027-02-04\",\n    \"createdAt\": \"2026-12-24T08:30:00Z\",\n    \"paidAt\": \"2026-12-24T08:31:00Z\"\n  },\n  \"subscription\": {\n    \"planCode\": \"PRO\",\n    \"status\": \"ACTIVE\",\n    \"startedAt\": \"2026-12-22T08:30:00Z\",\n    \"endsAt\": \"2027-02-04T08:30:00Z\"\n  }\n}"
+            },
+            {
+              "name": "402 Card declined",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"paymentMethodId\": 5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/invoices/77/pay",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "invoices",
+                    "77",
+                    "pay"
+                  ]
+                },
+                "description": "Change 77 to the id from Checkout and paymentMethodId to an id from My cards. Send it twice: the second one gives 409. Needs the token of an owner."
+              },
+              "status": "Payment Required",
+              "code": 402,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"CARD_DECLINED\",\n  \"detail\": \"The card was declined\"\n}"
+            },
+            {
+              "name": "409 Already paid",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"paymentMethodId\": 5\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/invoices/77/pay",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "invoices",
+                    "77",
+                    "pay"
+                  ]
+                },
+                "description": "Change 77 to the id from Checkout and paymentMethodId to an id from My cards. Send it twice: the second one gives 409. Needs the token of an owner."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"INVOICE_NOT_PAYABLE\",\n  \"detail\": \"This invoice can't be paid\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/invoices?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "subscriptions",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Newest first, size is 1 to 50. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "200 Invoices",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/invoices?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "invoices"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Newest first, size is 1 to 50. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 77,\n      \"planCode\": \"PRO\",\n      \"amount\": 29.0,\n      \"status\": \"PAID\",\n      \"periodStart\": \"2027-01-05\",\n      \"periodEnd\": \"2027-02-04\",\n      \"createdAt\": \"2026-12-24T08:30:00Z\",\n      \"paidAt\": \"2026-12-24T08:31:00Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 10,\n  \"totalItems\": 1,\n  \"totalPages\": 1\n}"
+            },
+            {
+              "name": "403 Not an owner",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/invoices?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "invoices"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Newest first, size is 1 to 50. Needs the token of an owner."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"Only owners can do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Invoice detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/invoices/77",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "subscriptions",
+                "invoices",
+                "77"
+              ]
+            },
+            "description": "The invoice with all its payments, also the failed ones. Change 77 to an id from My invoices. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "200 Invoice",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/invoices/77",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "invoices",
+                    "77"
+                  ]
+                },
+                "description": "The invoice with all its payments, also the failed ones. Change 77 to an id from My invoices. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 77,\n  \"planCode\": \"PRO\",\n  \"amount\": 29.0,\n  \"status\": \"PAID\",\n  \"periodStart\": \"2027-01-05\",\n  \"periodEnd\": \"2027-02-04\",\n  \"createdAt\": \"2026-12-24T08:30:00Z\",\n  \"paidAt\": \"2026-12-24T08:31:00Z\",\n  \"payments\": [\n    {\n      \"id\": 102,\n      \"amount\": 29.0,\n      \"status\": \"SUCCEEDED\",\n      \"failureCode\": null,\n      \"brand\": \"VISA\",\n      \"last4\": \"4242\",\n      \"reference\": \"MOCK-7f3a9c21d04e\",\n      \"createdAt\": \"2026-12-24T08:31:00Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "404 Not your invoice",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/invoices/77",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "invoices",
+                    "77"
+                  ]
+                },
+                "description": "The invoice with all its payments, also the failed ones. Change 77 to an id from My invoices. Needs the token of an owner."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"INVOICE_NOT_FOUND\",\n  \"detail\": \"Invoice not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin outbox",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/outbox?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "outbox"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "The simulated emails, newest first. Needs an admin token with PAYMENTS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Emails",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/outbox?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "outbox"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "The simulated emails, newest first. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 9,\n      \"userId\": 12,\n      \"toEmail\": \"dara@example.com\",\n      \"type\": \"PAYMENT_FAILED\",\n      \"subject\": \"Your JulNow payment failed\",\n      \"body\": \"We could not charge $29.00 for the PRO plan with VISA ending in 0002. The card was declined. Please try again or use another card.\",\n      \"createdAt\": \"2026-12-24T08:30:40Z\"\n    }\n  ],\n  \"page\": 0,\n  \"size\": 10,\n  \"totalItems\": 1,\n  \"totalPages\": 1\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/outbox?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "outbox"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "The simulated emails, newest first. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
         }
       ]
     },

@@ -98,23 +98,79 @@ CREATE TABLE subscriptions (
 );
 CREATE INDEX idx_subscriptions_user_id_status ON subscriptions (user_id, status);
 
--- Subscription payments and retries. Needed for revenue KPIs [Later] FR-17, FR-20
+-- What an owner pays for a plan. The payway and qr columns are for later [P1] FR-17, FR-20
 CREATE TABLE invoices (
     id                   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     subscription_id      BIGINT NOT NULL,
+    plan_code            VARCHAR(10) NOT NULL,
     amount               NUMERIC(10,2) NOT NULL,
     status               VARCHAR(10) NOT NULL,
-    attempt_count        SMALLINT NOT NULL DEFAULT 0,
+    attempt_count        INT NOT NULL DEFAULT 0,
     period_start         DATE NOT NULL,
     period_end           DATE NOT NULL,
+    payway_tran_id       VARCHAR(20) UNIQUE,
+    qr_string            TEXT,
+    qr_expires_at        TIMESTAMPTZ,
+    payway_ref           VARCHAR(50),
+    review_note          VARCHAR(255),
     paid_at              TIMESTAMPTZ,
     created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_invoices_amount_value CHECK (amount >= 0),
     CONSTRAINT chk_invoices_status CHECK (status IN ('PENDING', 'PAID', 'FAILED', 'REFUNDED')),
-    CONSTRAINT chk_invoices_attempt_count_value CHECK (attempt_count between 0 and 3)
+    CONSTRAINT chk_invoices_attempt_count_value CHECK (attempt_count between 0 and 3),
+    CONSTRAINT chk_invoices_period CHECK (period_end >= period_start)
 );
 CREATE INDEX idx_invoices_subscription_id ON invoices (subscription_id);
 CREATE INDEX idx_invoices_status_created_at ON invoices (status, created_at);
+CREATE UNIQUE INDEX invoices_subscription_id_pending_uq ON invoices (subscription_id) WHERE status = 'PENDING';
+
+-- Test cards of an owner, only the brand and the last 4 digits [P1] FR-12
+CREATE TABLE payment_methods (
+    id                   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id              BIGINT NOT NULL,
+    brand                VARCHAR(20) NOT NULL,
+    last4                VARCHAR(4) NOT NULL,
+    is_default           BOOLEAN NOT NULL DEFAULT false,
+    created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT chk_payment_methods_brand CHECK (brand IN ('VISA', 'MASTERCARD')),
+    CONSTRAINT chk_payment_methods_last4 CHECK (last4 ~ '^[0-9]{4}$'),
+    CONSTRAINT payment_methods_user_id_card_uq UNIQUE (user_id, brand, last4)
+);
+CREATE UNIQUE INDEX payment_methods_user_id_default_uq ON payment_methods (user_id) WHERE is_default;
+
+-- Every charge of an invoice, also the failed ones [P1] FR-20
+CREATE TABLE payments (
+    id                   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    invoice_id           BIGINT NOT NULL,
+    amount               NUMERIC(10,2) NOT NULL,
+    status               VARCHAR(10) NOT NULL,
+    failure_code         VARCHAR(30),
+    brand                VARCHAR(20) NOT NULL,
+    last4                VARCHAR(4) NOT NULL,
+    reference            VARCHAR(40) NOT NULL UNIQUE,
+    created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT chk_payments_amount_value CHECK (amount > 0),
+    CONSTRAINT chk_payments_status CHECK (status IN ('SUCCEEDED', 'FAILED')),
+    CONSTRAINT chk_payments_failure_code CHECK (failure_code IN ('CARD_DECLINED', 'INSUFFICIENT_FUNDS')),
+    CONSTRAINT chk_payments_failure_code_status CHECK ((status = 'FAILED') = (failure_code IS NOT NULL)),
+    CONSTRAINT chk_payments_last4 CHECK (last4 ~ '^[0-9]{4}$')
+);
+CREATE INDEX idx_payments_invoice_id ON payments (invoice_id);
+CREATE INDEX idx_payments_created_at ON payments (created_at);
+CREATE UNIQUE INDEX payments_invoice_id_succeeded_uq ON payments (invoice_id) WHERE status = 'SUCCEEDED';
+
+-- Simulated emails, there is no mail server [P1] FR-20
+CREATE TABLE outbox (
+    id                   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id              BIGINT NOT NULL,
+    to_email             VARCHAR(150) NOT NULL,
+    type                 VARCHAR(50) NOT NULL,
+    subject              VARCHAR(150) NOT NULL,
+    body                 TEXT NOT NULL,
+    created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_outbox_user_id ON outbox (user_id);
+CREATE INDEX idx_outbox_created_at ON outbox (created_at);
 
 -- View profile > Block [P3] FR-11
 CREATE TABLE user_blocks (
@@ -187,7 +243,11 @@ ALTER TABLE subscriptions ADD CONSTRAINT fk_subscriptions_user_id FOREIGN KEY (u
 
 ALTER TABLE subscriptions ADD CONSTRAINT fk_subscriptions_plan_code FOREIGN KEY (plan_code) REFERENCES plans (code);
 
-ALTER TABLE invoices ADD CONSTRAINT fk_invoices_subscription_id FOREIGN KEY (subscription_id) REFERENCES subscriptions (id) ON DELETE CASCADE;
+ALTER TABLE invoices ADD CONSTRAINT fk_invoices_subscription_id FOREIGN KEY (subscription_id) REFERENCES subscriptions (id) ON DELETE RESTRICT;
+ALTER TABLE invoices ADD CONSTRAINT fk_invoices_plan_code FOREIGN KEY (plan_code) REFERENCES plans (code) ON DELETE RESTRICT;
+ALTER TABLE payment_methods ADD CONSTRAINT fk_payment_methods_user_id FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE;
+ALTER TABLE payments ADD CONSTRAINT fk_payments_invoice_id FOREIGN KEY (invoice_id) REFERENCES invoices (id) ON DELETE RESTRICT;
+ALTER TABLE outbox ADD CONSTRAINT fk_outbox_user_id FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE;
 
 ALTER TABLE user_blocks ADD CONSTRAINT fk_user_blocks_blocker_id FOREIGN KEY (blocker_id) REFERENCES users (id) ON DELETE CASCADE;
 

@@ -1,6 +1,6 @@
 # Postman
 
-Ready-to-send requests for admin login and stats, mobile sign up and profile, categories, listings, photos, wishlist and bookings. Files are in [`postman/`](../postman).
+Ready-to-send requests for admin login and stats, mobile sign up and profile, plan payments, categories, listings, photos, wishlist and bookings. Files are in [`postman/`](../postman).
 
 ## Import
 
@@ -37,6 +37,10 @@ Then take the code from the auth-service log, `OTP for <email>: <code>`, and sen
 **Auth → Upgrade to owner** uses this token, starts the trial and saves the new `token`. It works once per user.
 **Auth → My profile** and **Edit profile** use the token of a tenant or owner.
 **Auth → Delete account** really deletes the account of that token, use a test tenant. Replace `<your-password>`.
+
+**Auth → Add test card**, **Checkout** and **Pay invoice** need the token of an owner. Send them in this order and use the ids from the answers.
+Only the three test cards in the description work, never type a real one.
+**Admin outbox** shows the simulated emails, it uses the admin `token` and needs `PAYMENTS_VIEW`.
 
 **Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
 
