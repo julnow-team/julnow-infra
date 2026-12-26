@@ -2712,7 +2712,36 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"planCode\": \"TRIAL\",\n  \"status\": \"TRIALING\",\n  \"startedAt\": \"2026-12-22T08:30:00Z\",\n  \"endsAt\": \"2027-01-05T08:30:00Z\",\n  \"listingLimit\": 5\n}"
+              "body": "{\n  \"planCode\": \"TRIAL\",\n  \"status\": \"TRIALING\",\n  \"startedAt\": \"2026-12-22T08:30:00Z\",\n  \"endsAt\": \"2027-01-05T08:30:00Z\",\n  \"listingLimit\": 5,\n  \"graceUntil\": null,\n  \"cancelAtPeriodEnd\": false\n}"
+            },
+            {
+              "name": "200 Late",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "me"
+                  ]
+                },
+                "description": "The plan of the owner. listingLimit is 0 when the plan is over. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"planCode\": \"STARTER\",\n  \"status\": \"PAST_DUE\",\n  \"startedAt\": \"2026-12-22T08:30:00Z\",\n  \"endsAt\": \"2027-02-04T08:30:00Z\",\n  \"listingLimit\": 5,\n  \"graceUntil\": \"2027-02-07T08:30:00Z\",\n  \"cancelAtPeriodEnd\": false\n}"
             },
             {
               "name": "403 Not an owner",
@@ -2731,6 +2760,222 @@
                   ]
                 },
                 "description": "The plan of the owner. listingLimit is 0 when the plan is over. Needs the token of an owner."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancel plan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "subscriptions",
+                "cancel"
+              ]
+            },
+            "description": "The plan stays until the end of the period and is not renewed. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "200 Plan",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "cancel"
+                  ]
+                },
+                "description": "The plan stays until the end of the period and is not renewed. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"planCode\": \"STARTER\",\n  \"status\": \"ACTIVE\",\n  \"startedAt\": \"2026-12-22T08:30:00Z\",\n  \"endsAt\": \"2027-02-04T08:30:00Z\",\n  \"listingLimit\": 5,\n  \"graceUntil\": null,\n  \"cancelAtPeriodEnd\": true\n}"
+            },
+            {
+              "name": "409 Plan is not running",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "cancel"
+                  ]
+                },
+                "description": "The plan stays until the end of the period and is not renewed. Needs the token of an owner."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"SUBSCRIPTION_NOT_RUNNING\",\n  \"detail\": \"The plan is not running\"\n}"
+            },
+            {
+              "name": "403 Not an owner",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "cancel"
+                  ]
+                },
+                "description": "The plan stays until the end of the period and is not renewed. Needs the token of an owner."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Resume plan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/resume",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "subscriptions",
+                "resume"
+              ]
+            },
+            "description": "Takes the cancel back while the period still runs. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "200 Plan",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/resume",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "resume"
+                  ]
+                },
+                "description": "Takes the cancel back while the period still runs. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"planCode\": \"STARTER\",\n  \"status\": \"ACTIVE\",\n  \"startedAt\": \"2026-12-22T08:30:00Z\",\n  \"endsAt\": \"2027-02-04T08:30:00Z\",\n  \"listingLimit\": 5,\n  \"graceUntil\": null,\n  \"cancelAtPeriodEnd\": false\n}"
+            },
+            {
+              "name": "409 Plan is not running",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/resume",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "resume"
+                  ]
+                },
+                "description": "Takes the cancel back while the period still runs. Needs the token of an owner."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"SUBSCRIPTION_NOT_RUNNING\",\n  \"detail\": \"The plan is not running\"\n}"
+            },
+            {
+              "name": "403 Not an owner",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/resume",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "resume"
+                  ]
+                },
+                "description": "Takes the cancel back while the period still runs. Needs the token of an owner."
               },
               "status": "Forbidden",
               "code": 403,
@@ -3324,7 +3569,7 @@
                 "run"
               ]
             },
-            "description": "Runs the hourly billing job now. Only trials that are really over change. Needs an admin token with PAYMENTS_MANAGE."
+            "description": "Runs the hourly billing job now. Only plans that are really over or late change. Needs an admin token with PAYMENTS_MANAGE."
           },
           "response": [
             {
@@ -3345,7 +3590,7 @@
                     "run"
                   ]
                 },
-                "description": "Runs the hourly billing job now. Only trials that are really over change. Needs an admin token with PAYMENTS_MANAGE."
+                "description": "Runs the hourly billing job now. Only plans that are really over or late change. Needs an admin token with PAYMENTS_MANAGE."
               },
               "status": "OK",
               "code": 200,
@@ -3376,7 +3621,7 @@
                     "run"
                   ]
                 },
-                "description": "Runs the hourly billing job now. Only trials that are really over change. Needs an admin token with PAYMENTS_MANAGE."
+                "description": "Runs the hourly billing job now. Only plans that are really over or late change. Needs an admin token with PAYMENTS_MANAGE."
               },
               "status": "Forbidden",
               "code": 403,

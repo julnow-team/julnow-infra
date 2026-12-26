@@ -89,6 +89,29 @@ Select-String "$env:TEMP\julnow-demo\auth-service.log" -Pattern 'OTP for' | Sele
 
 Short on time: skip 5, 12 and 13, but reactivate John after the demo.
 
+### Late payment (only if there is time)
+
+Three demo owners have a Starter plan that is over. The password is the same as Sok Dara's. All cards are test cards, no real money.
+
+| Owner | Login | Before | After the billing job |
+|---|---|---|---|
+| Kim Neang | `owner.neang@example.com` | ACTIVE, good card | renewed for 30 days |
+| Meas Rithy | `owner.rithy@example.com` | ACTIVE, card without money | PAST_DUE, 3 days to pay, keeps the listing limit |
+| Chea Sokun | `owner.sokun@example.com` | PAST_DUE, the 3 days are over | EXPIRED, the 2 listings are paused |
+
+| # | Do | You should see |
+|---|---|---|
+| 1 | On the phone, search **Kep** | **Guesthouse near Kep crab market** |
+| 2 | In Postman, with the admin token: **Auth → Admin run billing** | `charged` 1, `failed` 1, `expired` 1 |
+| 3 | On the phone, search **Kep** again | The guesthouse is gone |
+| 4 | **Users** in the admin web | Meas Rithy is late, Kim Neang has paid |
+| 5 | **Admin outbox** in Postman | The emails of the three owners |
+| 6 | On the phone, log in as Chea Sokun, add the test card that works (the app shows the numbers), choose Starter and pay | The plan is active |
+| 7 | Search **Kep** | The guesthouse is back |
+
+`start-demo.ps1` turns the hourly job off, so nothing changes before step 2. When auth-service is started without the script, the job
+runs at every full hour.
+
 ## 4. If something fails
 
 Stay calm, say what should happen, and fix it or go on with the next step. More than one minute: play the video.
@@ -137,10 +160,13 @@ $env:JULNOW_DEMO_PASSWORD = '<demo password>'
 .\demo-photos\load-photos.ps1
 ```
 
-Check: Home shows 14 listings with photos (5 of them need internet for the photos), the admin web shows 3 listings in **Needs review**, and there are no bookings.
+Check: Home shows 16 listings with photos (7 of them need internet for the photos), the admin web shows 3 listings in **Needs review**, and there are no bookings.
 
 Sok Dara is on the Pro plan (10 listings) and has 9, so there is room for the condo of step 15. Chan Vuthy is on the trial with 5 active listings, which is the limit: when an admin
 approves "Cheap condo, call me now", the web says that the plan has no more room.
+
+Every start of auth-service puts the three owners of the late payment demo back, so `.\scripts\stop-demo.ps1` and `.\scripts\start-demo.ps1`
+are enough to show it again. If Chea Sokun did not pay, the two listings stay paused until the next payment.
 
 Every start of auth-service gives Chan Vuthy a new trial of 14 days. Sok Dara pays once, for 14 + 30 days. So reset the data on
 27 December or later.

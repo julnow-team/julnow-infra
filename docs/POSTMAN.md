@@ -39,7 +39,7 @@ Then take the code from the auth-service log, `OTP for <email>: <code>`, and sen
 **Auth → Delete account** really deletes the account of that token, use a test tenant. Replace `<your-password>`.
 
 **Auth → Add test card**, **Checkout** and **Pay invoice** need the token of an owner. Send them in this order and use the ids from the answers.
-**My plan** shows the plan and the listing limit, also for an owner only. **Admin run billing** needs the admin `token` and `PAYMENTS_MANAGE`.
+**My plan** shows the plan and the listing limit, also for an owner only. **Cancel plan** and **Resume plan** use the same token. **Admin run billing** needs the admin `token` and `PAYMENTS_MANAGE`.
 Only the three test cards in the description work, never type a real one.
 **Admin outbox** shows the simulated emails, it uses the admin `token` and needs `PAYMENTS_VIEW`.
 
