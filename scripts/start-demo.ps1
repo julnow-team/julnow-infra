@@ -75,9 +75,12 @@ Write-Host 'postgres : ready' -ForegroundColor Green
 New-Item $logs -ItemType Directory -Force | Out-Null
 $oldSecret = $env:INTERNAL_API_SECRET
 $oldPhotos = $env:PHOTOS_DIR
+$oldCron = $env:JULNOW_BILLING_CRON
 try {
     $env:INTERNAL_API_SECRET = $secret
     $env:PHOTOS_DIR = $photos
+    # No hourly billing job in the demo, the presenter runs it (DEMO.md)
+    $env:JULNOW_BILLING_CRON = '-'
 
     foreach ($s in $services) {
         if (Get-NetTCPConnection -LocalPort $s.Port -State Listen -ErrorAction SilentlyContinue) {
@@ -109,6 +112,7 @@ try {
 } finally {
     $env:INTERNAL_API_SECRET = $oldSecret
     $env:PHOTOS_DIR = $oldPhotos
+    $env:JULNOW_BILLING_CRON = $oldCron
 }
 
 Write-Host "Ready. Logs: $logs"
