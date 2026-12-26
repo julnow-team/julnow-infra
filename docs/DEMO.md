@@ -128,7 +128,7 @@ Stay calm, say what should happen, and fix it or go on with the next step. More 
 | No code in the auth-service window | Look at the end of `auth-service.log`. In the app: **Send code again**. |
 | The email is already used | Take another one: `demo2@example.com`. |
 | "These dates are taken" | Pick later dates, or another listing. |
-| Photos are missing | `PHOTOS_DIR` is not the folder with the photos. Fix `.env`, stop and start again. |
+| Photos are missing | No internet? Run `load-photos.ps1` (section 5). Or `PHOTOS_DIR` is not the folder with the photos. Fix `.env`, stop and start again. |
 | The condo is not in "Needs review" | It was approved in the rehearsal, so Sok Dara has 10 active listings now, the limit of Pro. Pause one of them, then approve **Room waiting for review**. Better: reset the data before the demo. |
 | Admin web is blank | Refresh (F5). Then check that `npm run dev` still runs. |
 
@@ -159,6 +159,9 @@ The services create the tables, the admin, the demo owners and tenants, and the 
 $env:JULNOW_DEMO_PASSWORD = '<demo password>'
 .\demo-photos\load-photos.ps1
 ```
+
+Photos: a new database has only photo links to picsum.photos, so they need internet on the phone and the laptop. `load-photos.ps1` puts real
+files on the listings of Sok Dara, they work without internet. The listings of Chan Vuthy and Chea Sokun always need internet.
 
 Check: Home shows 16 listings with photos (7 of them need internet for the photos), the admin web shows 3 listings in **Needs review**, and there are no bookings.
 
