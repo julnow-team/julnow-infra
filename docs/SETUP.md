@@ -88,8 +88,9 @@ cd D:\julnow\julnow-auth-service
 .\gradlew.bat bootRun
 ```
 
-booking-service calls listing-service with a shared secret and does not start without it. Set the same text (32 characters or
-more, your own, never commit it) in **both** terminals before `bootRun`. In IntelliJ: **Edit Configurations → Environment variables**.
+auth-service, listing-service and booking-service call each other with a shared secret. Set the same text (32 characters or
+more, your own, never commit it) in **all three** terminals before `bootRun`. With different values, new listings and Approve
+answer 503 and bookings fail. In IntelliJ: **Edit Configurations → Environment variables**.
 
 ```powershell
 $env:INTERNAL_API_SECRET = "<your-secret>"
@@ -113,7 +114,8 @@ The first run downloads Gradle and libraries (a few minutes, needs internet). Ch
 3. **File → Project Structure → Project → SDK**: **21** (not in the list: **Add SDK → Download JDK → 21**).
 4. Wait for the Gradle import, open `...Application.java`, click the green ▶.
 5. auth-service, listing-service and the Gateway need the `dev` profile: **Run → Edit Configurations → Active profiles**: `dev`.
-   Without it they stop at start: `JWT_SECRET` (auth-service, Gateway) or `INTERNAL_API_SECRET` (listing-service) is not set.
+   Without it they stop at start: `JWT_SECRET` (auth-service, Gateway) or `INTERNAL_API_SECRET` (auth-service, listing-service) is not set.
+   booking-service has no secret of its own, it always needs `INTERNAL_API_SECRET`.
    `bootRun` sets `dev` by itself. On an empty database, listing-service in `dev` also adds demo listings.
 
 Database login for IntelliJ Database or any SQL tool: host `localhost`, port `5433`, user `julnow`, password `julnow_dev_password`, databases `julnow_auth`, `julnow_listing`, `julnow_booking`. This password is for your own laptop only. Real secrets go in `.env`, never committed.

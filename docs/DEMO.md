@@ -106,7 +106,7 @@ Stay calm, say what should happen, and fix it or go on with the next step. More 
 | The email is already used | Take another one: `demo2@example.com`. |
 | "These dates are taken" | Pick later dates, or another listing. |
 | Photos are missing | `PHOTOS_DIR` is not the folder with the photos. Fix `.env`, stop and start again. |
-| The condo is not in "Needs review" | It was approved in the rehearsal. Use **Cheap condo, call me now**, or reset the data before the demo. |
+| The condo is not in "Needs review" | It was approved in the rehearsal, so Sok Dara has 10 active listings now, the limit of Pro. Pause one of them, then approve **Room waiting for review**. Better: reset the data before the demo. |
 | Admin web is blank | Refresh (F5). Then check that `npm run dev` still runs. |
 
 ## 5. Reset the demo data
@@ -137,9 +137,13 @@ $env:JULNOW_DEMO_PASSWORD = '<demo password>'
 .\demo-photos\load-photos.ps1
 ```
 
-Check: Home shows 9 listings with photos, the admin web shows 3 listings in **Needs review**, and there are no bookings.
+Check: Home shows 14 listings with photos (5 of them need internet for the photos), the admin web shows 3 listings in **Needs review**, and there are no bookings.
 
-Every start of auth-service gives the two demo owners a new trial of 14 days, so start it once on 27 December or later.
+Sok Dara is on the Pro plan (10 listings) and has 9, so there is room for the condo of step 15. Chan Vuthy is on the trial with 5 active listings, which is the limit: when an admin
+approves "Cheap condo, call me now", the web says that the plan has no more room.
+
+Every start of auth-service gives Chan Vuthy a new trial of 14 days. Sok Dara pays once, for 14 + 30 days. So reset the data on
+27 December or later.
 
 ## 6. After the demo
 

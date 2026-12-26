@@ -2588,6 +2588,164 @@
           ]
         },
         {
+          "name": "Plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "subscriptions",
+                "plans"
+              ]
+            },
+            "description": "The plans for the plan choice, the cheapest first. Every logged in user."
+          },
+          "response": [
+            {
+              "name": "200 Plans",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/plans",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "plans"
+                  ]
+                },
+                "description": "The plans for the plan choice, the cheapest first. Every logged in user."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"code\": \"TRIAL\",\n      \"name\": \"Trial\",\n      \"priceMonthly\": 0.0,\n      \"listingLimit\": 5,\n      \"trialDays\": 14\n    },\n    {\n      \"code\": \"STARTER\",\n      \"name\": \"Starter\",\n      \"priceMonthly\": 15.0,\n      \"listingLimit\": 5,\n      \"trialDays\": 0\n    },\n    {\n      \"code\": \"PRO\",\n      \"name\": \"Pro\",\n      \"priceMonthly\": 29.0,\n      \"listingLimit\": 10,\n      \"trialDays\": 0\n    }\n  ]\n}"
+            },
+            {
+              "name": "401 No token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/plans",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "plans"
+                  ]
+                },
+                "description": "The plans for the plan choice, the cheapest first. Every logged in user."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"UNAUTHORIZED\",\n  \"detail\": \"Login is required\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "My plan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "subscriptions",
+                "me"
+              ]
+            },
+            "description": "The plan of the owner. listingLimit is 0 when the plan is over. Needs the token of an owner."
+          },
+          "response": [
+            {
+              "name": "200 Trial",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "me"
+                  ]
+                },
+                "description": "The plan of the owner. listingLimit is 0 when the plan is over. Needs the token of an owner."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"planCode\": \"TRIAL\",\n  \"status\": \"TRIALING\",\n  \"startedAt\": \"2026-12-22T08:30:00Z\",\n  \"endsAt\": \"2027-01-05T08:30:00Z\",\n  \"listingLimit\": 5\n}"
+            },
+            {
+              "name": "403 Not an owner",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/subscriptions/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "subscriptions",
+                    "me"
+                  ]
+                },
+                "description": "The plan of the owner. listingLimit is 0 when the plan is over. Needs the token of an owner."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
           "name": "Checkout",
           "request": {
             "method": "POST",
@@ -3147,6 +3305,91 @@
               "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
             }
           ]
+        },
+        {
+          "name": "Admin run billing",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/billing/run",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "billing",
+                "run"
+              ]
+            },
+            "description": "Runs the hourly billing job now. Only trials that are really over change. Needs an admin token with PAYMENTS_MANAGE."
+          },
+          "response": [
+            {
+              "name": "200 Result",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/billing/run",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "billing",
+                    "run"
+                  ]
+                },
+                "description": "Runs the hourly billing job now. Only trials that are really over change. Needs an admin token with PAYMENTS_MANAGE."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"charged\": 1,\n  \"failed\": 0,\n  \"expired\": 2,\n  \"listingCallsFailed\": 0\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/billing/run",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "billing",
+                    "run"
+                  ]
+                },
+                "description": "Runs the hourly billing job now. Only trials that are really over change. Needs an admin token with PAYMENTS_MANAGE."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -3605,6 +3848,90 @@
                 }
               ],
               "body": "{\n  \"code\": \"VALIDATION_FAILED\",\n  \"detail\": \"title: must not be null\"\n}"
+            },
+            {
+              "name": "403 No running plan",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings"
+                  ]
+                },
+                "description": "A new listing is always PENDING_REVIEW. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subcategory\": \"ROOM\",\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"price\": 250,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PLAN_REQUIRED\",\n  \"detail\": \"A running plan is required\"\n}"
+            },
+            {
+              "name": "409 Listing limit",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings"
+                  ]
+                },
+                "description": "A new listing is always PENDING_REVIEW. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"subcategory\": \"ROOM\",\n  \"title\": \"Studio near AEON Mall\",\n  \"description\": \"Quiet room, 5 minutes to AEON Mall\",\n  \"price\": 250,\n  \"priceUnit\": \"MONTH\",\n  \"discountType\": \"NONE\",\n  \"discountValue\": 0,\n  \"feeType\": \"NONE\",\n  \"feeValue\": 0,\n  \"maxGuests\": 2,\n  \"province\": \"Phnom Penh\",\n  \"area\": \"BKK1\",\n  \"address\": \"Street 57, BKK1\",\n  \"latitude\": 11.5499,\n  \"longitude\": 104.9282,\n  \"availability\": \"AVAILABLE\",\n  \"contact\": {\n    \"name\": \"Sok Dara\",\n    \"phone\": \"+855 12 345 678\",\n    \"email\": null,\n    \"telegram\": null\n  },\n  \"property\": {\n    \"bedrooms\": 1,\n    \"bathrooms\": 1,\n    \"sizeM2\": 28,\n    \"floor\": \"3rd\",\n    \"facing\": \"East\",\n    \"furnished\": \"FULL\",\n    \"buildingAgeYears\": 5,\n    \"petFriendly\": false,\n    \"bedType\": \"1 Queen Bed\"\n  },\n  \"vehicle\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LISTING_LIMIT\",\n  \"detail\": \"The plan allows at most 5 active listings\"\n}"
             }
           ]
         },
@@ -3808,6 +4135,66 @@
                 }
               ],
               "body": "{\n  \"code\": \"STATUS_INVALID\",\n  \"detail\": \"This action is not allowed for the current status\"\n}"
+            },
+            {
+              "name": "403 No running plan",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/resubmit",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "resubmit"
+                  ]
+                },
+                "description": "CHANGES_REQUESTED back to PENDING_REVIEW, no body. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PLAN_REQUIRED\",\n  \"detail\": \"A running plan is required\"\n}"
+            },
+            {
+              "name": "409 Listing limit",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/listings/31/resubmit",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "listings",
+                    "31",
+                    "resubmit"
+                  ]
+                },
+                "description": "CHANGES_REQUESTED back to PENDING_REVIEW, no body. Change 31 to your own id. Needs the token of an OWNER (Upgrade to owner, or User login), a tenant or admin gets 403."
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LISTING_LIMIT\",\n  \"detail\": \"The plan allows at most 5 active listings\"\n}"
             }
           ]
         },
