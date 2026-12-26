@@ -277,6 +277,7 @@ Table listing.listings [headercolor: #0F766E] {
   contact_email varchar(150) [note: 'Contact email']
   contact_telegram varchar(150) [note: 'Telegram link or username']
   status varchar(20) [not null, default: 'PENDING_REVIEW', note: 'Listing status | PENDING_REVIEW / ACTIVE / CHANGES_REQUESTED / REJECTED / PAUSED']
+  pause_reason varchar(10) [note: 'Why the listing is paused, empty for every other status | ADMIN / BILLING']
   availability varchar(10) [not null, default: 'AVAILABLE', note: 'Availability | AVAILABLE / OCCUPIED']
   is_featured boolean [not null, default: false, note: 'Shown in Featured properties']
   view_count int [not null, default: 0, note: 'Total views']
