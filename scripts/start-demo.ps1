@@ -37,7 +37,7 @@ function Get-Jar($name) {
 }
 
 function Test-Up($port) {
-    try { return (Invoke-RestMethod "http://localhost:$port/actuator/health" -TimeoutSec 3).status -eq 'UP' }
+    try { return (Invoke-RestMethod "http://127.0.0.1:$port/actuator/health" -TimeoutSec 3).status -eq 'UP' }
     catch { return $false }
 }
 
@@ -83,9 +83,13 @@ try {
     $env:JULNOW_BILLING_CRON = '-'
 
     foreach ($s in $services) {
-        if (Get-NetTCPConnection -LocalPort $s.Port -State Listen -ErrorAction SilentlyContinue) {
+        $running = Get-NetTCPConnection -LocalPort $s.Port -State Listen -ErrorAction SilentlyContinue
+        if ($running) {
             if (-not (Test-Up $s.Port)) { throw "$($s.Name) : port $($s.Port) is used by another program" }
             Write-Host "$($s.Name) : something is already up on $($s.Port), left as it is" -ForegroundColor Yellow
+            if ($s.Name -ne 'gateway' -and $running.LocalAddress -ne '127.0.0.1') {
+                Write-Host "$($s.Name) : is open to the network, stop it and run this script again" -ForegroundColor Red
+            }
             continue
         }
 
@@ -98,8 +102,11 @@ try {
 
         # Own window for each service. The login codes are in the auth-service window and log
         $log = Join-Path $logs "$($s.Name).log"
+        # Only the gateway is open to the network, the others trust its X-User-* headers
+        $address = $s.Name -eq 'gateway' ? '' : '127.0.0.1'  # empty: every network
         $process = Start-Process java -PassThru -WorkingDirectory $logs -ArgumentList @(
-            '-Xmx300m', '-Dspring.profiles.active=dev', "`"-Dlogging.file.name=$log`"", '-jar', "`"$($jar.FullName)`"")
+            '-Xmx300m', '-Dspring.profiles.active=dev', "-Dserver.address=$address",
+            "`"-Dlogging.file.name=$log`"", '-jar', "`"$($jar.FullName)`"")
 
         $deadline = (Get-Date).AddMinutes(2)
         while (-not (Test-Up $s.Port)) {
