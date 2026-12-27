@@ -23,6 +23,8 @@ Example: the table `payment_methods`, module `payment`.
 
 - Column `created_at` is the field `createdAt` in Java and in JSON.
 - Path: plural and with a dash, `/api/auth/me/payment-methods`.
+- Migration number: the next free one after the highest on `main`. No number is reserved for a later task, Flyway refuses a
+  lower number after a higher one has run. In auth-service V11 and V12 stay unused.
 
 ## A prefix says who uses it
 
