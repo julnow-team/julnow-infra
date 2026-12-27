@@ -60,12 +60,38 @@ Last checks:
 
 Accounts:
 
-| Who | Login | Password |
+| Name | Role | Email |
 |---|---|---|
-| Admin | `admin` | SETUP.md, A5 |
-| Tenant to suspend | `tenant.john@example.com` | `julnow.demo.password` in `application-dev.yaml` of auth-service |
-| Owner (only if asked) | `owner.dara@example.com` | same as the tenant |
-| New user | an email that was not used before, like `demo1@example.com` | your own, 8 characters or more |
+| Super Admin | Admin, SUPER_ADMIN (login `admin`) | `admin@julnow.com` |
+| Finance Admin (Demo) | Admin, FINANCE | `admin.finance@example.com` |
+| Moderator Admin (Demo) | Admin, MODERATOR | `admin.moderator@example.com` |
+| Support Admin (Demo) | Admin, SUPPORT | `admin.support@example.com` |
+| Duon Kimay (Demo) | Tenant, team | `duon@example.com` |
+| Ki Sreynith (Demo) | Tenant, team | `ki@example.com` |
+| Mean Seyha (Demo) | Tenant, team | `mean@example.com` |
+| Neak Pichvothanakpong (Demo) | Tenant, team | `neak@example.com` |
+| Pon Somnang (Demo) | Tenant, team | `pon@example.com` |
+| Thol Somengly (Demo) | Tenant, team | `thol@example.com` |
+| TUN Sopheak (Demo) | Tenant, team | `tun@example.com` |
+| Vy Sievyi (Demo) | Tenant, team | `vy@example.com` |
+| Sok Dara (Demo) | Owner | `owner.dara@example.com` |
+| Chan Vuthy (Demo) | Owner | `owner.vuthy@example.com` |
+| Kim Neang (Demo) | Owner, late payment demo | `owner.neang@example.com` |
+| Meas Rithy (Demo) | Owner, late payment demo | `owner.rithy@example.com` |
+| Chea Sokun (Demo) | Owner, late payment demo | `owner.sokun@example.com` |
+| សុភា (សាកល្បង) | Tenant | `tenant.sophea@example.com` |
+| Keo Bopha (Demo) | Tenant | `tenant.bopha@example.com` |
+| John Smith (Demo) | Tenant | `tenant.john@example.com` |
+
+Password: all demo accounts use `julnow.demo.password` in `application-dev.yaml` of auth-service. The Super Admin has its own password (SETUP.md, A5).
+The 3 demo admins can log in to the admin web with the email or the username (`admin.finance`, `admin.moderator`, `admin.support`).
+
+The demo accounts (all in the table except the Super Admin) are added only with the `dev` profile. A missing one is added at the next
+start of auth-service. The name, email and password of an existing one are not changed.
+On a new database, if the 3 demo admins are not there after the first start, restart auth-service.
+
+In the demo: `admin`, John Smith (the tenant to suspend), Sok Dara (only if asked for an owner). For the new user take an email that
+was not used before, like `demo1@example.com`, and your own password of 8 characters or more.
 
 The codes are not sent by email in the demo. Read the last line `OTP for <email>: <code>` in the auth-service window, or run:
 
@@ -165,7 +191,7 @@ docker compose down -v
 .\scripts\start-demo.ps1
 ```
 
-The services create the tables, the admin, the demo owners and tenants, and the demo listings again. Put the photos back:
+The services create the tables, the admins, the demo owners and tenants, and the demo listings again. Put the photos back:
 
 ```powershell
 $env:JULNOW_DEMO_PASSWORD = '<demo password>'
