@@ -46,6 +46,7 @@ Mobile app, one of the two:
 - **Real phone:** same Wi-Fi as the laptop. The app was built with the IP of the laptop, so when the IP is new, build and install
   it again: `flutter build apk --release --dart-define=API_URL=http://<your-ip>:8090`. Check in the browser of the phone:
   `http://<your-ip>:8090/actuator/health` says `UP`. If not, the Windows firewall blocks port 8090.
+  With `start-demo.ps1` only the gateway (8090) is open to the network. The other services and Postgres answer only on this laptop.
   Run the phone test only on a trusted network (your own Wi-Fi or hotspot), and remove the firewall rule for Java or port 8090 after it.
 - **Emulator:** `flutter emulators --launch <name>` (use the name from `flutter emulators`), then `flutter run` in `julnow-mobile`. No IP needed.
 

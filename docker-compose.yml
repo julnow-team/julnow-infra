@@ -8,7 +8,8 @@ services:
       POSTGRES_PASSWORD: julnow_dev_password
       POSTGRES_DB: postgres
     ports:
-      - "5433:5432"
+      # Only for this laptop, not for the network
+      - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       # Runs once, when the volume is first created

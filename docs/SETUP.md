@@ -72,7 +72,7 @@ docker compose up -d postgres
 docker compose ps
 ```
 
-Check: `(healthy)` and `5433->5432`. We use 5433 so it does not clash with a Postgres on Windows.
+Check: `(healthy)` and `127.0.0.1:5433->5432`. We use 5433 so it does not clash with a Postgres on Windows.
 
 **2. Services.** One terminal per service, database first:
 
