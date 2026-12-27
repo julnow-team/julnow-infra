@@ -6,12 +6,24 @@ What to prepare, what to show, and what to do when something fails. Setup of a n
 
 1. Pull all repos: `.\julnow-infra\scripts\pull-all.ps1`.
 2. Put the two settings in `julnow-infra\.env` (never commit it): `INTERNAL_API_SECRET` (32 characters or more) and
-   `PHOTOS_DIR` (a full path, like `D:\julnow\photos`).
-3. Reset the demo data (section 5).
-4. Run the whole script of section 3 once, on the real phone and on the demo Wi-Fi if you can.
-5. Reset the demo data again, so the demo starts clean.
-6. Record a short video of the whole flow. It is the last backup.
-7. Charge the phone and the laptop. Pack the cable and the chargers.
+   `PHOTOS_DIR` (a full path, like `D:\julnow\photos`). The folder must exist. All settings are in the table below.
+3. Build the new code: `.\julnow-infra\scripts\start-demo.ps1 -Build`. If the demo runs already, `stop-demo.ps1` first.
+4. Reset the demo data and load the photos (section 5).
+5. Run the whole script of section 3 once, on the real phone and on the demo Wi-Fi if you can.
+6. Reset the demo data again, so the demo starts clean.
+7. Record a short video of the whole flow. It is the last backup.
+8. Charge the phone and the laptop. Pack the cable and the chargers.
+
+Settings, never commit a value:
+
+| Name | Where | Needed for |
+|---|---|---|
+| `INTERNAL_API_SECRET` | `julnow-infra\.env`, or `$env:` in the terminal | `start-demo.ps1`, calls between the services |
+| `PHOTOS_DIR` | `julnow-infra\.env`, or `$env:` in the terminal | `start-demo.ps1`, the folder of the uploaded photos |
+| `JULNOW_DEMO_PASSWORD` | `$env:` in the terminal | `load-photos.ps1`. The value is `julnow.demo.password` in `application-dev.yaml` of auth-service |
+| `DB_PASSWORD` | `$env:` in the terminal | `db-shell.ps1` ([DB-MAP.md](DB-MAP.md)). The services need it only when your Postgres has another password than in SETUP.md |
+
+`start-demo.ps1` reads only the first two from `.env`. Set an `$env:` value in the same terminal, before you run the script. It wins over `.env`, and so does a Windows user variable.
 
 ## 2. One hour before
 
