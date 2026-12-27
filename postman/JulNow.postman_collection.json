@@ -3635,6 +3635,838 @@
               "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
             }
           ]
+        },
+        {
+          "name": "Admin subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/subscriptions?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "subscriptions"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "q",
+                  "value": "dara",
+                  "disabled": true
+                },
+                {
+                  "key": "health",
+                  "value": "NEEDS_ACTION",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "PAST_DUE",
+                  "disabled": true
+                },
+                {
+                  "key": "plan",
+                  "value": "PRO",
+                  "disabled": true
+                },
+                {
+                  "key": "billing",
+                  "value": "PAST_DUE",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Subscriptions of all owners, newest first. q is part of the name or email. health is HEALTHY or NEEDS_ACTION, status is TRIALING, ACTIVE, PAST_DUE or EXPIRED, plan is TRIAL, STARTER or PRO, billing is PAID, UNPAID, PAST_DUE or FAILED. size is 1 to 50. Needs an admin token with PAYMENTS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Subscriptions",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/subscriptions?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "subscriptions"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    },
+                    {
+                      "key": "q",
+                      "value": "dara",
+                      "disabled": true
+                    },
+                    {
+                      "key": "health",
+                      "value": "NEEDS_ACTION",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "PAST_DUE",
+                      "disabled": true
+                    },
+                    {
+                      "key": "plan",
+                      "value": "PRO",
+                      "disabled": true
+                    },
+                    {
+                      "key": "billing",
+                      "value": "PAST_DUE",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Subscriptions of all owners, newest first. q is part of the name or email. health is HEALTHY or NEEDS_ACTION, status is TRIALING, ACTIVE, PAST_DUE or EXPIRED, plan is TRIAL, STARTER or PRO, billing is PAID, UNPAID, PAST_DUE or FAILED. size is 1 to 50. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 4,\n      \"owner\": {\n        \"id\": 12,\n        \"fullName\": \"Sok Dara\",\n        \"email\": \"dara@example.com\",\n        \"status\": \"ACTIVE\"\n      },\n      \"planCode\": \"PRO\",\n      \"status\": \"PAST_DUE\",\n      \"billing\": \"PAST_DUE\",\n      \"price\": 29.0,\n      \"startedAt\": \"2026-10-02T03:10:00Z\",\n      \"endsAt\": \"2026-12-26T08:30:00Z\",\n      \"graceUntil\": \"2026-12-29T09:00:00Z\",\n      \"cancelAtPeriodEnd\": false,\n      \"defaultCard\": {\n        \"brand\": \"VISA\",\n        \"last4\": \"0002\"\n      }\n    }\n  ],\n  \"page\": 0,\n  \"size\": 10,\n  \"totalItems\": 1,\n  \"totalPages\": 1\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/subscriptions?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "subscriptions"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    },
+                    {
+                      "key": "q",
+                      "value": "dara",
+                      "disabled": true
+                    },
+                    {
+                      "key": "health",
+                      "value": "NEEDS_ACTION",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "PAST_DUE",
+                      "disabled": true
+                    },
+                    {
+                      "key": "plan",
+                      "value": "PRO",
+                      "disabled": true
+                    },
+                    {
+                      "key": "billing",
+                      "value": "PAST_DUE",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Subscriptions of all owners, newest first. q is part of the name or email. health is HEALTHY or NEEDS_ACTION, status is TRIALING, ACTIVE, PAST_DUE or EXPIRED, plan is TRIAL, STARTER or PRO, billing is PAID, UNPAID, PAST_DUE or FAILED. size is 1 to 50. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin subscription stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/subscriptions/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "subscriptions",
+                "stats"
+              ]
+            },
+            "description": "The cards of the Subscriptions page. Needs an admin token with PAYMENTS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Stats",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/subscriptions/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "subscriptions",
+                    "stats"
+                  ]
+                },
+                "description": "The cards of the Subscriptions page. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"asOf\": \"2026-12-27T09:00:00Z\",\n  \"all\": 1960,\n  \"healthy\": 1912,\n  \"needsAction\": 48,\n  \"active\": 1818,\n  \"onTrial\": 94,\n  \"late\": {\n    \"count\": 38,\n    \"amountAtRisk\": 850.0\n  },\n  \"renewalsNext7Days\": 41,\n  \"collectedLast30Days\": 24310.0\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/subscriptions/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "subscriptions",
+                    "stats"
+                  ]
+                },
+                "description": "The cards of the Subscriptions page. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin subscription detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/subscriptions/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "subscriptions",
+                "4"
+              ]
+            },
+            "description": "One subscription with the open invoice and the events. Change 4 to an id from Admin subscriptions. Needs an admin token with PAYMENTS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Subscription",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/subscriptions/4",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "subscriptions",
+                    "4"
+                  ]
+                },
+                "description": "One subscription with the open invoice and the events. Change 4 to an id from Admin subscriptions. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 4,\n  \"owner\": {\n    \"id\": 12,\n    \"fullName\": \"Sok Dara\",\n    \"email\": \"dara@example.com\",\n    \"status\": \"ACTIVE\",\n    \"phone\": \"+85512345678\",\n    \"memberSince\": \"2026-09-18T03:10:00Z\",\n    \"trust\": \"VERIFIED\"\n  },\n  \"planCode\": \"PRO\",\n  \"status\": \"PAST_DUE\",\n  \"billing\": \"PAST_DUE\",\n  \"price\": 29.0,\n  \"startedAt\": \"2026-10-02T03:10:00Z\",\n  \"endsAt\": \"2026-12-26T08:30:00Z\",\n  \"graceUntil\": \"2026-12-29T09:00:00Z\",\n  \"cancelAtPeriodEnd\": false,\n  \"defaultCard\": {\n    \"brand\": \"VISA\",\n    \"last4\": \"0002\"\n  },\n  \"nextPlanCode\": null,\n  \"late\": {\n    \"daysCharged\": 2,\n    \"lastFailureCode\": \"CARD_DECLINED\",\n    \"extendedDays\": 0\n  },\n  \"openInvoice\": {\n    \"id\": 77,\n    \"planCode\": \"PRO\",\n    \"amount\": 29.0,\n    \"status\": \"PENDING\",\n    \"periodStart\": \"2026-12-26\",\n    \"periodEnd\": \"2027-01-25\",\n    \"createdAt\": \"2026-12-26T09:00:00Z\",\n    \"paidAt\": null\n  },\n  \"lastPaymentId\": 101,\n  \"allowedActions\": [\n    \"RETRY_PAYMENT\",\n    \"EXTEND_GRACE\"\n  ],\n  \"events\": [\n    {\n      \"type\": \"PAYMENT_FAILED\",\n      \"at\": \"2026-12-27T09:00:00Z\",\n      \"amount\": 29.0,\n      \"failureCode\": \"CARD_DECLINED\",\n      \"invoiceId\": 77\n    },\n    {\n      \"type\": \"INVOICE_CREATED\",\n      \"at\": \"2026-12-26T09:00:00Z\",\n      \"amount\": 29.0,\n      \"failureCode\": null,\n      \"invoiceId\": 77\n    }\n  ]\n}"
+            },
+            {
+              "name": "404 Not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/subscriptions/4",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "subscriptions",
+                    "4"
+                  ]
+                },
+                "description": "One subscription with the open invoice and the events. Change 4 to an id from Admin subscriptions. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"SUBSCRIPTION_NOT_FOUND\",\n  \"detail\": \"Subscription not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/invoices?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "q",
+                  "value": "dara",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "PENDING",
+                  "disabled": true
+                },
+                {
+                  "key": "plan",
+                  "value": "PRO",
+                  "disabled": true
+                },
+                {
+                  "key": "from",
+                  "value": "2026-12-01",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Payment history, one row is one invoice, newest first. q is part of the name or email, or the invoice id. status is PENDING, PAID or FAILED. from and to are dates of createdAt, both inside, Phnom Penh time. size is 1 to 50. Needs an admin token with PAYMENTS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Invoices",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/invoices?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "invoices"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    },
+                    {
+                      "key": "q",
+                      "value": "dara",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "PENDING",
+                      "disabled": true
+                    },
+                    {
+                      "key": "plan",
+                      "value": "PRO",
+                      "disabled": true
+                    },
+                    {
+                      "key": "from",
+                      "value": "2026-12-01",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-12-31",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Payment history, one row is one invoice, newest first. q is part of the name or email, or the invoice id. status is PENDING, PAID or FAILED. from and to are dates of createdAt, both inside, Phnom Penh time. size is 1 to 50. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 77,\n      \"owner\": {\n        \"id\": 12,\n        \"fullName\": \"Sok Dara\"\n      },\n      \"subscriptionId\": 4,\n      \"planCode\": \"PRO\",\n      \"amount\": 29.0,\n      \"status\": \"PENDING\",\n      \"attemptCount\": 2,\n      \"createdAt\": \"2026-12-26T09:00:00Z\",\n      \"paidAt\": null,\n      \"lastPayment\": {\n        \"status\": \"FAILED\",\n        \"failureCode\": \"CARD_DECLINED\",\n        \"brand\": \"VISA\",\n        \"last4\": \"0002\"\n      }\n    }\n  ],\n  \"page\": 0,\n  \"size\": 10,\n  \"totalItems\": 1,\n  \"totalPages\": 1\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/invoices?page=0&size=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "invoices"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    },
+                    {
+                      "key": "q",
+                      "value": "dara",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "PENDING",
+                      "disabled": true
+                    },
+                    {
+                      "key": "plan",
+                      "value": "PRO",
+                      "disabled": true
+                    },
+                    {
+                      "key": "from",
+                      "value": "2026-12-01",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-12-31",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Payment history, one row is one invoice, newest first. q is part of the name or email, or the invoice id. status is PENDING, PAID or FAILED. from and to are dates of createdAt, both inside, Phnom Penh time. size is 1 to 50. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin invoice stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/invoices/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "invoices",
+                "stats"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "The totals of Payment history, for the same from and to as the list. Needs an admin token with PAYMENTS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Stats",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/invoices/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "invoices",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-12-01",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-12-31",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "The totals of Payment history, for the same from and to as the list. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"collected\": 24310.0,\n  \"paidCount\": 1204,\n  \"pendingCount\": 38,\n  \"failedCount\": 12\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/invoices/stats",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "invoices",
+                    "stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-12-01",
+                      "disabled": true
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-12-31",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "The totals of Payment history, for the same from and to as the list. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin invoice detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/invoices/77",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "invoices",
+                "77"
+              ]
+            },
+            "description": "The invoice with all its payments and the owner. Change 77 to an id from Admin invoices. Needs an admin token with PAYMENTS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Invoice",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/invoices/77",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "invoices",
+                    "77"
+                  ]
+                },
+                "description": "The invoice with all its payments and the owner. Change 77 to an id from Admin invoices. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 77,\n  \"planCode\": \"PRO\",\n  \"amount\": 29.0,\n  \"status\": \"PENDING\",\n  \"periodStart\": \"2026-12-26\",\n  \"periodEnd\": \"2027-01-25\",\n  \"createdAt\": \"2026-12-26T09:00:00Z\",\n  \"paidAt\": null,\n  \"payments\": [\n    {\n      \"id\": 101,\n      \"amount\": 29.0,\n      \"status\": \"FAILED\",\n      \"failureCode\": \"CARD_DECLINED\",\n      \"brand\": \"VISA\",\n      \"last4\": \"0002\",\n      \"reference\": \"MOCK-2b8e41f0a6c9\",\n      \"createdAt\": \"2026-12-27T09:00:00Z\"\n    }\n  ],\n  \"subscriptionId\": 4,\n  \"attemptCount\": 2,\n  \"owner\": {\n    \"id\": 12,\n    \"fullName\": \"Sok Dara\",\n    \"email\": \"dara@example.com\"\n  }\n}"
+            },
+            {
+              "name": "404 Not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/invoices/77",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "invoices",
+                    "77"
+                  ]
+                },
+                "description": "The invoice with all its payments and the owner. Change 77 to an id from Admin invoices. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"INVOICE_NOT_FOUND\",\n  \"detail\": \"Invoice not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "auth",
+                "plans"
+              ]
+            },
+            "description": "The plans with the number of subscribers, the cheapest first. Needs an admin token with PAYMENTS_VIEW."
+          },
+          "response": [
+            {
+              "name": "200 Plans",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/plans",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "plans"
+                  ]
+                },
+                "description": "The plans with the number of subscribers, the cheapest first. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"code\": \"TRIAL\",\n      \"name\": \"Trial\",\n      \"priceMonthly\": 0.0,\n      \"listingLimit\": 5,\n      \"trialDays\": 14,\n      \"subscribers\": 94\n    },\n    {\n      \"code\": \"STARTER\",\n      \"name\": \"Starter\",\n      \"priceMonthly\": 15.0,\n      \"listingLimit\": 5,\n      \"trialDays\": 0,\n      \"subscribers\": 1240\n    },\n    {\n      \"code\": \"PRO\",\n      \"name\": \"Pro\",\n      \"priceMonthly\": 29.0,\n      \"listingLimit\": 10,\n      \"trialDays\": 0,\n      \"subscribers\": 616\n    }\n  ]\n}"
+            },
+            {
+              "name": "403 No permission",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/auth/plans",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "auth",
+                    "plans"
+                  ]
+                },
+                "description": "The plans with the number of subscribers, the cheapest first. Needs an admin token with PAYMENTS_VIEW."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"FORBIDDEN\",\n  \"detail\": \"You are not allowed to do this\"\n}"
+            }
+          ]
         }
       ]
     },

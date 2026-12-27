@@ -42,6 +42,7 @@ Then take the code from the auth-service log, `OTP for <email>: <code>`, and sen
 **My plan** shows the plan and the listing limit, also for an owner only. **Cancel plan** and **Resume plan** use the same token. **Admin run billing** needs the admin `token` and `PAYMENTS_MANAGE`.
 Only the three test cards in the description work, never type a real one.
 **Admin outbox** shows the simulated emails, it uses the admin `token` and needs `PAYMENTS_VIEW`.
+**Admin subscriptions**, **Admin invoices**, **Admin plans** and their stats and detail requests use the admin `token` and need `PAYMENTS_VIEW`. For a detail, use an id from the list. The filters are under **Params**, switched off.
 
 **Listing → Categories**, **Listings** and **Listing detail** are public, no login needed.
 
