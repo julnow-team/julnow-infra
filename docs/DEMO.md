@@ -2,6 +2,59 @@
 
 What to prepare, what to show, and what to do when something fails. Setup of a new laptop: [SETUP.md](SETUP.md).
 
+## Quick start for a team member
+
+You need Docker Desktop, all repos next to each other ([SETUP.md](SETUP.md), A3), the APK of the demo and `adb` (it comes with Android Studio).
+
+**1. Start everything**
+
+```powershell
+cd D:\julnow\julnow-infra
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env   # fill in the values, an older .env only needs JULNOW_DEMO_PASSWORD added
+```
+
+Save the file, then:
+
+```powershell
+docker compose up -d --build
+```
+
+The first build can take 20 minutes and needs internet, so do it at home. Later builds are much faster.
+When the command ends, everything is up: the admin web is on http://localhost:5173 and the gateway on http://localhost:8090.
+First stop the services you started in IntelliJ or with `bootRun`, and `npm run dev`. To use `npm run dev` again: `docker compose stop admin-web`.
+
+**Only on a trusted network** (your own Wi-Fi or hotspot): 8090 and 5173 are open to the network, also when the phone uses the cable.
+
+**2. Phone with a USB cable** (USB debugging on)
+
+```powershell
+adb install -r <path of the apk>
+adb reverse tcp:8090 tcp:8090
+```
+
+The APK must be built with `flutter build apk --release --dart-define=API_URL=http://127.0.0.1:8090`. The phone then reaches the laptop
+through the cable, no Wi-Fi and no IP needed. Run `adb reverse` again after you unplug the phone.
+
+The login codes (OTP) are in the log of auth-service:
+
+```powershell
+docker compose logs auth --no-log-prefix | Select-String 'OTP for' | Select-Object -Last 1
+```
+
+| What | Command (in `julnow-infra`) |
+|---|---|
+| Is everything up? | `docker compose ps` |
+| Log of one service | `docker compose logs auth` (or `listing`, `booking`, `gateway`) |
+| New code after a pull | `docker compose up -d --build` |
+| Stop, keep the data | `docker compose stop` |
+| Real photos on the listings | `load-photos.ps1`, see section 5 |
+
+auth, listing and booking have no port on the laptop, only the gateway can reach them. For Swagger or a debugger run them from IntelliJ.
+
+If Docker makes problems, use `start-demo.ps1` (the sections below). Both use the same database, and the same photos when `PHOTOS_DIR` is a folder. Run only one of the two: first
+`docker compose stop`, then `.\scripts\start-demo.ps1`. To go back: `.\scripts\stop-demo.ps1`, then `docker compose up -d`.
+
 ## 1. The day before
 
 1. Pull all repos: `.\julnow-infra\scripts\pull-all.ps1`.
@@ -18,12 +71,12 @@ Settings, never commit a value:
 
 | Name | Where | Needed for |
 |---|---|---|
-| `INTERNAL_API_SECRET` | `julnow-infra\.env`, or `$env:` in the terminal | `start-demo.ps1`, calls between the services |
-| `PHOTOS_DIR` | `julnow-infra\.env`, or `$env:` in the terminal | `start-demo.ps1`, the folder of the uploaded photos |
-| `JULNOW_DEMO_PASSWORD` | `$env:` in the terminal | `load-photos.ps1`. The value is `julnow.demo.password` in `application-dev.yaml` of auth-service |
+| `INTERNAL_API_SECRET` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`, calls between the services |
+| `PHOTOS_DIR` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`, the folder of the uploaded photos. With Docker it can be empty, then the photos are in a Docker volume |
+| `JULNOW_DEMO_PASSWORD` | `julnow-infra\.env` for Docker, `$env:` in the terminal for `load-photos.ps1` | The password of the demo accounts. Take the value of `julnow.demo.password` in `application-dev.yaml` of auth-service, then it is the same with `start-demo.ps1`. It is saved when the accounts are made, a change later does nothing |
 | `DB_PASSWORD` | `$env:` in the terminal | `db-shell.ps1` ([DB-MAP.md](DB-MAP.md)). The services need it only when your Postgres has another password than in SETUP.md |
 
-`start-demo.ps1` reads only the first two from `.env`. Set an `$env:` value in the same terminal, before you run the script. It wins over `.env`, and so does a Windows user variable.
+`start-demo.ps1` reads only `INTERNAL_API_SECRET` and `PHOTOS_DIR` from `.env`. Set an `$env:` value in the same terminal, before you run the script. It wins over `.env`, and so does a Windows user variable. Docker does the same.
 
 ## 2. One hour before
 
@@ -101,6 +154,8 @@ The codes are not sent by email in the demo. Read the last line `OTP for <email>
 Select-String "$env:TEMP\julnow-demo\auth-service.log" -Pattern 'OTP for' | Select-Object -Last 1
 ```
 
+With Docker there is no window, use the `docker compose logs auth` command of the quick start.
+
 ### Mobile app
 
 | # | Do | You should see |
@@ -149,8 +204,8 @@ Three demo owners have a Starter plan that is over. The password is the same as 
 | 6 | On the phone, log in as Chea Sokun, add the test card that works (the app shows the numbers), choose Starter and pay | The plan is active |
 | 7 | Search **Kep** | The guesthouse is back |
 
-`start-demo.ps1` turns the hourly job off, so nothing changes before step 2. When auth-service is started without the script, the job
-runs at every full hour.
+`start-demo.ps1` turns the hourly job off, so nothing changes before step 2. Docker does the same. When auth-service is
+started with `bootRun` or IntelliJ, the job runs at every full hour.
 
 ## 4. If something fails
 
@@ -193,6 +248,8 @@ docker compose down -v
 .\scripts\start-demo.ps1
 ```
 
+With Docker: skip `stop-demo.ps1` and run `docker compose up -d` in place of `start-demo.ps1`. With an empty `PHOTOS_DIR`, `down -v` deletes the uploaded photos too.
+
 The services create the tables, the admins, the demo owners and tenants, and the demo listings again. Put the photos back:
 
 ```powershell
@@ -209,7 +266,7 @@ Sok Dara is on the Pro plan (10 listings) and has 9, so there is room for the co
 approves "Cheap condo, call me now", the web says that the plan has no more room.
 
 Every start of auth-service puts the three owners of the late payment demo back, so `.\scripts\stop-demo.ps1` and `.\scripts\start-demo.ps1`
-are enough to show it again. If Chea Sokun did not pay, the two listings stay paused until the next payment.
+are enough to show it again (with Docker: `docker compose restart auth`). If Chea Sokun did not pay, the two listings stay paused until the next payment.
 
 Every start of auth-service gives Chan Vuthy a new trial of 14 days. Sok Dara pays once, for 14 + 30 days. So reset the data on
 27 December or later.
