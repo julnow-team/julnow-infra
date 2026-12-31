@@ -1,7 +1,8 @@
-# Figma and the mobile app: what is missing
+# Figma and the apps: what is missing
 
 Checked on 31 Dec 2026. Figma file UI-JUL-NOW, page "Preview APP", against julnow-mobile main (4a70426) and the API code of the same day.
 Compared by reading the code, not on a phone. Colours, fonts and spacing were not measured.
+The admin web has its own table below.
 
 - **MATCH**: every part of the Figma screen works in the app. Small text or look differences are fine.
 - **PARTIAL**: the screen is there, but parts of it are missing.
@@ -67,6 +68,49 @@ Compared by reading the code, not on a phone. Colours, fonts and spacing were no
 | Notification | 86 (only the empty page) | Nothing | MISSING | No | N1 (W20, W21) |
 | Owner profile, seen by a tenant | 126 | Nothing | MISSING | No | U1 |
 | Menu Share / Report / Block | 2004:8213 | Nothing | MISSING | No. The reports table is there, no endpoint | T1 (W22, W23) |
+
+## Coming soon in the app (W39)
+
+These buttons and tabs are in Figma, but the feature behind them is not built. Rows with "Yes" open a "Coming soon" message in Khmer and English.
+The mobile markers are in mobile PR #25, not merged on 1 Jan 2027. The feature still counts as missing in the table above.
+
+| Feature | Entry point in Figma | Node | Marker |
+|---|---|---|---|
+| Notifications | Home, bell top right | 584:25859 | Yes |
+| Notifications | Settings, first row of Preference | 594:30010 | Yes, a row and not a switch (nothing to switch yet) |
+| Chat | Bottom tab bar, 3rd tab | 594:29976 | Yes, a page. Figma asks a guest to sign in, the app shows the marker |
+| Message the owner | Listing detail, owner row above Booking Now | 359:9908 | Yes. Owner name and photo have no API, so it only says "Owner" |
+| Reviews | Listing detail, 4th tab | 391:19803 | Yes |
+| Amenities | Listing detail, 2nd tab | 391:19727 | Yes |
+| Map and nearby places | Listing detail, 3rd tab | 391:19631 | Yes |
+| Share, Report, Block | Three dots menu | 2004:8213 | Yes, on the listing detail. Figma opens it from the owner profile, which is not in the app |
+| Price, date and location filter | Home, button right of the search box | 584:25859 | Yes |
+| Help Center, Term & Privacy | Settings, Support | 594:30010 | Yes |
+| Terms and privacy links | Register, under the button | 594:29857 | Yes |
+| Need help? | Enter OTP, bottom | 1769:25101 | Yes |
+| Forgot password | Login, under the password | 594:29823 | Yes |
+| Card, ABA Pay, KHQR for a booking | Booking, payment method | 499:18431 | Yes |
+| Download receipt | Booking confirmed and booking detail | 499:18612, 861:14003 | Yes |
+| Owner dashboard | Owner tab bar, 1st | 604:30223 | Yes |
+| Tenant Roster | Owner tab bar, 4th | 604:30308 | Yes |
+| QR check in | Button on the owner dashboard | 2012:9288 | No, the dashboard is missing too |
+| QR code of a booking | Booking detail | 861:14003 | No, it is content and not a button |
+| Owner profile | Tap on the owner | 2009:8333 | No, needs an owner API |
+| Gmail, Facebook, Apple, phone login | Login, "or continue with" | 594:29823 | No, not in the proposal. The team decides |
+
+## Admin web
+
+Figma admin page 5:119, against julnow-admin-web main (d6bcfaf) on 31 Dec 2026.
+The markers are in admin-web PR #54 (Reports, Audit log) and #56 (Analytics, Settings), not merged on 1 Jan 2027.
+
+| Page | Entry point in Figma | Node | Status | Marker |
+|---|---|---|---|---|
+| Reports & Risk | Sidebar | 1117:12058 | MISSING | Yes, a page |
+| Audit log | Invoice detail, "Open audit log" (the page is under Settings) | 1171:10591, 1462:17430 | MISSING | Yes, a page. Figma has no Audit log item in the Settings menu |
+| Analytics | Sidebar | 921:1900 | MISSING | Yes, a page |
+| Settings: General, Currency, Notifications, Admin roles, Security | Settings menu | 1985:15177 | MISSING | Yes, one page for all of Settings |
+| Invoice detail | - | 1175:6404 | PARTIAL | No. Missing: breakdown, timeline, refund, PDF, resend |
+| Top bar | Every page | 1467:21555 | PARTIAL | No. Search and bell do nothing |
 
 ## Not in Figma
 
