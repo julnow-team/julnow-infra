@@ -24,7 +24,7 @@ The first build can take 20 minutes and needs internet, so do it at home. Later 
 When the command ends, everything is up: the admin web is on http://localhost:5173 and the gateway on http://localhost:8090.
 First stop the services you started in IntelliJ or with `bootRun`, and `npm run dev`. To use `npm run dev` again: `docker compose stop admin-web`.
 
-**Only on a trusted network** (your own Wi-Fi or hotspot): 8090 and 5173 are open to the network, also when the phone uses the cable.
+Both answer only on this laptop, the phone comes in through the cable. A phone on the Wi-Fi needs `DEMO_BIND_ADDRESS` (table in section 1).
 
 **2. Phone with a USB cable** (USB debugging on)
 
@@ -33,7 +33,8 @@ adb install -r <path of the apk>
 adb reverse tcp:8090 tcp:8090
 ```
 
-The APK must be built with `flutter build apk --release --dart-define=API_URL=http://127.0.0.1:8090`. The phone then reaches the laptop
+The APK must be built with `flutter build apk --debug --dart-define=API_URL=http://127.0.0.1:8090`. Not `--release`:
+its network config allows http only to 192.168.x.x and 10.x.x.x. The phone then reaches the laptop
 through the cable, no Wi-Fi and no IP needed. Run `adb reverse` again after you unplug the phone.
 
 The login codes (OTP) are in the log of auth-service:
@@ -74,6 +75,7 @@ Settings, never commit a value:
 | `INTERNAL_API_SECRET` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`, calls between the services |
 | `PHOTOS_DIR` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`, the folder of the uploaded photos. With Docker it can be empty, then the photos are in a Docker volume |
 | `JULNOW_DEMO_PASSWORD` | `julnow-infra\.env` for Docker, `$env:` in the terminal for `load-photos.ps1` | The password of the demo accounts. Take the value of `julnow.demo.password` in `application-dev.yaml` of auth-service, then it is the same with `start-demo.ps1`. It is saved when the accounts are made, a change later does nothing |
+| `DEMO_BIND_ADDRESS` | `julnow-infra\.env`, only for Docker | Leave it empty: 8090 and 5173 answer only on this laptop. `0.0.0.0` opens them to the network, only for a short test on your own Wi-Fi: the dev JWT secret is public in the repos, so anyone there can make an admin token |
 | `DB_PASSWORD` | `$env:` in the terminal | `db-shell.ps1` ([DB-MAP.md](DB-MAP.md)). The services need it only when your Postgres has another password than in SETUP.md |
 
 `start-demo.ps1` reads only `INTERNAL_API_SECRET` and `PHOTOS_DIR` from `.env`. Set an `$env:` value in the same terminal, before you run the script. It wins over `.env`, and so does a Windows user variable. Docker does the same.
@@ -100,7 +102,8 @@ Mobile app, one of the two:
   it again: `flutter build apk --release --dart-define=API_URL=http://<your-ip>:8090`. Check in the browser of the phone:
   `http://<your-ip>:8090/actuator/health` says `UP`. If not, the Windows firewall blocks port 8090.
   With `start-demo.ps1` only the gateway (8090) is open to the network. The other services and Postgres answer only on this laptop.
-  Run the phone test only on a trusted network (your own Wi-Fi or hotspot), and remove the firewall rule for Java or port 8090 after it.
+  Run the phone test only on a trusted network (your own Wi-Fi or hotspot), and remove the firewall rule for Java or port 8090 after it:
+  the dev JWT secret is public in the repos, so anyone on the network can make an admin token.
 - **Emulator:** `flutter emulators --launch <name>` (use the name from `flutter emulators`), then `flutter run` in `julnow-mobile`. No IP needed.
 
 Last checks:
@@ -218,7 +221,7 @@ Stay calm, say what should happen, and fix it or go on with the next step. More 
 | "port ... is used by another program" | `Get-Process -Id (Get-NetTCPConnection -LocalPort 8090 -State Listen).OwningProcess`, close that program. |
 | "the jar is older than the code" | `.\stop-demo.ps1`, then `.\start-demo.ps1 -Build` (a few minutes, not during the demo). |
 | One service stopped | Run `.\start-demo.ps1` again. It leaves the ones that are up and starts the missing one. |
-| App: "Can't connect. Check your internet and try again." | Is the phone on the same Wi-Fi? Is the IP of the laptop still the same (`ipconfig`)? Then **Try again**. If it stays, use the emulator. |
+| App: "Can't connect. Check your internet and try again." | Is the phone on the same Wi-Fi? Is the IP of the laptop still the same (`ipconfig`)? Then **Try again**. With Docker and the cable: run `adb reverse tcp:8090 tcp:8090` again. If it stays, use the emulator. |
 | The Wi-Fi blocks the phone | Use a phone hotspot for both. The IP is new, so the app must be built again. Or use the emulator. |
 | No code in the auth-service window | Look at the end of `auth-service.log`. In the app: **Send code again**. |
 | The email is already used | Take another one: `demo2@example.com`. |

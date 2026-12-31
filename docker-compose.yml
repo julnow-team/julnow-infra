@@ -101,7 +101,8 @@ services:
       LISTING_SERVICE_URL: http://listing:8082
       BOOKING_SERVICE_URL: http://booking:8083
     ports:
-      - "8090:8090"
+      # Only for this laptop: the dev JWT secret is public in the repos. adb reverse still works
+      - "${DEMO_BIND_ADDRESS:-127.0.0.1}:8090:8090"
     depends_on:
       auth:
         condition: service_healthy
@@ -116,7 +117,7 @@ services:
   admin-web:
     build: ../julnow-admin-web
     ports:
-      - "5173:80"
+      - "${DEMO_BIND_ADDRESS:-127.0.0.1}:5173:80"
     depends_on:
       gateway:
         condition: service_healthy
