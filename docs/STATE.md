@@ -49,15 +49,15 @@ Other:
 
 ## 5. Status on 1 Jan 2027
 
-Done and merged to `main`: auth, profile, users API, listings, wishlist, photos API, bookings, stats, plans and mock payments (S0 to S2), admin billing read side (S3a), team demo accounts (D1), mobile screens for auth, home, detail, booking, My Booking, owner mode, favorites, profile, plans, release APK, "Coming soon" markers for features without an API, admin pages for Users, Listings, Overview, Subscriptions, Invoices, Plans, Docker for the whole demo (one command), only open on this laptop (`start-demo.ps1` too).
+Done and merged to `main`: auth, profile, users API, listings, wishlist, photos API, bookings, stats, plans and mock payments (S0 to S2), admin billing read side (S3a), team demo accounts (D1), mobile screens for auth, home, detail, booking, My Booking, owner mode, favorites, profile, plans, release APK, "Coming soon" markers for features without an API, Home like Figma (picked province, newest properties carousel, Near You), side menu with profile and dark mode, floating tab bar for tenant and owner, one icon set, admin pages for Users, Listings, Overview, Subscriptions, Invoices, Plans, Docker for the whole demo (one command), only open on this laptop (`start-demo.ps1` too).
 
-Not built (backend first): Reviews API, Notifications API, Chat API, Report/Block API, Tenant Roster, Audit log API, Admin 2FA, S3b actions, P2 (pay a booking with the test card and a receipt), staging server.
+Not built (backend first): Featured properties (the app is ready and shows them when the API sends `isFeatured`, see the contract; listing-service and a way for the admin to set it are missing), Reviews API, Notifications API, Chat API, Report/Block API, Tenant Roster, Audit log API, Admin 2FA, S3b actions, P2 (pay a booking with the test card and a receipt), staging server.
 Not built (UI waits for the API): Reviews, Notifications, Chat, Report/Block screens, Admin Reports, Audit log, Analytics and Settings pages (only Settings > Plans is there). They show "Coming soon".
 Mobile screens that are PARTIAL or MISSING against Figma: see `julnow-infra/docs/FIGMA-GAP.md`. The owner side is the weakest part (the tab bar is only on My Properties, Dashboard and Roster open "Coming soon", no Check in).
 
 Suggested priority if time allows: S3b, P2, Report/Block + Reports page, Notifications. The rest only after the demo.
 
-Team tasks are tracked in Sameakki (sameakki.onrender.com). Sopheak updates it by hand. Members' new UI tasks are T89 onwards (Figma-based, with an existing API): owner tab bar, side menu, add-listing dropdowns, favorites search and groups, booking QR code, help and terms pages, admin Back/page-number fix, owner dashboard, Docker test.
+Team tasks are tracked in Sameakki (sameakki.onrender.com). Sopheak updates it by hand. Members' new UI tasks are T89 onwards (Figma-based, with an existing API): owner tab bar and side menu (mostly done on 1 Jan, check before starting), add-listing dropdowns, favorites search and groups, booking QR code, help and terms pages, admin Back/page-number fix, owner dashboard, Docker test.
 
 ## 6. Security
 
