@@ -75,7 +75,7 @@ Settings, never commit a value:
 | `INTERNAL_API_SECRET` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`, calls between the services |
 | `PHOTOS_DIR` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`, the folder of the uploaded photos. With Docker it can be empty, then the photos are in a Docker volume |
 | `JULNOW_DEMO_PASSWORD` | `julnow-infra\.env` for Docker, `$env:` in the terminal for `load-photos.ps1` | The password of the demo accounts. Take the value of `julnow.demo.password` in `application-dev.yaml` of auth-service, then it is the same with `start-demo.ps1`. It is saved when the accounts are made, a change later does nothing |
-| `DEMO_BIND_ADDRESS` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`. Leave it empty: 8090 (and 5173 with Docker) answers only on this laptop. `0.0.0.0` opens it to the network, only for a short test on your own Wi-Fi: the dev JWT secret is public in the repos, so anyone there can make an admin token |
+| `DEMO_BIND_ADDRESS` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`. Leave it empty: 8090 (and 5173 with Docker) answers only on this laptop. `0.0.0.0` opens it to the network, only for a short test on your own Wi-Fi: the dev profile uses demo credentials, keep the ports on 127.0.0.1 |
 | `DB_PASSWORD` | `$env:` in the terminal | `db-shell.ps1` ([DB-MAP.md](DB-MAP.md)). The services need it only when your Postgres has another password than in SETUP.md |
 
 `start-demo.ps1` reads only `INTERNAL_API_SECRET`, `PHOTOS_DIR` and `DEMO_BIND_ADDRESS` from `.env`. Set an `$env:` value in the same terminal, before you run the script. It wins over `.env`, and so does a Windows user variable. Docker does the same.
@@ -104,7 +104,7 @@ Mobile app, one of these:
   `http://<your-ip>:8090/actuator/health` says `UP`. If not, the Windows firewall blocks port 8090.
   Then the gateway (8090) is open to the network. The other services and Postgres answer only on this laptop.
   Run the phone test only on a trusted network (your own Wi-Fi or hotspot), and remove the firewall rule for Java or port 8090 after it:
-  the dev JWT secret is public in the repos, so anyone on the network can make an admin token. Empty `DEMO_BIND_ADDRESS` again too, then stop and start.
+  the dev profile uses demo credentials, keep the ports on 127.0.0.1. Empty `DEMO_BIND_ADDRESS` again too, then stop and start.
 - **Emulator:** `flutter emulators --launch <name>` (use the name from `flutter emulators`), then `flutter run` in `julnow-mobile`. No IP needed.
 
 Last checks:
