@@ -63,7 +63,7 @@ If Docker makes problems, use `start-demo.ps1` (the sections below). Both use th
    `PHOTOS_DIR` (a full path, like `D:\julnow\photos`). The folder must exist. All settings are in the table below.
 3. Build the new code: `.\julnow-infra\scripts\start-demo.ps1 -Build`. If the demo runs already, `stop-demo.ps1` first.
 4. Reset the demo data and load the photos (section 5).
-5. Run the whole script of section 3 once, on the real phone and on the demo Wi-Fi if you can.
+5. Run the whole script of section 3 once, on the real phone, with the cable you take to the demo.
 6. Reset the demo data again, so the demo starts clean.
 7. Record a short video of the whole flow. It is the last backup.
 8. Charge the phone and the laptop. Pack the cable and the chargers.
@@ -75,10 +75,10 @@ Settings, never commit a value:
 | `INTERNAL_API_SECRET` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`, calls between the services |
 | `PHOTOS_DIR` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`, the folder of the uploaded photos. With Docker it can be empty, then the photos are in a Docker volume |
 | `JULNOW_DEMO_PASSWORD` | `julnow-infra\.env` for Docker, `$env:` in the terminal for `load-photos.ps1` | The password of the demo accounts. Take the value of `julnow.demo.password` in `application-dev.yaml` of auth-service, then it is the same with `start-demo.ps1`. It is saved when the accounts are made, a change later does nothing |
-| `DEMO_BIND_ADDRESS` | `julnow-infra\.env`, only for Docker | Leave it empty: 8090 and 5173 answer only on this laptop. `0.0.0.0` opens them to the network, only for a short test on your own Wi-Fi: the dev JWT secret is public in the repos, so anyone there can make an admin token |
+| `DEMO_BIND_ADDRESS` | `julnow-infra\.env`, or `$env:` in the terminal | Docker and `start-demo.ps1`. Leave it empty: 8090 (and 5173 with Docker) answers only on this laptop. `0.0.0.0` opens it to the network, only for a short test on your own Wi-Fi: the dev profile uses demo credentials, keep the ports on 127.0.0.1 |
 | `DB_PASSWORD` | `$env:` in the terminal | `db-shell.ps1` ([DB-MAP.md](DB-MAP.md)). The services need it only when your Postgres has another password than in SETUP.md |
 
-`start-demo.ps1` reads only `INTERNAL_API_SECRET` and `PHOTOS_DIR` from `.env`. Set an `$env:` value in the same terminal, before you run the script. It wins over `.env`, and so does a Windows user variable. Docker does the same.
+`start-demo.ps1` reads only `INTERNAL_API_SECRET`, `PHOTOS_DIR` and `DEMO_BIND_ADDRESS` from `.env`. Set an `$env:` value in the same terminal, before you run the script. It wins over `.env`, and so does a Windows user variable. Docker does the same.
 
 ## 2. One hour before
 
@@ -96,14 +96,15 @@ cd D:\julnow\julnow-admin-web
 npm run dev
 ```
 
-Mobile app, one of the two:
+Mobile app, one of these:
 
-- **Real phone:** same Wi-Fi as the laptop. The app was built with the IP of the laptop, so when the IP is new, build and install
-  it again: `flutter build apk --release --dart-define=API_URL=http://<your-ip>:8090`. Check in the browser of the phone:
+- **Real phone, USB cable:** `adb reverse tcp:8090 tcp:8090`, with the APK of the quick start. Everything answers only on this laptop, no Wi-Fi needed.
+- **Real phone, Wi-Fi:** only if the cable does not work. Set `DEMO_BIND_ADDRESS=0.0.0.0`, stop and start again. Same Wi-Fi as the laptop.
+  The app was built with the IP of the laptop, so when the IP is new, build and install it again: `flutter build apk --release --dart-define=API_URL=http://<your-ip>:8090`. Check in the browser of the phone:
   `http://<your-ip>:8090/actuator/health` says `UP`. If not, the Windows firewall blocks port 8090.
-  With `start-demo.ps1` only the gateway (8090) is open to the network. The other services and Postgres answer only on this laptop.
+  Then the gateway (8090) is open to the network. The other services and Postgres answer only on this laptop.
   Run the phone test only on a trusted network (your own Wi-Fi or hotspot), and remove the firewall rule for Java or port 8090 after it:
-  the dev JWT secret is public in the repos, so anyone on the network can make an admin token.
+  the dev profile uses demo credentials, keep the ports on 127.0.0.1. Empty `DEMO_BIND_ADDRESS` again too, then stop and start.
 - **Emulator:** `flutter emulators --launch <name>` (use the name from `flutter emulators`), then `flutter run` in `julnow-mobile`. No IP needed.
 
 Last checks:
@@ -221,8 +222,8 @@ Stay calm, say what should happen, and fix it or go on with the next step. More 
 | "port ... is used by another program" | `Get-Process -Id (Get-NetTCPConnection -LocalPort 8090 -State Listen).OwningProcess`, close that program. |
 | "the jar is older than the code" | `.\stop-demo.ps1`, then `.\start-demo.ps1 -Build` (a few minutes, not during the demo). |
 | One service stopped | Run `.\start-demo.ps1` again. It leaves the ones that are up and starts the missing one. |
-| App: "Can't connect. Check your internet and try again." | Is the phone on the same Wi-Fi? Is the IP of the laptop still the same (`ipconfig`)? Then **Try again**. With Docker and the cable: run `adb reverse tcp:8090 tcp:8090` again. If it stays, use the emulator. |
-| The Wi-Fi blocks the phone | Use a phone hotspot for both. The IP is new, so the app must be built again. Or use the emulator. |
+| App: "Can't connect. Check your internet and try again." | With the cable: run `adb reverse tcp:8090 tcp:8090` again. On the Wi-Fi: is `DEMO_BIND_ADDRESS` set, is the phone on the same Wi-Fi, is the IP of the laptop still the same (`ipconfig`)? Then **Try again**. If it stays, use the emulator. |
+| The Wi-Fi blocks the phone | Use the cable. Or a phone hotspot for both (Wi-Fi steps in section 2). The IP is new, so the app must be built again. Or use the emulator. |
 | No code in the auth-service window | Look at the end of `auth-service.log`. In the app: **Send code again**. |
 | The email is already used | Take another one: `demo2@example.com`. |
 | "These dates are taken" | Pick later dates, or another listing. |

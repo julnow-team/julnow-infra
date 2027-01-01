@@ -101,7 +101,7 @@ services:
       LISTING_SERVICE_URL: http://listing:8082
       BOOKING_SERVICE_URL: http://booking:8083
     ports:
-      # Only for this laptop: the dev JWT secret is public in the repos. adb reverse still works
+      # The dev profile uses demo credentials, keep the ports on 127.0.0.1. adb reverse still works
       - "${DEMO_BIND_ADDRESS:-127.0.0.1}:8090:8090"
     depends_on:
       auth:

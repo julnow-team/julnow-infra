@@ -3,6 +3,7 @@
 # Settings come from the environment, or from julnow-infra\.env (git-ignored), one per line:
 #   INTERNAL_API_SECRET=<your own text, 32 characters or more>
 #   PHOTOS_DIR=D:\julnow\photos
+#   DEMO_BIND_ADDRESS=0.0.0.0   (optional, opens the gateway to the network for a phone on the Wi-Fi)
 # After a pull, or on a new laptop, build first:  .\start-demo.ps1 -Build
 # First run must be on the demo laptop; checks /actuator/health of all 4 services.
 param([switch]$Build)
@@ -20,13 +21,14 @@ $services = @(
     @{ Name = 'gateway'; Port = 8090 }
 )
 
-function Get-Setting($name) {
+function Get-Setting($name, $default) {
     $value = [Environment]::GetEnvironmentVariable($name)
     $file = Join-Path $infra '.env'
     if (-not $value -and (Test-Path $file)) {
         $line = Get-Content $file | Where-Object { $_ -match "^\s*$name\s*=" } | Select-Object -First 1
         if ($line) { $value = ($line -split '=', 2)[1].Trim().Trim('"', "'") }
     }
+    if (-not $value) { $value = $default }
     if (-not $value) { throw "$name is not set. Set it in the environment or in $file" }
     return $value
 }
@@ -47,6 +49,8 @@ if ($secret.Length -lt 32) { throw 'INTERNAL_API_SECRET must have 32 characters 
 $photos = Get-Setting 'PHOTOS_DIR'
 if (-not [IO.Path]::IsPathFullyQualified($photos)) { throw 'PHOTOS_DIR must be a full path, like D:\julnow\photos' }
 if (-not (Test-Path $photos -PathType Container)) { throw "PHOTOS_DIR does not exist: $photos" }
+$gatewayAddress = Get-Setting 'DEMO_BIND_ADDRESS' '127.0.0.1'
+if ($gatewayAddress -notin '127.0.0.1', '0.0.0.0') { throw 'DEMO_BIND_ADDRESS must be 127.0.0.1 or 0.0.0.0' }
 
 if ($Build) {
     foreach ($s in $services) {
@@ -83,12 +87,16 @@ try {
     $env:JULNOW_BILLING_CRON = '-'
 
     foreach ($s in $services) {
+        # Only the gateway may be opened to the network, the others trust its X-User-* headers
+        $address = $s.Name -eq 'gateway' ? $gatewayAddress : '127.0.0.1'
         $running = Get-NetTCPConnection -LocalPort $s.Port -State Listen -ErrorAction SilentlyContinue
         if ($running) {
             if (-not (Test-Up $s.Port)) { throw "$($s.Name) : port $($s.Port) is used by another program" }
             Write-Host "$($s.Name) : something is already up on $($s.Port), left as it is" -ForegroundColor Yellow
-            if ($s.Name -ne 'gateway' -and $running.LocalAddress -ne '127.0.0.1') {
+            if ($address -eq '127.0.0.1' -and $running.LocalAddress -ne '127.0.0.1') {
                 Write-Host "$($s.Name) : is open to the network, stop it and run this script again" -ForegroundColor Red
+            } elseif ($address -eq '0.0.0.0' -and $running.LocalAddress -eq '127.0.0.1') {
+                Write-Host "$($s.Name) : answers only on this laptop, stop it and run this script again" -ForegroundColor Red
             }
             continue
         }
@@ -102,8 +110,6 @@ try {
 
         # Own window for each service. The login codes are in the auth-service window and log
         $log = Join-Path $logs "$($s.Name).log"
-        # Only the gateway is open to the network, the others trust its X-User-* headers
-        $address = $s.Name -eq 'gateway' ? '' : '127.0.0.1'  # empty: every network
         $process = Start-Process java -PassThru -WorkingDirectory $logs -ArgumentList @(
             '-Xmx300m', '-Dspring.profiles.active=dev', "-Dserver.address=$address",
             "`"-Dlogging.file.name=$log`"", '-jar', "`"$($jar.FullName)`"")
@@ -122,4 +128,7 @@ try {
     $env:JULNOW_BILLING_CRON = $oldCron
 }
 
+if ((Get-NetTCPConnection -LocalPort 8090 -State Listen).LocalAddress -ne '127.0.0.1') {
+    Write-Host 'The gateway is open to the network, use it only on your own Wi-Fi' -ForegroundColor Yellow
+}
 Write-Host "Ready. Logs: $logs"
