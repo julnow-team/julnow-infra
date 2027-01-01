@@ -14,7 +14,7 @@ The admin web has its own table below.
 | | MATCH | PARTIAL | MISSING | Total |
 |---|---|---|---|---|
 | Owner | 1 | 7 | 5 | 13 |
-| Tenant and guest | 4 | 17 | 12 | 33 |
+| Tenant and guest | 5 | 16 | 12 | 33 |
 
 ## Screens
 
@@ -60,7 +60,7 @@ The admin web has its own table below.
 | Booking detail with QR code | 45 | Code, listing, dates, guests, payment. Missing: QR code, Download receipt | PARTIAL | Booking: yes. Receipt: no | P2, New (QR, with Check in) |
 | Setting, tenant | 31, menus 2141:24264, 2141:24266 | Personal information, Upgrade to Business, language, dark mode. Missing: payment methods for a tenant, notification switch, Help center, Terms & Privacy. No Chinese and no Riel (decided) | PARTIAL | Yes, but not for the notification switch | N1, P2 (cards), New (help, terms) |
 | Edit profile, tenant | 136 | Same as the owner | PARTIAL | Fields: yes. Photo and cover upload: no | New |
-| Side menu, tenant | 391:20297 | Photo, name and email, switch, language, My Profile, My bookings, dark mode, settings, log out | DONE | Yes | New |
+| Side menu, tenant | 391:20297 | Photo, name and email, switch, language, My Profile, My bookings, dark mode, settings, log out | MATCH | Yes | - |
 | Guest: sign in to see your wishlist | 82 | Same parts | MATCH | No API needed | - |
 | Guest: sign in to see your messages | 83 | Nothing | MISSING | No API needed | C1 (W28) |
 | Guest: sign in to see your booking | 84 | Same parts | MATCH | No API needed | - |
