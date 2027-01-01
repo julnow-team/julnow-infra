@@ -1,5 +1,14 @@
 name: julnow
 
+# Only the database:  docker compose up -d postgres
+# The whole demo:     docker compose up -d --build   (settings in .env, see .env.example)
+
+x-health: &health
+  interval: 5s
+  timeout: 3s
+  retries: 10
+  start_period: 90s
+
 services:
   postgres:
     image: postgres:17-alpine
@@ -20,5 +29,99 @@ services:
       timeout: 3s
       retries: 10
 
+  # auth, listing and booking trust the X-User-* headers of the gateway, so never give them ports
+  auth:
+    build: ../julnow-auth-service
+    # An empty password would be saved for every demo account, so stop here
+    entrypoint:
+      - sh
+      - -c
+      - |
+        [ -n "$$JULNOW_DEMO_PASSWORD" ] || { echo "Set JULNOW_DEMO_PASSWORD in .env"; exit 1; }
+        exec java -Xmx300m -jar app.jar
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      TZ: Asia/Phnom_Penh
+      DB_HOST: postgres
+      DB_PORT: 5432
+      LISTING_SERVICE_URL: http://listing:8082
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:-}
+      JULNOW_DEMO_PASSWORD: ${JULNOW_DEMO_PASSWORD:-}
+      # No hourly billing job in the demo, the presenter runs it (DEMO.md)
+      JULNOW_BILLING_CRON: "-"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8081/actuator/health"]
+
+  listing:
+    build: ../julnow-listing-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      TZ: Asia/Phnom_Penh
+      DB_HOST: postgres
+      DB_PORT: 5432
+      AUTH_SERVICE_URL: http://auth:8081
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:-}
+      PHOTOS_DIR: /photos
+    volumes:
+      # The folder of PHOTOS_DIR, or the volume "photos" when it is empty
+      - ${PHOTOS_DIR:-photos}:/photos
+    depends_on:
+      auth:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8082/actuator/health"]
+
+  booking:
+    build: ../julnow-booking-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      TZ: Asia/Phnom_Penh
+      DB_HOST: postgres
+      DB_PORT: 5432
+      LISTING_SERVICE_URL: http://listing:8082
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:-}
+    depends_on:
+      listing:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8083/actuator/health"]
+
+  gateway:
+    build: ../julnow-gateway
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      TZ: Asia/Phnom_Penh
+      AUTH_SERVICE_URL: http://auth:8081
+      LISTING_SERVICE_URL: http://listing:8082
+      BOOKING_SERVICE_URL: http://booking:8083
+    ports:
+      # Only for this laptop: the dev JWT secret is public in the repos. adb reverse still works
+      - "${DEMO_BIND_ADDRESS:-127.0.0.1}:8090:8090"
+    depends_on:
+      auth:
+        condition: service_healthy
+      listing:
+        condition: service_healthy
+      booking:
+        condition: service_healthy
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8090/actuator/health"]
+
+  admin-web:
+    build: ../julnow-admin-web
+    ports:
+      - "${DEMO_BIND_ADDRESS:-127.0.0.1}:5173:80"
+    depends_on:
+      gateway:
+        condition: service_healthy
+
 volumes:
   pgdata:
+  photos:
