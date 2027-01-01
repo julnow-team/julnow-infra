@@ -2,6 +2,7 @@
 
 | File | What it is for |
 |---|---|
+| [STATE.md](STATE.md) | Where the project is now: rules, decisions, status, risks, schedule. Read it first. |
 | [SETUP.md](SETUP.md) | First-time setup on a new laptop, how to check it works, and common problems. |
 | [WORKFLOW.md](WORKFLOW.md) | Daily work and the Git steps: branch, commit, PR, review, merge. |
 | [RULES.md](RULES.md) | Ports, database (Flyway) rules, who calls what, folders and code style. |

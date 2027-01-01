@@ -1,5 +1,7 @@
 # JulNow agent rules
 
+Read julnow-infra/docs/STATE.md first, and update it at the end of every session.
+
 For every AI agent that works in a JulNow repo, on any laptop. The 7 repos are in one folder ([SETUP.md](docs/SETUP.md)).
 Read [RULES.md](docs/RULES.md) and [WORKFLOW.md](docs/WORKFLOW.md) first. Follow the existing structure of the repo you are in. Copy the closest existing feature before creating a new pattern.
 
@@ -32,7 +34,7 @@ The API contract is `julnow-admin-web/docs/api-contract.md`. If the code and the
 ## Contract and design first
 - Backend: write or update the contract before the code, in its own PR.
 - Mobile and admin web: read the contract and open the Figma screen before writing UI. If something is not in Figma or not in the contract, stop and ask.
-- Do not edit another repo than the one of your task. The contract file is the only exception.
+- Do not edit another repo than the one of your task. Only the contract file and `julnow-infra/docs/STATE.md` are exceptions.
 
 ## Hand-off
 Keep STATUS, checklist and NEXT STEP in the plan current so any agent can continue. When quota is nearly out, stop at a clean point, commit, push, update NEXT STEP.
