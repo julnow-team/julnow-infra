@@ -1,5 +1,7 @@
 # JulNow agent rules
 
+Read julnow-infra/docs/STATE.md first, and update it at the end of every session.
+
 For every AI agent that works in a JulNow repo, on any laptop. The 7 repos are in one folder ([SETUP.md](docs/SETUP.md)).
 Read [RULES.md](docs/RULES.md) and [WORKFLOW.md](docs/WORKFLOW.md) first. Follow the existing structure of the repo you are in. Copy the closest existing feature before creating a new pattern.
 
