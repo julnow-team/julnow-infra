@@ -68,7 +68,7 @@ Team tasks are tracked in Sameakki (sameakki.onrender.com). Sopheak updates it b
 ## 7. Schedule
 
 - 31 Dec: original feature freeze. Moved to **3 Jan** at the team meeting (confirm there).
-- 1 to 6 Jan: testing and bug fixes (every member tests every flow, DEMO.md on the phone; TEST-CHECKLIST is planned but not written yet).
+- 1 to 6 Jan: testing and bug fixes (TEST-CHECKLIST.md: 20 flows, two testers for each). No feature work until the phone test is done.
 - 7 to 8 Jan: rehearsal and a backup video.
 - 9 Jan: demo. Reset the demo data before the rehearsal (DEMO.md section 5 deletes the database, so back it up first). Auth must start on or after 27 Dec so the demo trials last until about 10 Jan.
 

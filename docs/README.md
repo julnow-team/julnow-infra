@@ -11,6 +11,7 @@
 | [MYBATIS.md](MYBATIS.md) | How to write a mapper: Java interface, XML with the SQL, test. |
 | [MOBILE.md](MOBILE.md) | How to use the Flutter template: folders, add a screen, mock data, checks before commit. |
 | [DEMO.md](DEMO.md) | The demo of 9 January: prepare, show step by step, fix problems, reset the data. |
+| [TEST-CHECKLIST.md](TEST-CHECKLIST.md) | Testing from 1 to 6 January: accounts, flows step by step, who tests what, bug report. |
 | [FIGMA-GAP.md](FIGMA-GAP.md) | Every mobile screen in Figma: what the app has, what is missing, and which task builds it. Also the Coming soon markers and the admin web pages. |
 | [database/](database) | ERD v3 and the data dictionary. |
 
