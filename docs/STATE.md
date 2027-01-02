@@ -49,9 +49,10 @@ Other:
 
 ## 5. Status on 2 Jan 2027
 
-Done and merged to `main`: auth, profile, users API, listings, wishlist, photos API, bookings, stats, plans and mock payments (S0 to S2), admin billing read side (S3a), team demo accounts (D1), mobile screens for auth, home, detail, booking, My Booking, owner mode, favorites, profile, plans, release APK, "Coming soon" markers for features without an API, Home like Figma (picked province, newest properties carousel, Near You), side menu with profile and dark mode, floating tab bar for tenant and owner, one icon set, admin pages for Users, Listings, Overview, Subscriptions, Invoices, Plans, Docker for the whole demo (one command), only open on this laptop (`start-demo.ps1` too).
+Done and merged to `main`: auth, profile, users API, listings, wishlist, photos API, bookings, stats, plans and mock payments (S0 to S2), admin billing read side (S3a), team demo accounts (D1), mobile screens for auth, home, detail, booking, My Booking, owner mode, favorites, profile, plans, release APK, "Coming soon" markers for features without an API, Home like Figma (picked province, newest properties carousel, Near You), side menu with profile and dark mode, profile photo and cover (UI2, not tested on a phone yet, flow 21 of TEST-CHECKLIST), floating tab bar for tenant and owner, one icon set, admin pages for Users, Listings, Overview, Subscriptions, Invoices, Plans, Docker for the whole demo (one command), only open on this laptop (`start-demo.ps1` too).
 
-Not built: profile photo and cover in the app (UI2: auth-service, Gateway and Docker are done, the Edit profile screen is next), Featured properties (the app is ready and shows them when the API sends `isFeatured`, see the contract; listing-service and a way for the admin to set it are missing), Reviews API, Notifications API, Chat API, Report/Block API, Tenant Roster, Audit log API, Admin 2FA, S3b actions, P2 (pay a booking with the test card and a receipt), staging server.
+Not built: Featured properties (the app is ready and shows them when the API sends `isFeatured`, see the contract; listing-service and a way for the admin to set it are missing), Reviews API, Notifications API, Chat API, Report/Block API, Tenant Roster, Audit log API, Admin 2FA, S3b actions, P2 (pay a booking with the test card and a receipt), staging server.
+Profile photos in the admin web: Users shows them. Listings, Subscriptions and Payments show the icon or "-", their APIs send no photo. An admin can't set an own photo.
 Not built (UI waits for the API): Reviews, Notifications, Chat, Report/Block screens, Admin Reports, Audit log, Analytics and Settings pages (only Settings > Plans is there). They show "Coming soon".
 Mobile screens that are PARTIAL or MISSING against Figma: see `julnow-infra/docs/FIGMA-GAP.md`. The owner side is the weakest part (the tab bar is only on My Properties, Dashboard and Roster open "Coming soon", no Check in).
 
@@ -68,7 +69,7 @@ Team tasks are tracked in Sameakki (sameakki.onrender.com). Sopheak updates it b
 ## 7. Schedule
 
 - 31 Dec: original feature freeze. Moved to **3 Jan** at the team meeting (confirm there).
-- 1 to 6 Jan: testing and bug fixes (TEST-CHECKLIST.md: 20 flows, two testers for each). No feature work until the phone test is done.
+- 1 to 6 Jan: testing and bug fixes (TEST-CHECKLIST.md: 21 flows, two testers for each). No feature work until the phone test is done.
 - 7 to 8 Jan: rehearsal and a backup video.
 - 9 Jan: demo. Reset the demo data before the rehearsal (DEMO.md section 5 deletes the database, so back it up first). Auth must start on or after 27 Dec so the demo trials last until about 10 Jan.
 
