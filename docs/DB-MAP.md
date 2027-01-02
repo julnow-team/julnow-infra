@@ -9,7 +9,7 @@ Mappers are in `mapper/<module>/`, their SQL in `resources/mybatis/<module>/`, m
 
 | Table | Migration | Module | Model | Mapper |
 |---|---|---|---|---|
-| users | V1, V3 | user | User | UserMapper, AdminUserMapper |
+| users | V1, V3, V14 | user | User | UserMapper, AdminUserMapper |
 | admin_roles, admin_role_permissions | V2 | user | AdminRole, Permission | AdminRoleMapper |
 | otp_codes | V4 | auth | OtpCode | OtpCodeMapper |
 | refresh_tokens | V5 | auth | - | RefreshTokenMapper |

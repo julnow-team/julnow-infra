@@ -13,6 +13,7 @@ CREATE TABLE users (
     email_verified       BOOLEAN NOT NULL DEFAULT false,
     phone_verified       BOOLEAN NOT NULL DEFAULT false,
     avatar_url           VARCHAR(500),
+    cover_url            VARCHAR(500),
     location             VARCHAR(150),
     bio                  TEXT,
     created_at           TIMESTAMPTZ NOT NULL DEFAULT NOW(),

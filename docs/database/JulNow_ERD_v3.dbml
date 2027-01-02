@@ -58,6 +58,7 @@ Table auth.users [headercolor: #6D28D9] {
   email_verified boolean [not null, default: false, note: 'Email confirmed by OTP']
   phone_verified boolean [not null, default: false, note: 'Phone confirmed by OTP']
   avatar_url varchar(500) [note: 'Profile photo link']
+  cover_url varchar(500) [note: 'Cover photo link, on top of the profile']
   location varchar(150) [note: 'Users location (city, country)']
   bio text [note: 'Short profile description']
   created_at timestamptz [not null, default: `now()`, note: 'Date and time the record was created']

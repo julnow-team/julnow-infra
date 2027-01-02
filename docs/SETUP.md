@@ -96,8 +96,9 @@ answer 503 and bookings fail. In IntelliJ: **Edit Configurations → Environment
 $env:INTERNAL_API_SECRET = "<your-secret>"
 ```
 
-listing-service saves uploaded photos in the folder `PHOTOS_DIR`. The default `./uploads` depends on where the service is
-started (IntelliJ or `bootRun`), so photos can seem lost. Set one full path, once per laptop, then open the terminal and IntelliJ again:
+listing-service saves uploaded photos in the folder `PHOTOS_DIR`, and auth-service saves the profile photos in `profile`
+inside it. The default `./uploads` depends on where the service is started (IntelliJ or `bootRun`), so photos can seem lost.
+Set one full path, once per laptop, then open the terminal and IntelliJ again:
 
 ```powershell
 [Environment]::SetEnvironmentVariable('PHOTOS_DIR', 'D:\julnow\photos', 'User')
