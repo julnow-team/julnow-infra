@@ -42,7 +42,7 @@ Some buttons have only an icon:
 | Name in this file | Icon |
 |---|---|
 | Tab bar: **Home**, **Saved**, **Chat**, **Bookings**, **Settings** | House, heart, speech bubble, calendar, gear |
-| Owner tab bar: **Dashboard**, **My Properties**, **Add listing**, **Tenant Roster**, **Settings** | Chart, paper, plus, two people, gear |
+| Owner tab bar: **Dashboard**, **My Properties**, **Add listing**, **Tenant Roster**, **Settings** | Chart, buildings, plus, two people, gear |
 | The menu | Your photo (or a person) at the top left of Home, the three lines on My Properties |
 | Cover photo | The star on a photo in the listing form |
 | Admin web: **Log out** | The arrow next to your name, bottom left |
@@ -249,7 +249,7 @@ Want to look at it in the admin web too? Do steps 3 to 5 of flow 19 after step 2
 | 1 | **Settings**, Language: tap **ខ្មែរ** | All texts of the app change at once |
 | 2 | Look at Home, detail, booking, Settings, Plans and My Properties | Khmer texts, no cut text, no strange letters. Some words stay English on purpose, like Plan, card, OTP, Filter, Dashboard, Upgrade to Business |
 | 3 | Close and open the app | Still Khmer |
-| 4 | **Settings** (ការកំណត់): turn dark mode on, look at the same screens | Every text is easy to read |
+| 4 | **Settings** (ការកំណត់): tap the moon for dark mode, look at the same screens | Every text is easy to read |
 | 5 | Back to English | All texts are English again |
 | 6 | Admin web: switch the language at the top | The menu and the pages are in Khmer |
 

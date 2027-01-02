@@ -1,6 +1,7 @@
 # Figma and the apps: what is missing
 
 Checked on 31 Dec 2026. Figma file UI-JUL-NOW, page "Preview APP", against julnow-mobile main (4a70426) and the API code of the same day.
+The rows for Home, the side menus and the tab bars were updated on 2 Jan 2027.
 Compared by reading the code, not on a phone. Colours, fonts and spacing were not measured.
 The admin web has its own table below.
 
@@ -13,7 +14,7 @@ The admin web has its own table below.
 
 | | MATCH | PARTIAL | MISSING | Total |
 |---|---|---|---|---|
-| Owner | 1 | 7 | 5 | 13 |
+| Owner | 1 | 8 | 4 | 13 |
 | Tenant and guest | 5 | 16 | 12 | 33 |
 
 ## Screens
@@ -21,7 +22,7 @@ The admin web has its own table below.
 | Screen | In Figma | In app | Status | Needs API | Suggested task ID |
 |---|---|---|---|---|---|
 | **OWNER** | | | | | |
-| Owner tab bar: Dashboard, My Properties, Add, Tenant Roster, Setting | On 33, 63, 36, 37, 122 | Owner mode has no tabs, only the side menu | MISSING | No API needed | New |
+| Owner tab bar: Dashboard, My Properties, Add, Tenant Roster, Setting | On 33, 63, 36, 37, 122 | The bar is on My Properties with Add listing and Settings. Dashboard and Tenant Roster open Coming soon, and the other owner screens have no bar | PARTIAL | No API needed for the bar | New |
 | Owner dashboard: total properties, views, bookings, new and old users, profit by category, chart per week, period menu, bell, QR button | 33, menu 2141:24127 | Nothing. Owner mode opens on My Properties | MISSING | No. Only the count of own listings is there | O1 (W30) |
 | My Properties | 63 | List, All filter, Add and Edit work, with the review status and the reason. Missing: Paid / Available ribbon, vehicle model, Apply button (its meaning is not clear) | PARTIAL | List: yes. Paid: no. The list has no vehicle model | New |
 | Add listing, Rental and Stay | 35, 64 | Form and photos work. Missing: amenities, second phone (+Add). Bedroom, bathroom and facing are text fields, not dropdowns | PARTIAL | Yes, but not for amenities and a second phone | New |
@@ -30,7 +31,7 @@ The admin web has its own table below.
 | Owner profile: cover, photo, contact, counts, own listings by category | 122 | Nothing. Setting opens Edit profile directly | MISSING | Partly: profile and own listings yes. Cover photo, Verified badge and category filter no | New |
 | Edit profile, owner | 125 | Fields and save work. Missing: change the photo and the cover. Location is a text field, not a dropdown | PARTIAL | Fields: yes. Photo and cover upload: no | New |
 | Setting, owner | 37 | Profile card, personal information, payment methods, language, dark mode. Missing: notification switch, Help center, Terms & Privacy. Currency is only USD | PARTIAL | Yes, but not for the notification switch | N1, New (help, terms) |
-| Side menu, owner | 2308:22599 | Photo, name and email, Tenant / Owner switch, language, My Profile, dark mode, settings, log out. My Booking is hidden in owner mode | PARTIAL | Yes | New |
+| Side menu, owner | 2308:22599 | Photo, name and email, Tenant / Owner switch, language, My Profile, dark mode, settings, log out. Missing: My Booking (hidden in owner mode) | PARTIAL | Yes | New |
 | Check in: scan the booking QR code, gallery, history, flash | 130 | Nothing | MISSING | No. The CHECKED_IN status is there, no endpoint sets it | New |
 | Plan cards: Trial, Starter, Pro | 2141:23692 (tenant section, btn_setting) | Plans screen with price, listing limit, trial and Recommended. The placement and analytics lines are not shown | MATCH | Yes | - |
 | Payment method sheet: card, ABA Pay, KHQR | 2141:24387 (tenant section, btn_setting) | Test cards work in Payment methods and Confirm & Pay. Missing: ABA Pay, KHQR, name on card | PARTIAL | Card: yes. KHQR and ABA Pay: no | P2, O2 (KHQR mock) |
@@ -41,7 +42,7 @@ The admin web has its own table below.
 | Login | 26 | Login works. Missing: Remember me, Forgot password, Google, Facebook, Apple and phone login | PARTIAL | Login: yes. Reset password and social login: no | U1, New (social login) |
 | Register | 27 | All fields work. Missing: Terms and Privacy links | PARTIAL | Yes | New |
 | Enter OTP | 89 | Code, confirm, send again. Shows the email, not the phone (decided). Missing: edit pencil, Need help | PARTIAL | Yes | New |
-| Home, guest and logged in | 150, 151, 21, 137, 152 | Picked province at the top, search, categories, newest properties slider, Near You and one section per category. Missing: bell, Filter (both Coming soon), Featured (waits for `isFeatured`), Best For Family, beds / baths / size or model on the cards | PARTIAL | List: yes. Featured, near you and the card details: no | U1, N1 (bell) |
+| Home, guest and logged in | 150, 151, 21, 137, 152 | Picked province at the top, search, categories, newest properties slider, Near You and one section per category. Missing: bell, Filter (both Coming soon), Featured (waits for `isFeatured`), Best For Family, beds / baths / size or model on the cards | PARTIAL | List: yes. Featured and the card details: no | U1, N1 (bell) |
 | Home with one category | 138 to 149, 23, 24, 46 to 55, 153 to 164 | Subcategory chips and a flat list. Missing: Featured, Near You, one group per subcategory | PARTIAL | Yes, but not for Featured and Near You | U1 |
 | Filter by date, price and location | 2040:8867, 2009:9244, 2009:9275, 2040:8672 | Nothing | MISSING | No. The list takes only category, subcategory and title | U1 |
 | Detail, overview (Rental, Stay) | 9, 118 | Photos, price, about, key information, heart, Book now. Missing: the 4 tabs, contact, owner with Message, menu | PARTIAL | Yes, but not for the owner and contact (hidden on purpose, decided 22 Dec) | U1, C1 |
@@ -53,7 +54,7 @@ The admin web has its own table below.
 | Booking, confirm and pay | 16, 132, 128 | Dates, guests, price breakdown, guest, Pay at property. Missing: room, policy, pay by card | PARTIAL | Yes, only for Pay at property | P2 |
 | Booking confirmed | 17, 133, 129 | Code, dates, guests, total, My bookings, Back to home. Missing: Download receipt | PARTIAL | Booking: yes. Receipt: no | P2 |
 | Favorite | 32, 39, 40, 41 | List and category tabs. Missing: search, groups by subcategory with a count | PARTIAL | List: yes. Search and groups: no | New |
-| Message list, with the Chat tab | 29 | Nothing, the tab bar has no Chat | MISSING | No | C1 (W27, W28) |
+| Message list, with the Chat tab | 29 | The Chat tab opens a Coming soon page | MISSING | No | C1 (W27, W28) |
 | Chat with an owner | 42 | Nothing | MISSING | No | C1 (W27, W28) |
 | Group list and group chat | 134, 135 | Nothing | MISSING | No | New (C1 has only tenant and owner) |
 | Booking list | 30 | Title, total, dates, status, View detail. Missing: photo, address, beds / baths / size, rating, search | PARTIAL | List: yes. Photo and address: no | P2 |
@@ -72,7 +73,7 @@ The admin web has its own table below.
 ## Coming soon in the app (W39)
 
 These buttons and tabs are in Figma, but the feature behind them is not built. Rows with "Yes" open a "Coming soon" message in Khmer and English.
-The mobile markers are in mobile PR #25, not merged on 1 Jan 2027. The feature still counts as missing in the table above.
+The mobile markers are merged (mobile #25). The feature still counts as missing in the table above.
 
 | Feature | Entry point in Figma | Node | Marker |
 |---|---|---|---|
