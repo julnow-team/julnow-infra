@@ -51,6 +51,8 @@ The wishlist requests (**Save to wishlist**, **Remove from wishlist**, **My wish
 **Upload photo**, **Photo order** and **Delete photo** need the token of the OWNER of the listing. For the upload, open **Body** → **form-data** and pick a JPEG or PNG in the `file` row.
 **Photo file** is public.
 
+**Upload profile photo** and **Upload cover photo** need the token of a tenant or owner, and a JPEG or PNG in the `file` row. **Profile photo file** is public.
+
 **Booking → Create booking** needs the token of a tenant or owner, not the admin one. booking-service and listing-service must run with the same `INTERNAL_API_SECRET` ([SETUP.md](SETUP.md) A4). Never put it in Postman.
 
 Do not export and commit your password, code or tokens. Keep the placeholders.

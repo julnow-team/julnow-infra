@@ -290,6 +290,21 @@ Do it once in English and once in Khmer.
 
 Flight mode alone does not test this, the app talks to the laptop through the cable.
 
+#### Flow 21: Profile photo and cover
+
+Khmer: រូប Profile និងរូបគម្រប. A phone flow, only step 5 is in the admin web. Use your own tenant. Pick photos you can show to others.
+
+| # | Do | You should see |
+|---|---|---|
+| 1 | **Settings**, **Personal information** | A picture on top, a person icon in the circle, a camera button on each |
+| 2 | Tap the camera on the circle, pick a photo | It is saved at once, without the **Save** button |
+| 3 | Go back to Settings, then Home, then open the menu | Your photo in all three places |
+| 4 | Tap the camera on the big picture, pick a photo, go back | The new cover behind your name in Settings, the white text is easy to read |
+| 5 | Admin web as `admin.support@example.com`, **Users**: search your name | Your photo. A user without a photo has the grey person |
+| 6 | Phone: **Personal information**, type a new name but do not save, then change the photo | The name you typed is still there |
+| 7 | Tap the camera on the circle, pull out the cable, tap **Choose a photo**, pick one | "Can't connect. Check your internet and try again.", the old photo stays |
+| 8 | Plug the cable in, run `adb reverse tcp:8090 tcp:8090`, tap the camera on the circle, **Remove photo**. Do the same for the cover | The person icon and the first picture are back |
+
 ### Admin web
 
 #### Flow 15: Admin login with OTP
@@ -372,9 +387,9 @@ Every flow has two testers. Do your flows from the top to the bottom. ខ្ម�
 
 | Member | Flows |
 |---|---|
-| Duon Kimay | 1, 2, 8, 9, 10 |
+| Duon Kimay | 1, 2, 8, 9, 10, 21 |
 | Ki Sreynith | 2, 3, 4, 5, 12 |
-| Mean Seyha | 3, 4, 5, 6, 7 |
+| Mean Seyha | 3, 4, 5, 6, 7, 21 |
 | Neak Pichvothanakpong | 1, 8, 9, 10, 14 |
 | Pon Somnang | 11, 15, 17, 18, 20 |
 | Thol Somengly | 12, 13, 15, 16, 17 |
