@@ -29,7 +29,7 @@ The admin web has its own table below.
 | Add listing, Travel | 65 | Form and photos work. Missing: the "Free" field (we read it as Fee), second phone. Make, model and year are text fields, not dropdowns | PARTIAL | Yes, also for the fee. No for a second phone | New |
 | Tenant Roster: tenant, rent, lease start, payment status, send bill by KHQR, menu Add new tenant / Edit | 36, menu 2024:8227 | Nothing | MISSING | No | O2 (W29) |
 | Owner profile: cover, photo, contact, counts, own listings by category | 122 | Nothing. Setting opens Edit profile directly | MISSING | Partly: profile and own listings yes. Cover photo, Verified badge and category filter no | New |
-| Edit profile, owner | 125 | Fields and save work. Missing: change the photo and the cover. Location is a text field, not a dropdown | PARTIAL | Fields: yes. Photo and cover upload: no | New |
+| Edit profile, owner | 125 | Fields and save work. Missing: change the photo and the cover. Location is a text field, not a dropdown | PARTIAL | Fields: yes. Photo and cover upload: yes | New |
 | Setting, owner | 37 | Profile card, personal information, payment methods, language, dark mode. Missing: notification switch, Help center, Terms & Privacy. Currency is only USD | PARTIAL | Yes, but not for the notification switch | N1, New (help, terms) |
 | Side menu, owner | 2308:22599 | Photo, name and email, Tenant / Owner switch, language, My Profile, dark mode, settings, log out. Missing: My Booking (hidden in owner mode) | PARTIAL | Yes | New |
 | Check in: scan the booking QR code, gallery, history, flash | 130 | Nothing | MISSING | No. The CHECKED_IN status is there, no endpoint sets it | New |
@@ -60,7 +60,7 @@ The admin web has its own table below.
 | Booking list | 30 | Title, total, dates, status, View detail. Missing: photo, address, beds / baths / size, rating, search | PARTIAL | List: yes. Photo and address: no | P2 |
 | Booking detail with QR code | 45 | Code, listing, dates, guests, payment. Missing: QR code, Download receipt | PARTIAL | Booking: yes. Receipt: no | P2, New (QR, with Check in) |
 | Setting, tenant | 31, menus 2141:24264, 2141:24266 | Personal information, Upgrade to Business, language, dark mode. Missing: payment methods for a tenant, notification switch, Help center, Terms & Privacy. No Chinese and no Riel (decided) | PARTIAL | Yes, but not for the notification switch | N1, P2 (cards), New (help, terms) |
-| Edit profile, tenant | 136 | Same as the owner | PARTIAL | Fields: yes. Photo and cover upload: no | New |
+| Edit profile, tenant | 136 | Same as the owner | PARTIAL | Fields: yes. Photo and cover upload: yes | New |
 | Side menu, tenant | 391:20297 | Photo, name and email, switch, language, My Profile, My bookings, dark mode, settings, log out | MATCH | Yes | - |
 | Guest: sign in to see your wishlist | 82 | Same parts | MATCH | No API needed | - |
 | Guest: sign in to see your messages | 83 | Nothing | MISSING | No API needed | C1 (W28) |

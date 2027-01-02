@@ -47,8 +47,12 @@ services:
       LISTING_SERVICE_URL: http://listing:8082
       INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:-}
       JULNOW_DEMO_PASSWORD: ${JULNOW_DEMO_PASSWORD:-}
+      PHOTOS_DIR: /photos
       # No hourly billing job in the demo, the presenter runs it (DEMO.md)
       JULNOW_BILLING_CRON: "-"
+    volumes:
+      # The same folder as listing, auth keeps its photos in "profile" inside it
+      - ${PHOTOS_DIR:-photos}:/photos
     depends_on:
       postgres:
         condition: service_healthy
