@@ -1,7 +1,7 @@
 # JulNow: project state
 
 Read this file first in every new session. Update it at the end of every session (see the last section).
-Last update: 1 Jan 2027. Demo: 9 Jan 2027, one laptop.
+Last update: 2 Jan 2027. Demo: 9 Jan 2027, one laptop.
 
 Never write a secret, password, token, card number or OTP code in this file, in a chat, or in a commit.
 
@@ -40,24 +40,24 @@ Billing:
 - Mock test cards: one number succeeds, one is declined, one has no funds, any other number gives 400 `TEST_CARD_ONLY`. Only brand and last 4 digits are stored.
 - Late payment: 3 days of grace, billing job charges days 0 to 2, then EXPIRED and the owner's listings are paused (reason BILLING).
 - Admin billing (S3): 7 read endpoints with `PAYMENTS_VIEW`, actions with `PAYMENTS_MANAGE`. Every one of them re-checks in the DB that the caller is an active admin with that permission.
-- S3b (planned, not built): retry-payment, extend-grace, change-plan (at next renewal, `next_plan_code`), cancel, reactivate, edit plan, migration V14. Reactivate only if the newest closed invoice is FAILED with `attempt_count` of 1 or more. Retry-payment and reactivate share one limit: 2 admin charges per subscription in 24 hours, counted from `audit_logs`, declined ones count too (409 `RETRY_LIMIT`). The contract still says retry-payment only, it is fixed in the S3b docs PR. V14 is on a local branch only, never run, never pushed. V11 and V12 stay unused: V13 has run, so Flyway refuses a lower number. Next free numbers: auth V14, listing V7, booking V3.
+- S3b (planned, not built): retry-payment, extend-grace, change-plan (at next renewal, `next_plan_code`), cancel, reactivate, edit plan, migration V15. Reactivate only if the newest closed invoice is FAILED with `attempt_count` of 1 or more. Retry-payment and reactivate share one limit: 2 admin charges per subscription in 24 hours, counted from `audit_logs`, declined ones count too (409 `RETRY_LIMIT`). The contract still says retry-payment only, it is fixed in the S3b docs PR. Its SQL is on a local branch only as V14, never run, never pushed, and gets the number V15: auth V14 is for the profile photos (UI2). V11 and V12 stay unused: V13 has run, so Flyway refuses a lower number. Next free numbers: auth V16, listing V7, booking V3.
 - Audit logs: `detail` JSON built with Jackson; money as BigDecimal; list search with `#{}` and escaped LIKE.
 
 Other:
 - Admin 2FA (TOTP), reviews, chat, notifications, report/block, tenant roster, audit log page: not built. Decide at the 3 Jan meeting what to cut.
 - Members get demo accounts; the demo data is seeded by `DemoUserSeeder` (profile `dev`, never staging or prod). With Docker the demo password comes from `.env`, without Docker from `application-dev.yaml` of auth-service. Never write it here.
 
-## 5. Status on 1 Jan 2027
+## 5. Status on 2 Jan 2027
 
-Done and merged to `main`: auth, profile, users API, listings, wishlist, photos API, bookings, stats, plans and mock payments (S0 to S2), admin billing read side (S3a), team demo accounts (D1), mobile screens for auth, home, detail, booking, My Booking, owner mode, favorites, profile, plans, release APK, "Coming soon" markers for features without an API, admin pages for Users, Listings, Overview, Subscriptions, Invoices, Plans, Docker for the whole demo (one command), only open on this laptop (`start-demo.ps1` too).
+Done and merged to `main`: auth, profile, users API, listings, wishlist, photos API, bookings, stats, plans and mock payments (S0 to S2), admin billing read side (S3a), team demo accounts (D1), mobile screens for auth, home, detail, booking, My Booking, owner mode, favorites, profile, plans, release APK, "Coming soon" markers for features without an API, Home like Figma (picked province, newest properties carousel, Near You), side menu with profile and dark mode, floating tab bar for tenant and owner, one icon set, admin pages for Users, Listings, Overview, Subscriptions, Invoices, Plans, Docker for the whole demo (one command), only open on this laptop (`start-demo.ps1` too).
 
-Not built (backend first): Reviews API, Notifications API, Chat API, Report/Block API, Tenant Roster, Audit log API, Admin 2FA, S3b actions, P2 (pay a booking with the test card and a receipt), staging server.
+Not built (backend first): profile photo and cover (UI2, in work, contract first), Featured properties (the app is ready and shows them when the API sends `isFeatured`, see the contract; listing-service and a way for the admin to set it are missing), Reviews API, Notifications API, Chat API, Report/Block API, Tenant Roster, Audit log API, Admin 2FA, S3b actions, P2 (pay a booking with the test card and a receipt), staging server.
 Not built (UI waits for the API): Reviews, Notifications, Chat, Report/Block screens, Admin Reports, Audit log, Analytics and Settings pages (only Settings > Plans is there). They show "Coming soon".
 Mobile screens that are PARTIAL or MISSING against Figma: see `julnow-infra/docs/FIGMA-GAP.md`. The owner side is the weakest part (the tab bar is only on My Properties, Dashboard and Roster open "Coming soon", no Check in).
 
 Suggested priority if time allows: S3b, P2, Report/Block + Reports page, Notifications. The rest only after the demo.
 
-Team tasks are tracked in Sameakki (sameakki.onrender.com). Sopheak updates it by hand. Members' new UI tasks are T89 onwards (Figma-based, with an existing API): owner tab bar, side menu, add-listing dropdowns, favorites search and groups, booking QR code, help and terms pages, admin Back/page-number fix, owner dashboard, Docker test.
+Team tasks are tracked in Sameakki (sameakki.onrender.com). Sopheak updates it by hand. Members' new UI tasks are T89 onwards (Figma-based, with an existing API): owner tab bar and side menu (mostly done on 1 Jan, check before starting), add-listing dropdowns, favorites search and groups, booking QR code, help and terms pages, admin Back/page-number fix, owner dashboard, Docker test.
 
 ## 6. Security
 
