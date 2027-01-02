@@ -35,7 +35,7 @@ For every team member. Test your flows (section 4), write down every problem (se
    The Super Admin has another one, see [SETUP.md](SETUP.md), A5.
 
 Test on a phone in English first, then look at the same screens in Khmer. On a phone set to Khmer the app starts in Khmer:
-tap **ចាប់ផ្ដើម**, then change the language at the top of Home (logged in: in the menu).
+tap **ចាប់ផ្ដើម**, then change the language in Settings.
 
 Some buttons have only an icon:
 
@@ -246,7 +246,7 @@ Want to look at it in the admin web too? Do steps 3 to 5 of flow 19 after step 2
 
 | # | Do | You should see |
 |---|---|---|
-| 1 | Home: tap the language button (logged in: in the menu), choose **ខ្មែរ** | All texts of the app change at once |
+| 1 | **Settings**, Language: tap **ខ្មែរ** | All texts of the app change at once |
 | 2 | Look at Home, detail, booking, Settings, Plans and My Properties | Khmer texts, no cut text, no strange letters. Some words stay English on purpose, like Plan, card, OTP, Filter, Dashboard, Upgrade to Business |
 | 3 | Close and open the app | Still Khmer |
 | 4 | **Settings** (ការកំណត់): turn dark mode on, look at the same screens | Every text is easy to read |

@@ -19,7 +19,7 @@ flutter pub get
 flutter run -d emulator-5554
 ```
 
-Home shows the **All** card, then Rental, Stay and Travel. The button at the top right changes the language.
+Home shows the **All** card, then Rental, Stay and Travel. The language is in Settings.
 Real phone or another port: see [SETUP.md](SETUP.md) A6.
 
 ## Folders
@@ -34,7 +34,7 @@ lib/
 │   ├── theme/           colours from Figma (app_colors.dart), app theme
 │   ├── l10n/            app_en.arb, app_km.arb, saved language, error texts
 │   │   └── gen/         made by flutter gen-l10n, never edit by hand
-│   └── widgets/         LoadingView, ErrorView, EmptyView, LanguageButton
+│   └── widgets/         LoadingView, ErrorView, EmptyView, LanguageSwitch
 └── features/<feature>/
     ├── data/            model + repository (the API call)
     └── presentation/    providers, screens, widgets
@@ -126,7 +126,7 @@ No text in Dart code. For every new text:
 
 Khmer: short and simple, technical words in English. Dates are dd-mm-yyyy (`DateFormat('dd-MM-yyyy')` from intl).
 Text from the API (like a category name) is already in the app language. For logic use the `code`, never the name.
-The language button is on Home for now. It moves to Settings later.
+The language switch is in Settings and in the side menu.
 
 ## Errors
 
